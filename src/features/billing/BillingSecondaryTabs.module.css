@@ -1,0 +1,463 @@
+.splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--space-3xl);
+  min-width: 0;
+}
+
+.leftStack,
+.rightStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  min-width: 0;
+}
+
+.mainCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+  padding: var(--space-4xl);
+}
+
+.railCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  padding: var(--space-3xl);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.cardTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.cardTitle {
+  color: var(--text-primary);
+}
+
+.cardSubtitle {
+  color: var(--text-secondary);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.railHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.railTitle {
+  color: var(--text-primary);
+}
+
+.inlineAction {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--interactive-link);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+  flex: none;
+  transition: color 140ms ease;
+}
+
+.inlineAction:hover {
+  color: var(--interactive-link-hover);
+}
+
+.dividerList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.paymentRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-block: var(--space-3xl);
+}
+
+.paymentRow:first-child {
+  padding-top: 0;
+}
+
+.paymentRow:last-child {
+  padding-bottom: 0;
+}
+
+.paymentRow + .paymentRow {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.paymentMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.paymentBrandRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.cardBadgeSvg {
+  display: block;
+  width: 34px;
+  height: 24px;
+  flex: none;
+}
+
+.cardBadgeFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 24px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  border: var(--stroke-sm) solid var(--border-default);
+  background: var(--bg-primary);
+}
+
+.cardLabel {
+  color: var(--text-primary);
+}
+
+.cardSubline {
+  color: var(--text-secondary);
+}
+
+.paymentActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.subsectionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.subsectionHeader {
+  padding-bottom: var(--space-md);
+  border-bottom: var(--stroke-sm) solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.recipientRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+}
+
+.recipientRow:first-child {
+  padding-top: 0;
+}
+
+.recipientRow:last-child {
+  padding-bottom: 0;
+}
+
+.recipientRow + .recipientRow {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.recipientCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+  flex: 1;
+}
+
+.recipientName {
+  color: var(--text-primary);
+}
+
+.recipientSub {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.fullWidthBtn {
+  width: 100%;
+}
+
+.addressLines {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+}
+
+.taxDivider {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.prefRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-block: var(--space-lg);
+}
+
+.prefRow:first-child {
+  padding-top: 0;
+}
+
+.prefRow:last-child {
+  padding-bottom: 0;
+}
+
+.prefRow + .prefRow {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.prefCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.prefTitle {
+  color: var(--text-primary);
+}
+
+.prefDesc {
+  color: var(--text-secondary);
+}
+
+.inlineEditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.inlineEditorRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.editorActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+
+.agreementRows {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.agreementPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  padding-block: var(--space-3xl);
+}
+
+.agreementPair:first-child {
+  padding-top: 0;
+}
+
+.agreementPair + .agreementPair {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.metricCell {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.metricStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.metricLabel {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.metricValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-primary);
+}
+
+.statusDot {
+  color: var(--icon-success);
+  flex: none;
+}
+
+.agreementFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6xl);
+  padding-top: var(--space-3xl);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.footerNote {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.scopeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+  color: var(--text-primary);
+}
+
+.scopeRow:first-child {
+  padding-top: 0;
+}
+
+.scopeRow:last-child {
+  padding-bottom: 0;
+}
+
+.scopeRow + .scopeRow {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.scopeFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6xl);
+  padding-top: var(--space-xl);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.spendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+}
+
+.spendRow:first-child {
+  padding-top: 0;
+}
+
+.spendRow:last-child {
+  padding-bottom: 0;
+}
+
+.spendRow + .spendRow {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.spendLabel {
+  color: var(--text-primary);
+}
+
+.spendValue {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.policyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-xl);
+}
+
+.policyBlock:first-child {
+  padding-top: 0;
+}
+
+.policyBlock:last-child {
+  padding-bottom: 0;
+}
+
+.policyBlock + .policyBlock {
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.policyHeading {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.policyBody {
+  color: var(--text-primary);
+}
+
+.policyFooter {
+  padding-top: var(--space-2xl);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+@media (max-width: 1024px) {
+  .splitGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .mainCard,
+  .railCard {
+    padding: var(--space-2xl);
+  }
+
+  .agreementPair,
+  .inlineEditorRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agreementFooter,
+  .scopeFooter {
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+}

@@ -5,6 +5,7 @@ import type {
   SpendTrendData,
   SpendTrendRange,
 } from "@/types/employerBilling";
+import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Select } from "@/components/ui/Select";
@@ -27,7 +28,16 @@ export function SpendTrendSection({ data }: Props) {
     [data.points, range],
   );
 
-  const scaleSpan = Math.max(1, data.maxScale - data.minScale);
+  const chartData = useMemo<readonly BarChartDatum[]>(
+    () =>
+      visiblePoints.map((point) => ({
+        label: point.month,
+        value: point.spend,
+        trackValue: point.budget,
+        tooltip: `${point.month}: Spend ${formatCurrency(point.spend)} · Budget ${formatCurrency(point.budget)}`,
+      })),
+    [visiblePoints],
+  );
 
   return (
     <section
@@ -77,83 +87,17 @@ export function SpendTrendSection({ data }: Props) {
           />
         </div>
 
-        <div className={styles.chartArea}>
-          <div className={styles.plotWithY}>
-            <div className={styles.gridlines} aria-hidden="true">
-              {data.yTicks.map((tick) => (
-                <div key={tick} className={styles.gridRow}>
-                  <span className="type-paragraph-xsmall">
-                    {formatCurrency(tick)}
-                  </span>
-                  <div className={styles.gridLine} />
-                </div>
-              ))}
-            </div>
-
-            <div
-              className={styles.bars}
-              role="img"
-              aria-label="Monthly billing spend versus budget limit bar chart"
-              style={{
-                gridTemplateColumns: `repeat(${visiblePoints.length}, minmax(0, 1fr))`,
-              }}
-            >
-              {visiblePoints.map((point) => {
-                const trackPct = Math.max(
-                  10,
-                  Math.min(
-                    100,
-                    Math.round(((point.budget - data.minScale) / scaleSpan) * 100),
-                  ),
-                );
-                const spendPct = Math.max(
-                  8,
-                  Math.min(
-                    100,
-                    Math.round(((point.spend - data.minScale) / scaleSpan) * 100),
-                  ),
-                );
-                const innerRatio = Math.min(
-                  100,
-                  Math.round((spendPct / trackPct) * 100),
-                );
-
-                return (
-                  <div
-                    key={point.month}
-                    className={styles.barCol}
-                    title={`${point.month}: Spend ${formatCurrency(point.spend)} · Budget ${formatCurrency(point.budget)}`}
-                  >
-                    <div className={styles.trackWrap}>
-                      <div
-                        className={styles.trackBar}
-                        style={{ height: `${trackPct}%` }}
-                      >
-                        <div
-                          className={styles.spendBar}
-                          style={{ height: `${innerRatio}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            className={styles.xLabels}
-            style={{
-              gridTemplateColumns: `repeat(${visiblePoints.length}, minmax(0, 1fr))`,
-            }}
-          >
-            {visiblePoints.map((point) => (
-              <span key={point.month} className="type-paragraph-xsmall">
-                {point.month}
-              </span>
-            ))}
-          </div>
-        </div>
+        <BarChart
+          data={chartData}
+          yTicks={data.yTicks}
+          minScale={data.minScale}
+          maxScale={data.maxScale}
+          formatYTick={formatCurrency}
+          minBarPct={8}
+          minTrackPct={10}
+          height={224}
+          ariaLabel="Monthly billing spend versus budget limit bar chart"
+        />
 
         <div className={styles.bottomMetrics}>
           {data.bottomStats.map((stat) => (

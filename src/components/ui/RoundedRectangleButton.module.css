@@ -1,0 +1,79 @@
+@layer primitives {
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: var(--rrb-bg, var(--interactive-tertiary));
+    color: var(--rrb-fg, var(--interactive-primary));
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .sm {
+    width: 20px;
+    height: 20px;
+  }
+
+  .md {
+    width: 24px;
+    height: 24px;
+  }
+
+  .button[data-state="transparent"] {
+    --rrb-bg: transparent;
+  }
+
+  .button:not(:disabled):is(:hover, [data-state="hover"]) {
+    --rrb-bg: var(--interactive-tertiary-hover);
+    --rrb-fg: var(--interactive-primary-hover);
+  }
+
+  .button:not(:disabled):is(:active, [data-state="pressed"]) {
+    --rrb-bg: var(--interactive-tertiary-pressed);
+    --rrb-fg: var(--interactive-primary-pressed);
+  }
+
+  /* Static visual specimen override when transparent is explicitly demonstrated without pointer interaction */
+  .button[data-state="transparent"][data-static="true"] {
+    --rrb-bg: transparent;
+    --rrb-fg: var(--interactive-primary);
+  }
+
+  .button:focus-visible {
+    outline: none;
+    box-shadow: var(--effect-shadow-focus);
+  }
+
+  .button:disabled {
+    --rrb-bg: var(--bg-disabled);
+    --rrb-fg: var(--icon-disabled);
+    cursor: not-allowed;
+    transition: none;
+  }
+
+  /* When rendered decoratively inside an outer clickable row, inherit row hover/active feedback */
+  .decorative {
+    pointer-events: none;
+  }
+
+  :global(button:hover) .decorative,
+  :global(a:hover) .decorative {
+    --rrb-bg: var(--interactive-tertiary-hover);
+    --rrb-fg: var(--interactive-primary-hover);
+  }
+
+  :global(button:active) .decorative,
+  :global(a:active) .decorative {
+    --rrb-bg: var(--interactive-tertiary-pressed);
+    --rrb-fg: var(--interactive-primary-pressed);
+  }
+}

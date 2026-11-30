@@ -4,9 +4,10 @@ import { type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Avatar } from "@/components/ui/Avatar";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { type IconName } from "@/components/ui/Icon";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { NavButton } from "@/components/ui/NavButton";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import styles from "./Sidebar.module.css";
 
 export type PortalNavItem = {
@@ -80,14 +81,14 @@ export function Sidebar({
             className={styles.logo}
           />
         </Link>
-        <button
-          type="button"
+        <RoundedRectangleButton
+          icon="close"
+          size="md"
+          state="transparent"
           className={styles.close}
           onClick={onClose}
           aria-label="Close navigation"
-        >
-          <Icon name="close" size={20} />
-        </button>
+        />
       </div>
 
       {workspace && (
@@ -113,7 +114,13 @@ export function Sidebar({
                 {workspace.subtitle}
               </small>
             </span>
-            <Icon name="chevron-down" size={20} className={styles.chevron} />
+            <RoundedRectangleButton
+              as="span"
+              icon="chevron-down"
+              size="md"
+              state="transparent"
+              className={styles.chevron}
+            />
           </button>
         </div>
       )}

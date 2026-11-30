@@ -46,11 +46,8 @@
 }
 
 .iconCircle {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-full);
+  position: relative;
+  z-index: 1;
   background: var(--gradient-aqua-50-100);
   color: var(--icon-brand);
 }

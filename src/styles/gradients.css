@@ -131,4 +131,11 @@
     var(--color-aqua-600) 0%,
     var(--color-aqua-700) 100%
   );
+
+  --gradient-gray-100-200-100-90: linear-gradient(
+    180deg,
+    var(--color-gray-100) 0%,
+    var(--color-gray-200) 50%,
+    var(--color-gray-100) 100%
+  );
 }

@@ -101,10 +101,13 @@ export function OverviewSection({ itemId }: Props) {
                 effects)
               </li>
               <li>
-                <code>src/components/ui/</code> (22 canonical UI primitive files &amp; 58 registered SVG icons)
+                <code>src/components/ui/</code> (26 canonical UI primitive files &amp; 62 registered SVG icons, including <code>RoundedRectangleButton</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
               </li>
               <li>
-                <code>src/components/patterns/</code> (7 data/KPI templates)
+                <code>src/components/patterns/</code> (10 data/KPI templates
+                including <code>BarChart</code>, <code>FunnelChart</code>,{" "}
+                <code>QuotaCard</code>, <code>TrendChart</code>, and{" "}
+                <code>DataTable</code>)
               </li>
               <li>
                 <code>PortalShell</code>, <code>Sidebar</code>,{" "}
@@ -254,15 +257,23 @@ export function OverviewSection({ itemId }: Props) {
             <li>
               Eliminated ad-hoc UI leaks across <code>EmployeeList</code>,{" "}
               <code>Header</code>, <code>Sidebar</code>, <code>SettingsSubnavSidebar</code>,{" "}
-              <code>SettingsSecondaryPanels</code>, <code>CustomerSuccessCard</code>,{" "}
+              <code>AccessSettingsPanels</code>, <code>CustomerSuccessCard</code>,{" "}
               <code>SupportHeroBanner</code>, &amp; <code>SupportTicketsSection</code>{" "}
               by swapping them to single-source-of-truth component instances.
             </li>
             <li>
+              Added <code>BarChart</code> in <code>src/components/patterns/</code>{" "}
+              and refactored <code>SpendTrendSection</code> (<code>/billing</code>)
+              and <code>SessionUtilization</code> (<code>/analytics</code>) onto
+              one aligned adaptable pattern with toggleable gridlines, X/Y axes,
+              and capacity track bars.
+            </li>
+            <li>
               Added <code>Switcher</code> (<code>713:13188</code> —{" "}
-              <code>sm</code>, <code>xs</code>, <code>pills</code>) &amp;
-              registered <code>filter-lines</code> and <code>settings-02</code>{" "}
-              in <code>Icon.tsx</code> (<code>58</code> total); extended{" "}
+              <code>sm</code>, <code>xs</code>, <code>pills</code>), registered{" "}
+              <code>eye</code>, <code>eye-off</code>, <code>edit-02</code> &amp;{" "}
+              <code>check-done-01</code> in{" "}
+              <code>Icon.tsx</code> (<code>62</code> total); extended{" "}
               <code>Metric.displayValue</code>, <code>AtAGlance</code> (static{" "}
               <code>metrics</code> + <code>showPeriodSelect</code>),{" "}
               <code>InitialsAvatar</code> (<code>subtle</code> tone),{" "}
@@ -270,7 +281,9 @@ export function OverviewSection({ itemId }: Props) {
               <code>DataTable</code> multi-action props.
             </li>
             <li>
-              Shipped <code>/integrations</code>, <code>/billing</code>,{" "}
+              Shipped universal <code>/login</code> (<code>LoginView</code> +{" "}
+              <code>LoginForm</code> + <code>authService</code> role contract)
+              and <code>/integrations</code>, <code>/billing</code>,{" "}
               <code>/support</code>, <code>/settings</code>, &amp;{" "}
               <code>/inbox</code> (8/8 Employer routes complete) with reusable{" "}
               <code>PortalShell</code>, <code>Sidebar</code>, and{" "}

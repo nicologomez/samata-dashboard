@@ -1,28 +1,26 @@
 @layer primitives {
   .tabs {
+    position: relative;
     display: flex;
-    align-items: stretch;
+    align-items: flex-end;
     gap: var(--space-xl);
-    border-bottom: var(--stroke-sm) solid var(--border-default);
+    width: 100%;
     overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .tabs button {
-    flex: none;
-    border: 0;
-    border-bottom: var(--stroke-xl) solid transparent;
-    padding: 0 var(--space-xs) var(--space-xl);
-    background: transparent;
-    color: var(--text-secondary);
-    white-space: nowrap;
+  .tabs::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--stroke-sm);
+    background: var(--border-default);
+    pointer-events: none;
   }
 
-  .tabs button[aria-selected="true"] {
-    border-bottom-color: var(--border-accent-blue);
-    color: var(--text-accent-blue);
-  }
-
-  .tabs button:hover {
-    color: var(--text-primary);
+  .tabs::-webkit-scrollbar {
+    display: none;
   }
 }

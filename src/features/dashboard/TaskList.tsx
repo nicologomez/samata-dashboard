@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { DashboardTask } from "@/types/employer";
 
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 import styles from "./TaskList.module.css";
@@ -32,14 +32,14 @@ export function TaskList({ tasks }: { tasks: readonly DashboardTask[] }) {
               </small>
 
               <div className={styles.body}>
-                <button
-                  type="button"
+                <RoundedRectangleButton
+                  icon="close"
+                  size="sm"
+                  state="transparent"
                   className={styles.dismiss}
                   onClick={() => setHiddenIds((ids) => [...ids, task.id])}
                   aria-label={`Dismiss ${task.title}`}
-                >
-                  <Icon name="close" size={14} />
-                </button>
+                />
 
                 <div className={styles.content}>
                   <div className={styles.description}>

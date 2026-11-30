@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import type { Metric, Period, TrendPoint } from "@/types/common";
-import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
-import { PeriodSelect } from "@/components/ui/PeriodSelect";
-import { Icon } from "@/components/ui/Icon";
+import type { Metric, TrendPoint } from "@/types/common";
+import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { Pill } from "@/components/ui/Pill";
+import { Switcher } from "@/components/ui/Switcher";
 import { ActionBanner } from "@/components/patterns/ActionBanner";
+import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
+import { FunnelChart } from "@/components/patterns/FunnelChart";
 import { MetricCard } from "@/components/patterns/MetricCard";
 import { MetricStrip } from "@/components/patterns/MetricStrip";
 import { MetricWideBlock } from "@/components/patterns/MetricWideBlock";
+import { QuotaCard } from "@/components/patterns/QuotaCard";
 import { Sparkline } from "@/components/patterns/Sparkline";
 import { TrendChart } from "@/components/patterns/TrendChart";
 import styles from "./DesignSystemHub.module.css";
@@ -92,10 +95,104 @@ type Props = {
 
 /** Renders individual single-subject specimen pages for each Molecule / Pattern. */
 export function PatternsView({ itemId }: Props) {
-  const [period, setPeriod] = useState<Period>("monthly");
-  const [tab, setTab] = useState("employees-sessions");
+  const [barRange, setBarRange] = useState<"12m" | "6m">("12m");
+  const [showYAxis, setShowYAxis] = useState(true);
+  const [showXAxis, setShowXAxis] = useState(true);
+  const [showGridLines, setShowGridLines] = useState(true);
+  const [showBackgroundBars, setShowBackgroundBars] = useState(true);
+  const [twoTableActions, setTwoTableActions] = useState(true);
+
+  const demoBars: readonly BarChartDatum[] = [
+    { label: "Apr", value: 8550, trackValue: 8770 },
+    { label: "May", value: 8670, trackValue: 8920 },
+    { label: "Jun", value: 8440, trackValue: 8610 },
+    { label: "Jul", value: 8580, trackValue: 8810 },
+    { label: "Aug", value: 8700, trackValue: 8610 },
+    { label: "Sep", value: 8640, trackValue: 8880 },
+    { label: "Oct", value: 8550, trackValue: 8770 },
+    { label: "Nov", value: 8650, trackValue: 8810 },
+    { label: "Dec", value: 8610, trackValue: 8770 },
+    { label: "Jan", value: 8540, trackValue: 8840 },
+    { label: "Feb", value: 8670, trackValue: 8920 },
+    { label: "Mar", value: 8905, trackValue: 8730 },
+  ];
 
   switch (itemId) {
+    case "m-barchart": {
+      const visibleBars = barRange === "6m" ? demoBars.slice(-6) : demoBars;
+      return (
+        <div className={styles.stage}>
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">
+              BarChart — Adaptable Gradient Columns, Capacity Tracks &amp; Axes
+            </h3>
+            <div className={styles.flexWrap}>
+              <Switcher
+                variant="xs"
+                value={barRange}
+                onChange={setBarRange}
+                options={[
+                  { value: "12m", label: "12 bars" },
+                  { value: "6m", label: "6 bars" },
+                ]}
+              />
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={showYAxis}
+                  onChange={(e) => setShowYAxis(e.target.checked)}
+                  label="Y Axis"
+                />
+                <span className="type-paragraph-xsmall">showYAxis</span>
+              </label>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={showXAxis}
+                  onChange={(e) => setShowXAxis(e.target.checked)}
+                  label="X Axis"
+                />
+                <span className="type-paragraph-xsmall">showXAxis</span>
+              </label>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={showGridLines}
+                  onChange={(e) => setShowGridLines(e.target.checked)}
+                  label="Gridlines"
+                />
+                <span className="type-paragraph-xsmall">showGridLines</span>
+              </label>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={showBackgroundBars}
+                  onChange={(e) => setShowBackgroundBars(e.target.checked)}
+                  label="Track Bars"
+                />
+                <span className="type-paragraph-xsmall">showBackgroundBars</span>
+              </label>
+            </div>
+          </div>
+          <div className={styles.canvasLight}>
+            <BarChart
+              data={visibleBars}
+              minScale={8000}
+              maxScale={9000}
+              yTickCount={6}
+              formatYTick={(v) => `$${v.toLocaleString("en-US")}`}
+              showYAxis={showYAxis}
+              showXAxis={showXAxis}
+              showGridLines={showGridLines}
+              showBackgroundBars={showBackgroundBars}
+              minBarPct={8}
+              minTrackPct={10}
+              ariaLabel="Design system BarChart live specimen"
+            />
+          </div>
+        </div>
+      );
+    }
     case "m-actionbanner":
       return (
         <div className={styles.stage}>
@@ -128,9 +225,22 @@ export function PatternsView({ itemId }: Props) {
     case "m-datatable":
       return (
         <div className={styles.stage}>
-          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            DataTable — Weighted Tracks (weight), Multi-Action Column &amp; Mobile Scroll
-          </h3>
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">
+              DataTable — Weighted Tracks (weight), Single / Dual Action Modes &amp; Pager Alignment
+            </h3>
+            <div className={styles.flexWrap}>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={twoTableActions}
+                  onChange={(e) => setTwoTableActions(e.target.checked)}
+                  label="Two row actions"
+                />
+                <span className="type-paragraph-xsmall">twoRowActions</span>
+              </label>
+            </div>
+          </div>
           <DataTable
             tableLabel="Sample resource table"
             columns={demoCols}
@@ -139,8 +249,8 @@ export function PatternsView({ itemId }: Props) {
             getRowLabel={(r) => r.name}
             selectable
             hasRowAction
-            actionColumnWidth="88px"
-            showActionHeaderLabel
+            twoRowActions={twoTableActions}
+            showActionHeaderLabel={twoTableActions}
             actionHeaderLabel="Actions"
             footerSummary="Showing 1-3 of 3 Items"
             showAllLabel="Show All"
@@ -161,37 +271,51 @@ export function PatternsView({ itemId }: Props) {
                 </Pill>
               );
             }}
-            renderRowAction={() => (
-              <span
-                style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
-                aria-hidden="true"
-              >
-                <Icon name="download-01" size={16} />
-                <Icon name="three-dot" size={16} />
-              </span>
+            renderRowAction={(row) => (
+              <Button
+                variant="basic"
+                state="transparent"
+                size="sm"
+                mode="icon"
+                leftIcon={twoTableActions ? "download-01" : "three-dot"}
+                aria-label={
+                  twoTableActions
+                    ? `Download ${row.name}`
+                    : `Actions for ${row.name}`
+                }
+              />
+            )}
+            renderSecondaryRowAction={(row) => (
+              <Button
+                variant="basic"
+                state="transparent"
+                size="sm"
+                mode="icon"
+                leftIcon="three-dot"
+                aria-label={`More actions for ${row.name}`}
+              />
             )}
           />
         </div>
       );
 
-    case "m-horizontaltabs":
+    case "m-funnelchart":
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            HorizontalTabs (Keyboard Arrow Navigation)
+            FunnelChart — Stepped Blue-50 to Blue-500 Conversion Funnel
           </h3>
           <div className={styles.canvasLight}>
-            <HorizontalTabs
-              tabs={[
-                { id: "employees-sessions", label: "Employees + Sessions" },
-                { id: "new-returning", label: "New + Returning" },
+            <FunnelChart
+              stages={[
+                { label: "Total Employees", value: 248, conversionPct: 73.8 },
+                { label: "Active Employees", value: 183, conversionPct: 64.5 },
+                { label: "Completed Sessions", value: 118, conversionPct: 62.7 },
+                { label: "Engaged Employees", value: 74, conversionPct: 6.8 },
+                { label: "Full Benefit Utilization", value: 5 },
               ]}
-              value={tab}
-              onChange={setTab}
+              footnote="Percentages show movement from the previous stage."
             />
-            <p className="type-paragraph-xsmall">
-              Active tab id: <code>{tab}</code>
-            </p>
           </div>
         </div>
       );
@@ -238,22 +362,59 @@ export function PatternsView({ itemId }: Props) {
         </div>
       );
 
-    case "m-periodselect":
+    case "m-quotacard":
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            PeriodSelect — Interactive Selector
+            QuotaCard — Cross-Portal Sidebar Usage &amp; Earnings Pattern
           </h3>
           <div className={styles.canvasLight}>
-            <div className={styles.flexWrap}>
-              <PeriodSelect
-                label="Interactive period select"
-                value={period}
-                onChange={setPeriod}
-              />
-              <code className="type-paragraph-xsmall">
-                Selected period: {period}
-              </code>
+            <div className={styles.flexWrap} style={{ alignItems: "stretch" }}>
+              <div style={{ width: 248 }}>
+                <QuotaCard
+                  title="Sessions this month"
+                  value={142}
+                  progress={142}
+                  max={200}
+                  progressLabel="Employer monthly sessions"
+                  caption="142 of 200 used"
+                  href="/analytics"
+                />
+              </div>
+              <div style={{ width: 248 }}>
+                <QuotaCard
+                  title="Current usage"
+                  value="8 Sessions"
+                  progress={8}
+                  max={12}
+                  progressLabel="Employee benefit usage"
+                  caption="8 of 12 used"
+                  href="/analytics"
+                />
+              </div>
+              <div style={{ width: 248 }}>
+                <QuotaCard
+                  title="Earnings this month"
+                  value="$2,451"
+                  progress={79}
+                  max={100}
+                  progressLabel="Therapist monthly utilization"
+                  caption="19 sessions · 79% utilization"
+                  href="/billing"
+                />
+              </div>
+              <div style={{ width: 248 }}>
+                <QuotaCard
+                  title="Payments this month"
+                  value="$24,123"
+                  progress={75}
+                  max={100}
+                  progressLabel="Group practice payments"
+                  caption="187 sessions · 9 therapists"
+                  href="/billing"
+                  ctaLabel="View Payments"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -300,7 +461,7 @@ export function PatternsView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            TrendChart — Minimal (Home) vs. Y-Axis + Area Fill (Analytics)
+            TrendChart — Dynamic Vertical Lines, Area Fill &amp; Unified X/Y Axes
           </h3>
           <div className={styles.canvasLight}>
             <TrendChart

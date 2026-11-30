@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Header, type PortalProfile } from "./Header";
+import { Header, type HeaderAction, type PortalProfile } from "./Header";
 import { Sidebar, type PortalNavItem, type PortalWorkspace } from "./Sidebar";
-import type { IconName } from "@/components/ui/Icon";
 import styles from "./EmployerShell.module.css";
 
 export type PortalNavGroup = {
@@ -20,11 +19,9 @@ type Props = {
   quotaCard?: ReactNode;
   navItems: readonly Pick<PortalNavItem, "href" | "label">[];
   profile: PortalProfile;
-  primaryAction?: {
-    readonly label: string;
-    readonly icon?: IconName;
-    readonly onClick: () => void;
-  };
+  primaryAction?: HeaderAction;
+  secondaryAction?: HeaderAction;
+  onSearchClick?: () => void;
   children: ReactNode;
 };
 
@@ -39,6 +36,8 @@ export function PortalShell({
   navItems,
   profile,
   primaryAction,
+  secondaryAction,
+  onSearchClick,
   children,
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -60,6 +59,8 @@ export function PortalShell({
           navItems={navItems}
           profile={profile}
           primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          onSearchClick={onSearchClick}
           onOpenMenu={() => setOpen(true)}
         />
         {children}

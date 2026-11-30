@@ -30,6 +30,9 @@
   .icon[data-size="20"] {
     --icon-size: 20px;
   }
+  .icon[data-size="22"] {
+    --icon-size: 22px;
+  }
   .icon[data-size="24"] {
     --icon-size: 24px;
   }
@@ -277,5 +280,21 @@
   .icon[data-icon="settings-02"] {
     mask-image: url("/icons/settings-02.svg");
     -webkit-mask-image: url("/icons/settings-02.svg");
+  }
+  .icon[data-icon="eye"] {
+    mask-image: url("/icons/eye.svg");
+    -webkit-mask-image: url("/icons/eye.svg");
+  }
+  .icon[data-icon="eye-off"] {
+    mask-image: url("/icons/eye-off.svg");
+    -webkit-mask-image: url("/icons/eye-off.svg");
+  }
+  .icon[data-icon="edit-02"] {
+    mask-image: url("/icons/edit-02.svg");
+    -webkit-mask-image: url("/icons/edit-02.svg");
+  }
+  .icon[data-icon="check-done-01"] {
+    mask-image: url("/icons/check-done-01.svg");
+    -webkit-mask-image: url("/icons/check-done-01.svg");
   }
 }

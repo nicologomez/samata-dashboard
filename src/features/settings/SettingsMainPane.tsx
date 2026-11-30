@@ -8,14 +8,12 @@ import type {
 import type { IconName } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { AccessSettingsPanels } from "./AccessSettingsPanels";
 import { BenefitConfigCard } from "./BenefitConfigCard";
+import { ComplianceSettingsPanels } from "./ComplianceSettingsPanels";
 import { OrganizationProfileCard } from "./OrganizationProfileCard";
+import { PreferencesSettingsPanels } from "./PreferencesSettingsPanels";
 import { SettingsConnectionsCard } from "./SettingsConnectionsCard";
-import {
-  AccessSettingsPanels,
-  ComplianceSettingsPanels,
-  PreferencesSettingsPanels,
-} from "./SettingsSecondaryPanels";
 import { useSettingsContext } from "./SettingsContext";
 import styles from "./SettingsMainPane.module.css";
 

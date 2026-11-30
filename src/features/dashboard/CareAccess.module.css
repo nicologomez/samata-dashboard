@@ -43,7 +43,7 @@
 
 .statuses li {
   display: grid;
-  grid-template-columns: 30px 36px minmax(0, 1fr);
+  grid-template-columns: 32px 36px minmax(0, 1fr);
   gap: var(--space-xl);
   align-items: center;
   color: var(--text-secondary);
@@ -54,11 +54,6 @@
 }
 
 .statusIcon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
   background: var(--gradient-brand-aqua50-blue100);
   color: var(--icon-brand);
 }

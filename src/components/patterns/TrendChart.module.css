@@ -1,21 +1,96 @@
 @layer primitives, patterns;
 
 @layer patterns {
-  .wrap {
+  .chart {
     display: grid;
-    gap: var(--space-lg);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    row-gap: var(--space-md);
+    column-gap: var(--space-md);
+    width: 100%;
     min-width: 0;
   }
 
-  .wrap svg {
-    display: block;
-    width: 100%;
-    height: auto;
+  .chart[data-no-y="true"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .gridline {
-    stroke: var(--border-subtle);
-    stroke-width: 1px;
+  .yAxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--trend-chart-height, 184px);
+    min-width: var(--space-4xl);
+    text-align: right;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .plotStage {
+    position: relative;
+    height: var(--trend-chart-height, 184px);
+    min-width: 0;
+  }
+
+  .gridlines {
+    position: absolute;
+    inset: var(--space-xs) 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .gridLine {
+    width: 100%;
+    height: var(--stroke-sm);
+    background: var(--border-subtle);
+  }
+
+  .plotInner {
+    position: absolute;
+    inset: var(--space-xs) 0;
+    min-width: 0;
+  }
+
+  .areaSvg,
+  .linesSvg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .linesSvg {
+    overflow: visible;
+  }
+
+  .clipDefs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .verticalLines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--text-disabled) 0,
+      var(--text-disabled) var(--stroke-sm),
+      transparent var(--stroke-sm),
+      transparent var(--space-md)
+    );
+    opacity: 0.55;
+    mask-image: linear-gradient(180deg, var(--black-100) 0%, var(--black-40) 100%);
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      var(--black-100) 0%,
+      var(--black-40) 100%
+    );
   }
 
   .line {
@@ -36,7 +111,16 @@
     stroke: var(--color-orange-500);
   }
 
-  .axisLabel {
-    fill: var(--text-tertiary);
+  .xAxis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    min-width: 0;
+    color: var(--text-tertiary);
+  }
+
+  .xAxis > span {
+    white-space: nowrap;
   }
 }

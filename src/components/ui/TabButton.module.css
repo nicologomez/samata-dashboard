@@ -1,0 +1,51 @@
+@layer primitives {
+  .tabButton {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border: 0;
+    border-bottom: var(--stroke-xl) solid transparent;
+    z-index: 1;
+    background: transparent;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .tabButton[data-size="regular"] {
+    height: 32px;
+    gap: var(--space-md);
+    padding: 0 var(--space-xs) var(--space-xl);
+  }
+
+  .tabButton[data-size="sm"] {
+    gap: var(--space-xs);
+    padding: 0 var(--space-xs) var(--space-sm);
+  }
+
+  .tabButton:not(:disabled):hover {
+    color: var(--text-primary);
+  }
+
+  .tabButton[data-active="true"],
+  .tabButton[aria-selected="true"] {
+    border-bottom-color: var(--border-accent-blue);
+    color: var(--text-accent-blue);
+  }
+
+  .tabButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tabButton:focus-visible {
+    outline: var(--stroke-xl) solid var(--border-focus);
+    outline-offset: -2px;
+    border-radius: var(--radius-xxs);
+  }
+}

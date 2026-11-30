@@ -1,0 +1,20 @@
+@layer primitives {
+  .anchor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .popover {
+    position: absolute;
+    top: calc(100% + var(--space-sm));
+    right: 0;
+    z-index: 30;
+    min-width: 210px;
+  }
+
+  .popover[data-align="left"] {
+    left: 0;
+    right: auto;
+  }
+}

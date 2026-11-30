@@ -1,0 +1,282 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--gradient-aqua-50-100);
+  display: flex;
+  flex-direction: column;
+}
+
+.backdropLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdropVector {
+  position: absolute;
+  left: -384px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 875px;
+  height: 1011px;
+  max-width: none;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--space-1440px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--space-7xl) var(--space-8xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--space-7xl);
+}
+
+.showcaseColumn {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heroCluster {
+  position: relative;
+  width: 100%;
+  max-width: 572px;
+  display: flex;
+  flex-direction: column;
+}
+
+.photoFrame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 500px;
+  border-radius: var(--radius-3xl);
+  border: var(--space-md) solid var(--white-50);
+  background: var(--bg-primary);
+  box-shadow: var(--effect-shad);
+  overflow: hidden;
+}
+
+.heroPhoto {
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+.photoWash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  background: var(--gradient-aqua-w0-50-90);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.featureCard {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-top: calc(var(--space-8xl) * -1);
+  padding: var(--space-4xl);
+  border-radius: var(--radius-2xl);
+  outline: var(--space-xs) solid var(--white-40);
+  outline-offset: 0;
+  background: var(--bg-primary);
+  box-shadow: var(--effect-temp-inner), var(--effect-shadows-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.featureHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.heroTitle {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.heroTitleAccent {
+  font-family: var(--font-family-display-alt);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-brand-dark);
+}
+
+.heroSubtitle {
+  max-width: 32ch;
+  color: var(--text-secondary);
+}
+
+.divider {
+  width: 100%;
+  height: var(--stroke-sm);
+  border: 0;
+  margin: 0;
+  background: var(--border-subtle);
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.checkBadge {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--bg-brand-subtle);
+  color: var(--text-brand-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.featureText {
+  color: var(--text-secondary);
+}
+
+.authColumn {
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: var(--space-5xl);
+  padding-block: var(--space-3xl);
+}
+
+.brandWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandLogo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+
+.formSlot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.legal {
+  max-width: 511px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.legalLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.legalLink:hover {
+  color: var(--interactive-link);
+}
+
+@media (min-width: 1921px) {
+  .shell {
+    max-width: var(--space-1440px);
+    padding-inline: var(--space-8xl);
+  }
+}
+
+@media (max-width: 1280px) {
+  .shell {
+    padding: var(--space-5xl);
+    gap: var(--space-5xl);
+  }
+
+  .photoFrame {
+    height: 440px;
+  }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5xl) var(--space-4xl);
+    gap: var(--space-6xl);
+  }
+
+  .authColumn {
+    order: 1;
+    height: auto;
+    padding-block: 0;
+  }
+
+  .showcaseColumn {
+    order: 2;
+  }
+
+  .photoFrame {
+    height: 380px;
+  }
+
+  .featureCard {
+    margin-top: calc(var(--space-6xl) * -1);
+  }
+}
+
+@media (max-width: 600px) {
+  .backdropVector {
+    opacity: 0.45;
+    left: -520px;
+  }
+
+  .shell {
+    padding: var(--space-4xl) var(--space-2xl);
+    gap: var(--space-5xl);
+  }
+
+  .photoFrame {
+    max-width: 100%;
+    height: 300px;
+  }
+
+  .featureCard {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-top: calc(var(--space-4xl) * -1);
+    padding: var(--space-2xl);
+  }
+
+  .heroTitle {
+    white-space: normal;
+    font-size: var(--font-size-heading-h3);
+    line-height: var(--font-line-height-heading-h3);
+  }
+}

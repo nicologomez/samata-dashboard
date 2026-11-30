@@ -1,4 +1,5 @@
 import type { SessionUtilizationPoint } from "@/types/employerAnalytics";
+import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -10,8 +11,6 @@ type Props = {
   planAllocated: number;
   monthly: readonly SessionUtilizationPoint[];
 };
-
-const yTicks = [300, 240, 180, 120, 60, 0] as const;
 
 /** Monthly session utilization bar chart compared against plan allocation. */
 export function SessionUtilization({
@@ -25,6 +24,13 @@ export function SessionUtilization({
     planAllocated,
     ...monthly.map((item) => item.allocated),
   );
+
+  const chartData: readonly BarChartDatum[] = monthly.map((item) => ({
+    label: item.month,
+    value: item.used,
+    trackValue: item.allocated,
+    tooltip: `${item.month}: ${item.used} / ${item.allocated} sessions`,
+  }));
 
   return (
     <section
@@ -65,62 +71,14 @@ export function SessionUtilization({
           </div>
         </div>
 
-        <div className={styles.chartArea}>
-          <div className={styles.plotWithY}>
-            <div className={styles.gridlines} aria-hidden="true">
-              {yTicks.map((tick) => (
-                <div className={styles.gridRow} key={tick}>
-                  <span className="type-paragraph-xsmall">{tick}</span>
-                  <div className={styles.gridLine} />
-                </div>
-              ))}
-            </div>
-
-            <div
-              className={styles.bars}
-              role="img"
-              aria-label="Monthly sessions used versus allocated plan capacity"
-            >
-              {monthly.map((item) => {
-                const usedPct = Math.min(
-                  100,
-                  Math.round((item.used / maxAllocated) * 100),
-                );
-                const allocatedPct = Math.min(
-                  100,
-                  Math.round((item.allocated / maxAllocated) * 100),
-                );
-
-                return (
-                  <div className={styles.barCol} key={item.month}>
-                    <div className={styles.trackWrap}>
-                      <div
-                        className={styles.trackBar}
-                        style={{ height: `${allocatedPct}%` }}
-                      >
-                        <div
-                          className={styles.usedBar}
-                          style={{ height: `${usedPct}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className={styles.xLabels}>
-            {monthly.map((item) => (
-              <span
-                key={item.month}
-                className="type-paragraph-xsmall"
-              >
-                {item.month}
-              </span>
-            ))}
-          </div>
-        </div>
+        <BarChart
+          data={chartData}
+          minScale={0}
+          maxScale={maxAllocated}
+          yTickCount={6}
+          size="sm"
+          ariaLabel="Monthly sessions used versus allocated plan capacity"
+        />
       </Card>
     </section>
   );

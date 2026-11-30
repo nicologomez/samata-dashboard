@@ -51,10 +51,12 @@ type Props<T, K extends string> = {
   renderCell: (row: T, columnKey: K) => ReactNode;
   selectable?: boolean;
   hasRowAction?: boolean;
+  twoRowActions?: boolean;
   actionColumnWidth?: string;
   showActionHeaderLabel?: boolean;
   actionHeaderLabel?: string;
   renderRowAction?: (row: T) => ReactNode;
+  renderSecondaryRowAction?: (row: T) => ReactNode;
   footerSummary?: string;
   showAllLabel?: string;
   onShowAll?: () => void;
@@ -73,10 +75,12 @@ export function DataTable<T, K extends string>({
   renderCell,
   selectable = false,
   hasRowAction = false,
-  actionColumnWidth = "48px",
+  twoRowActions = false,
+  actionColumnWidth,
   showActionHeaderLabel = false,
   actionHeaderLabel = "Actions",
   renderRowAction,
+  renderSecondaryRowAction,
   footerSummary,
   showAllLabel,
   onShowAll,
@@ -106,13 +110,16 @@ export function DataTable<T, K extends string>({
   const allChecked = rowKeys.length > 0 && selectedCount === rowKeys.length;
   const someChecked = selectedCount > 0 && selectedCount < rowKeys.length;
 
+  const resolvedActionWidth =
+    actionColumnWidth ?? (twoRowActions ? "96px" : "48px");
+
   const gridTemplate = [
     selectable ? "48px" : null,
     ...columns.map((col) => {
       if (col.weight !== undefined) return `minmax(0, ${col.weight}fr)`;
       return col.width ? col.width : "minmax(0, 1fr)";
     }),
-    hasRowAction ? actionColumnWidth : null,
+    hasRowAction ? resolvedActionWidth : null,
   ]
     .filter(Boolean)
     .join(" ");
@@ -260,9 +267,21 @@ export function DataTable<T, K extends string>({
                   ))}
                   {hasRowAction && (
                     <div role="cell" className={`${styles.td} ${styles.actionCol}`}>
-                      <div className={styles.centerCell}>
-                        {renderRowAction?.(row)}
-                      </div>
+                      {twoRowActions ? (
+                        <div className={styles.actionSplit}>
+                          <div className={styles.actionSlot}>
+                            {renderRowAction?.(row)}
+                          </div>
+                          <span className={styles.actionDivider} aria-hidden="true" />
+                          <div className={styles.actionSlot}>
+                            {renderSecondaryRowAction?.(row)}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className={styles.centerCell}>
+                          {renderRowAction?.(row)}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

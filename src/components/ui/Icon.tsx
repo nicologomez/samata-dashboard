@@ -59,10 +59,26 @@ export const iconNames = [
   "warning",
   "filter-lines",
   "settings-02",
+  "eye",
+  "eye-off",
+  "edit-02",
+  "check-done-01",
 ] as const;
 
 export type IconName = (typeof iconNames)[number];
-export type IconSize = 8 | 12 | 14 | 16 | 18 | 20 | 24 | 28 | 32 | 36 | 40;
+export type IconSize =
+  | 8
+  | 12
+  | 14
+  | 16
+  | 18
+  | 20
+  | 22
+  | 24
+  | 28
+  | 32
+  | 36
+  | 40;
 
 type Props = {
   name: IconName;

@@ -69,11 +69,17 @@
   .leftIcon,
   .chevron {
     flex: none;
-    color: var(--icon-secondary);
+    color: var(--interactive-primary);
+    transition: color 120ms ease;
   }
 
+  .trigger:hover .chevron {
+    color: var(--interactive-primary-hover);
+  }
+
+  .trigger:active .chevron,
   .field[data-open="true"] .chevron {
-    color: var(--input-boxes-border-focus);
+    color: var(--interactive-primary-pressed);
   }
 
   .menuPopover {

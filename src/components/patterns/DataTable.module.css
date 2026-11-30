@@ -132,8 +132,29 @@
 
   .td.actionCol .centerCell {
     width: 100%;
-    gap: var(--space-md);
-    padding-inline: var(--space-sm);
+    padding-inline: var(--space-xs);
+  }
+
+  .actionSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stroke-sm) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding-block: var(--space-xl);
+  }
+
+  .actionSlot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .actionDivider {
+    width: var(--stroke-sm);
+    height: 100%;
+    background: var(--border-subtle);
   }
 
   .footer {
@@ -196,7 +217,6 @@
   }
 
   .pagerBtn:hover {
-    background: var(--interactive-tertiary-hover);
     color: var(--interactive-primary-hover);
   }
 

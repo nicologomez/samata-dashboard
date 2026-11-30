@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { downloadCsv } from "@/lib/exportCsv";
+import { paginateItems } from "@/lib/pagination";
 import type {
   BillingTabId,
   ContractTermsSummary,
@@ -9,16 +11,20 @@ import type {
   PaymentMethodSummary,
 } from "@/types/employerBilling";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import type { DropdownOption } from "@/components/ui/DropdownMenu";
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { Pill, type PillTone } from "@/components/ui/Pill";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Toggle } from "@/components/ui/Toggle";
 import {
   DataTable,
   type DataTableColumn,
 } from "@/components/patterns/DataTable";
+import {
+  BillingContractPanel,
+  BillingPaymentPanel,
+} from "./BillingSecondaryTabs";
 import styles from "./ManageBillingSection.module.css";
 
 type ColumnKey =
@@ -48,7 +54,12 @@ const statusPillMap: Record<
   overdue: { label: "Overdue", tone: "error" },
 };
 
-const filterCycle: readonly StatusFilter[] = ["all", "ongoing", "paid"];
+const statusFilterOptions: readonly DropdownOption<StatusFilter>[] = [
+  { value: "all", label: "All Invoices" },
+  { value: "ongoing", label: "Ongoing" },
+  { value: "paid", label: "Paid" },
+  { value: "overdue", label: "Overdue" },
+];
 
 function formatCurrency(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
@@ -158,7 +169,6 @@ export function ManageBillingSection({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [showAll, setShowAll] = useState(false);
   const [page, setPage] = useState(0);
-  const [autoPay, setAutoPay] = useState(paymentMethod.autoPayEnabled);
 
   const filteredInvoices = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -173,51 +183,38 @@ export function ManageBillingSection({
     });
   }, [invoices, query, statusFilter]);
 
-  const maxPage = Math.max(0, Math.ceil(filteredInvoices.length / PAGE_SIZE) - 1);
-  const safePage = Math.min(page, maxPage);
-
-  const visibleInvoices = useMemo(() => {
-    if (showAll) return filteredInvoices;
-    const start = safePage * PAGE_SIZE;
-    return filteredInvoices.slice(start, start + PAGE_SIZE);
-  }, [filteredInvoices, showAll, safePage]);
-
-  function cycleFilter() {
-    const idx = filterCycle.indexOf(statusFilter);
-    const next = filterCycle[(idx + 1) % filterCycle.length];
-    setStatusFilter(next);
-    setPage(0);
-  }
-
-  function exportCsv(rows: readonly InvoiceRecord[]) {
-    const header = "Invoice,Period,Seats,Amount,Status,Date";
-    const lines = rows.map(
-      (r) =>
-        `${r.invoiceNumber},"${r.period}",${r.seats},${r.amount},${statusPillMap[r.status].label},"${r.date}"`,
-    );
-    const csv = [header, ...lines].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "samata-invoices.csv";
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  const startIndex = showAll || visibleInvoices.length === 0 ? 1 : safePage * PAGE_SIZE + 1;
-  const endIndex = showAll
-    ? visibleInvoices.length
-    : safePage * PAGE_SIZE + visibleInvoices.length;
   const totalCount =
     query.trim() || statusFilter !== "all"
       ? filteredInvoices.length
       : totalInvoices;
 
-  const footerSummary =
-    visibleInvoices.length === 0
-      ? "No matching invoices"
-      : `Showing ${startIndex}-${endIndex} of ${totalCount} Invoices History`;
+  const {
+    maxPage,
+    visibleItems: visibleInvoices,
+    footerSummary,
+  } = useMemo(
+    () =>
+      paginateItems(filteredInvoices, {
+        page,
+        pageSize: PAGE_SIZE,
+        showAll,
+        totalCountOverride: totalCount,
+        entityLabel: "Invoices History",
+        emptyLabel: "No matching invoices",
+      }),
+    [filteredInvoices, page, showAll, totalCount],
+  );
+
+  function exportCsv(rows: readonly InvoiceRecord[]) {
+    downloadCsv(
+      "samata-invoices.csv",
+      "Invoice,Period,Seats,Amount,Status,Date",
+      rows.map(
+        (r) =>
+          `${r.invoiceNumber},"${r.period}",${r.seats},${r.amount},${statusPillMap[r.status].label},"${r.date}"`,
+      ),
+    );
+  }
 
   return (
     <section
@@ -255,17 +252,20 @@ export function ManageBillingSection({
                 }}
                 className={styles.searchField}
               />
-              <Button
-                variant="secondary"
-                size="xs"
-                showLeftIcon
-                leftIcon="settings-04"
-                onClick={cycleFilter}
-              >
-                {statusFilter === "all"
-                  ? "Filter"
-                  : statusPillMap[statusFilter].label}
-              </Button>
+              <FilterMenu
+                ariaLabel="Filter invoices by status"
+                label={
+                  statusFilter === "all"
+                    ? "Filter"
+                    : statusPillMap[statusFilter].label
+                }
+                options={statusFilterOptions}
+                value={statusFilter}
+                onSelect={(next) => {
+                  setStatusFilter(next);
+                  setPage(0);
+                }}
+              />
               <Button
                 variant="primary"
                 size="xs"
@@ -287,29 +287,29 @@ export function ManageBillingSection({
             renderCell={renderInvoiceCell}
             selectable
             hasRowAction
-            actionColumnWidth="90px"
+            twoRowActions
             showActionHeaderLabel
             actionHeaderLabel="Actions"
             renderRowAction={(row) => (
-              <>
-                <Button
-                  variant="basic"
-                  state="transparent"
-                  size="sm"
-                  mode="icon"
-                  leftIcon="download-01"
-                  aria-label={`Download ${row.invoiceNumber}`}
-                  onClick={() => exportCsv([row])}
-                />
-                <Button
-                  variant="basic"
-                  state="transparent"
-                  size="sm"
-                  mode="icon"
-                  leftIcon="three-dot"
-                  aria-label={`More actions for ${row.invoiceNumber}`}
-                />
-              </>
+              <Button
+                variant="basic"
+                state="transparent"
+                size="sm"
+                mode="icon"
+                leftIcon="download-01"
+                aria-label={`Download ${row.invoiceNumber}`}
+                onClick={() => exportCsv([row])}
+              />
+            )}
+            renderSecondaryRowAction={(row) => (
+              <Button
+                variant="basic"
+                state="transparent"
+                size="sm"
+                mode="icon"
+                leftIcon="three-dot"
+                aria-label={`More actions for ${row.invoiceNumber}`}
+              />
             )}
             footerSummary={footerSummary}
             showAllLabel={showAll ? "Show Page" : "Show All"}
@@ -327,95 +327,11 @@ export function ManageBillingSection({
       )}
 
       {activeTab === "payment-method" && (
-        <div className={styles.panelGrid}>
-          <Card
-            surface="default"
-            padding="none"
-            elevation="xs"
-            className={styles.detailCard}
-          >
-            <div className={styles.detailHeader}>
-              <div>
-                <h3 className="type-heading-h6">Primary Payment Method</h3>
-                <p className={`${styles.muted} type-paragraph-small`}>
-                  {paymentMethod.brand} ending in {paymentMethod.last4}
-                </p>
-              </div>
-              <Pill variant="display" tone="success">
-                Default
-              </Pill>
-            </div>
-
-            <dl className={styles.metaList}>
-              <div className={styles.metaRow}>
-                <dt className="type-label-medium-small">Expiration</dt>
-                <dd className="type-paragraph-small">{paymentMethod.expiry}</dd>
-              </div>
-              <div className={styles.metaRow}>
-                <dt className="type-label-medium-small">Billing Contact</dt>
-                <dd className="type-paragraph-small">
-                  {paymentMethod.billingEmail}
-                </dd>
-              </div>
-              <div className={styles.metaRow}>
-                <dt className="type-label-medium-small">Auto-Pay</dt>
-                <dd className={styles.toggleValue}>
-                  <Toggle
-                    checked={autoPay}
-                    onCheckedChange={setAutoPay}
-                    label="Automatic invoice payment"
-                  />
-                </dd>
-              </div>
-            </dl>
-          </Card>
-        </div>
+        <BillingPaymentPanel paymentMethod={paymentMethod} />
       )}
 
       {activeTab === "contract" && (
-        <div className={styles.panelGrid}>
-          <Card
-            surface="default"
-            padding="none"
-            elevation="xs"
-            className={styles.detailCard}
-          >
-            <div className={styles.detailHeader}>
-              <div>
-                <h3 className="type-heading-h6">
-                  {contractTerms.agreementName}
-                </h3>
-                <p className={`${styles.muted} type-paragraph-small`}>
-                  {contractTerms.pricingModel}
-                </p>
-              </div>
-              <Pill variant="display" tone="info">
-                Active Term
-              </Pill>
-            </div>
-
-            <dl className={styles.metaList}>
-              <div className={styles.metaRow}>
-                <dt className="type-label-medium-small">Seat Rate</dt>
-                <dd className="type-paragraph-small">
-                  {contractTerms.seatRate}
-                </dd>
-              </div>
-              <div className={styles.metaRow}>
-                <dt className="type-label-medium-small">Term Period</dt>
-                <dd className="type-paragraph-small">
-                  {contractTerms.termPeriod}
-                </dd>
-              </div>
-              <div className={styles.metaRow}>
-                <dt className="type-label-medium-small">Renewal Notice</dt>
-                <dd className="type-paragraph-small">
-                  {contractTerms.renewalNotice}
-                </dd>
-              </div>
-            </dl>
-          </Card>
-        </div>
+        <BillingContractPanel contractTerms={contractTerms} />
       )}
     </section>
   );

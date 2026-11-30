@@ -1,5 +1,6 @@
 import type { EmployerDashboardData } from "@/types/employer";
 import { employerQuickActions } from "@/config/navigation";
+import { Icon } from "@/components/ui/Icon";
 import { AtAGlance } from "@/features/dashboard/AtAGlance";
 import { EmployeeParticipation } from "@/features/dashboard/EmployeeParticipation";
 import { CareAccess } from "@/features/dashboard/CareAccess";
@@ -19,11 +20,13 @@ export function EmployerDashboardView({
         <span className="type-paragraph-small">
           👋 Welcome back, {data.profile.user.split(" ")[0]}!
         </span>
-        <span className="type-paragraph-small">
-          <span
+        <span className={`${styles.syncStatus} type-paragraph-small`}>
+          <Icon
+            name="dot-small"
+            size={16}
             className={styles.statusDot}
-            data-connected={data.profile.syncConnected}
-          />{" "}
+            data-connected={data.profile.syncConnected ? "true" : undefined}
+          />
           BambooHR Sync:{" "}
           {data.profile.syncConnected ? "Connected" : "Disconnected"}
         </span>
@@ -39,7 +42,11 @@ export function EmployerDashboardView({
         {/* Band 2: Employee Participation + Care Access + Quick Actions */}
         <div className={styles.row}>
           <div className={styles.analytics}>
-            <EmployeeParticipation trendsByPeriod={data.trendsByPeriod} />
+            <EmployeeParticipation
+              trendsByPeriod={data.trendsByPeriod}
+              showYAxis
+              showArea
+            />
             <CareAccess data={data} />
           </div>
           <aside className={styles.rail} aria-label="Quick actions">

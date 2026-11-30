@@ -48,7 +48,7 @@ export const employerDashboardFixture: EmployerDashboardData = {
         unit: "%",
         change: 2,
         tone: "positive",
-        note: "Demo weekly enrollment snapshot",
+        note: "Eligible employees enrolled this week",
         progress: 67,
       },
       {
@@ -57,7 +57,7 @@ export const employerDashboardFixture: EmployerDashboardData = {
         value: 35,
         change: 4,
         tone: "positive",
-        note: "Demo completed sessions this week",
+        note: "Completed sessions this week (anonymized)",
       },
       {
         id: "coverage",
@@ -66,7 +66,7 @@ export const employerDashboardFixture: EmployerDashboardData = {
         unit: "%",
         change: 1.5,
         tone: "positive",
-        note: "Demo weekly utilization snapshot",
+        note: "Portion of weekly session coverage used",
       },
     ],
     daily: [
@@ -77,7 +77,7 @@ export const employerDashboardFixture: EmployerDashboardData = {
         unit: "%",
         change: 1,
         tone: "positive",
-        note: "Demo daily enrollment snapshot",
+        note: "Eligible employees enrolled today",
         progress: 66,
       },
       {
@@ -86,7 +86,7 @@ export const employerDashboardFixture: EmployerDashboardData = {
         value: 7,
         change: -1,
         tone: "negative",
-        note: "Demo completed sessions today",
+        note: "Completed sessions today (anonymized)",
       },
       {
         id: "coverage",
@@ -95,7 +95,7 @@ export const employerDashboardFixture: EmployerDashboardData = {
         unit: "%",
         change: 0.8,
         tone: "positive",
-        note: "Demo daily utilization snapshot",
+        note: "Portion of daily session coverage used",
       },
     ],
   },

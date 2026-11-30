@@ -67,20 +67,77 @@ export interface InvoiceRecord {
   readonly date: string;
 }
 
-export interface PaymentMethodSummary {
-  readonly brand: string;
+export type PaymentCardNetwork = "visa" | "mastercard";
+
+export type PaymentCardRole = "Primary" | "Backup";
+
+export interface SavedPaymentCard {
+  readonly id: string;
+  readonly network: PaymentCardNetwork;
+  readonly label: string;
   readonly last4: string;
   readonly expiry: string;
-  readonly billingEmail: string;
-  readonly autoPayEnabled: boolean;
+  readonly role: PaymentCardRole;
+}
+
+export interface BillingRecipient {
+  readonly id: string;
+  readonly name: string;
+  readonly email: string;
+  readonly role: string;
+  readonly avatarSrc?: string;
+  readonly avatarBackground?: string;
+}
+
+export interface BillingAddress {
+  readonly companyName: string;
+  readonly street: string;
+  readonly cityStateZip: string;
+  readonly country: string;
+  readonly taxId: string;
+}
+
+export interface BillingNotificationPref {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly enabled: boolean;
+}
+
+export interface PaymentMethodSummary {
+  readonly cards: readonly SavedPaymentCard[];
+  readonly recipients: readonly BillingRecipient[];
+  readonly address: BillingAddress;
+  readonly notifications: readonly BillingNotificationPref[];
+}
+
+export interface ContractSpendRow {
+  readonly id: string;
+  readonly label: string;
+  readonly amount: string;
+}
+
+export interface BillingPolicyItem {
+  readonly id: string;
+  readonly heading: string;
+  readonly body: string;
 }
 
 export interface ContractTermsSummary {
+  readonly organizationName: string;
   readonly agreementName: string;
-  readonly pricingModel: string;
-  readonly seatRate: string;
-  readonly termPeriod: string;
+  readonly startDate: string;
+  readonly endDate: string;
+  readonly billingCycle: string;
+  readonly autoRenewEnabled: boolean;
+  readonly eligibleEmployees: number;
+  readonly successManagerName: string;
   readonly renewalNotice: string;
+  readonly benefitScopeSubtitle: string;
+  readonly benefitScopeItems: readonly string[];
+  readonly benefitScopeNote: string;
+  readonly spendSummary: readonly ContractSpendRow[];
+  readonly howBillingWorks: readonly BillingPolicyItem[];
 }
 
 export interface EmployerBillingData {

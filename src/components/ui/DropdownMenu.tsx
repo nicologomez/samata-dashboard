@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { InputField } from "./FormControls";
 import { Icon, type IconName } from "./Icon";
+import { InputField } from "./InputField";
 import { ScrollArea } from "./ScrollArea";
 import styles from "./DropdownMenu.module.css";
 

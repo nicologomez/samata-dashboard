@@ -1,14 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Link from "next/link";
 import { employerNav, inboxLink, type NavGroup } from "@/config/navigation";
 import type { EmployerShellData } from "@/types/employer";
-import { Icon } from "@/components/ui/Icon";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import { QuotaCard } from "@/components/patterns/QuotaCard";
 import { AddEmployeeDialog } from "@/features/employees/AddEmployeeDialog";
 import { PortalShell } from "./PortalShell";
-import sidebarStyles from "./Sidebar.module.css";
 
 const primaryGroups: readonly NavGroup[] = ["Overview", "Workspace"];
 
@@ -32,23 +29,17 @@ export function EmployerShell({ children, data }: Props) {
   };
 
   const quotaCard = (
-    <section className={sidebarStyles.usage} aria-label="Sessions this month">
-      <span className="type-paragraph-small">Sessions this month</span>
-      <strong className="type-heading-alt-medium-h3">
-        {data.sessionUsage.used}
-      </strong>
-      <ProgressBar
-        label="Sessions used out of monthly allowance"
-        value={data.sessionUsage.used}
-        max={data.sessionUsage.limit}
-      />
-      <small className="type-label-medium-medium">
-        {data.sessionUsage.used} of {data.sessionUsage.limit} used
-      </small>
-      <Link className="type-label-medium-small" href="/analytics">
-        View Details <Icon name="arrow-right" size={12} />
-      </Link>
-    </section>
+    <QuotaCard
+      title="Sessions this month"
+      value={data.sessionUsage.used}
+      progress={data.sessionUsage.used}
+      max={data.sessionUsage.limit}
+      progressLabel="Sessions used out of monthly allowance"
+      progressVariant="circles"
+      caption={`${data.sessionUsage.used} of ${data.sessionUsage.limit} used`}
+      href="/analytics"
+      ctaLabel="View Details"
+    />
   );
 
   return (
@@ -73,7 +64,6 @@ export function EmployerShell({ children, data }: Props) {
         }}
         primaryAction={{
           label: "Add Employees",
-          icon: "plus",
           onClick: () => setInviteOpen(true),
         }}
       >

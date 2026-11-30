@@ -2,12 +2,26 @@
   .track {
     display: inline-flex;
     align-items: center;
+    width: fit-content;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
     background: var(--bg-primary);
     border: var(--stroke-sm) solid var(--border-default);
     border-radius: var(--radius-full);
+  }
+
+  .track[data-scrollable="true"] {
+    cursor: grab;
+  }
+
+  .track[data-dragging="true"] {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .track[data-dragging="true"] .segment {
+    cursor: grabbing;
   }
 
   .track::-webkit-scrollbar {

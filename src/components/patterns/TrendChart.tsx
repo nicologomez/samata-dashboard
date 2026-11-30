@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { maxSeriesValue } from "@/lib/trends";
 import styles from "./TrendChart.module.css";
 
@@ -20,23 +21,33 @@ type Props<T extends object> = {
   showArea?: boolean;
 };
 
-const ySteps = [0, 0.25, 0.5, 0.75, 1] as const;
+type Point = { readonly x: number; readonly y: number };
+
+const PLOT_WIDTH = 1000;
+const PLOT_HEIGHT = 200;
+const VERTICAL_LINE_OFFSET = 0.045;
+const yStepsDescending = [1, 0.75, 0.5, 0.25, 0] as const;
 
 function buildCoords<T extends object>(
   data: readonly T[],
   key: keyof T & string,
   max: number,
-  xStart: number,
-  plotWidth: number,
-): readonly { x: number; y: number }[] {
+  width: number,
+  height: number,
+  yOffsetRatio = 0,
+): readonly Point[] {
   const stepCount = Math.max(1, data.length - 1);
-  return data.map((point, index) => ({
-    x: xStart + (index * plotWidth) / stepCount,
-    y: 178 - ((Number(point[key]) || 0) / max) * 162,
-  }));
+  return data.map((point, index) => {
+    const valueRatio = Math.max(0, Math.min(1, (Number(point[key]) || 0) / max));
+    const yRatio = Math.min(1, 1 - valueRatio + yOffsetRatio);
+    return {
+      x: (index * width) / stepCount,
+      y: yRatio * height,
+    };
+  });
 }
 
-function smoothPath(coords: readonly { x: number; y: number }[]): string {
+function smoothPath(coords: readonly Point[]): string {
   return coords.reduce((acc, pt, idx) => {
     if (idx === 0) return `M ${pt.x} ${pt.y}`;
     const prev = coords[idx - 1];
@@ -45,7 +56,16 @@ function smoothPath(coords: readonly { x: number; y: number }[]): string {
   }, "");
 }
 
-/** Generic multi-series SVG trend chart with optional Y-axis ticks and area fill. */
+function closeAreaPath(
+  coords: readonly Point[],
+  width: number,
+  height: number,
+): string {
+  if (coords.length < 2) return "";
+  return `${smoothPath(coords)} L ${coords[coords.length - 1]?.x ?? width} ${height} L ${coords[0]?.x ?? 0} ${height} Z`;
+}
+
+/** Generic multi-series smooth trend chart with crisp HTML X/Y axes, horizontal rules, and dynamic area vertical hatching. */
 export function TrendChart<T extends object>({
   data,
   labelKey,
@@ -56,6 +76,8 @@ export function TrendChart<T extends object>({
   showYAxis = false,
   showArea = false,
 }: Props<T>) {
+  const instanceId = useId().replace(/:/g, "");
+
   if (data.length === 0) {
     return (
       <p role="status" className="type-paragraph-small">
@@ -64,89 +86,150 @@ export function TrendChart<T extends object>({
     );
   }
 
+  const areaGradientId = `trend-area-${instanceId}`;
+  const verticalClipId = `trend-vlines-${instanceId}`;
+
   const rawMax = maxSeriesValue(
     data,
     series.map((item) => item.key),
   );
-  const niceMax = showYAxis ? Math.ceil(rawMax / 40) * 40 : rawMax;
-  const xStart = showYAxis ? 42 : 34;
-  const xEnd = 768;
-  const plotWidth = xEnd - xStart;
-  const stepCount = Math.max(1, data.length - 1);
+  const niceMax = Math.max(
+    1,
+    showYAxis ? Math.ceil(rawMax / 40) * 40 : rawMax,
+  );
 
   const primary = series[0];
-  const primaryCoords = primary
-    ? buildCoords(data, primary.key, niceMax, xStart, plotWidth)
-    : [];
-  const primaryPath = smoothPath(primaryCoords);
-  const areaPath =
-    showArea && primaryCoords.length > 1
-      ? `${primaryPath} L ${primaryCoords[primaryCoords.length - 1].x} 178 L ${primaryCoords[0].x} 178 Z`
-      : "";
+  const primaryAreaCoords =
+    showArea && primary
+      ? buildCoords(data, primary.key, niceMax, PLOT_WIDTH, PLOT_HEIGHT)
+      : [];
+  const primaryClipCoords =
+    showArea && primary
+      ? buildCoords(data, primary.key, niceMax, 1, 1, VERTICAL_LINE_OFFSET)
+      : [];
+
+  const areaPath = closeAreaPath(primaryAreaCoords, PLOT_WIDTH, PLOT_HEIGHT);
+  const verticalClipPath = closeAreaPath(primaryClipCoords, 1, 1);
 
   return (
-    <div className={styles.wrap}>
-      <svg viewBox="0 0 786 208" role="img" aria-label={ariaLabel}>
-        <title>{title}</title>
-        <defs>
-          <linearGradient id="trend-area-blue" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--color-blue-100)" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="var(--color-blue-50)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+    <div
+      className={styles.chart}
+      data-no-y={!showYAxis ? "true" : undefined}
+      role="img"
+      aria-label={ariaLabel}
+    >
+      {showYAxis && (
+        <div className={styles.yAxis} aria-hidden="true">
+          {yStepsDescending.map((ratio) => (
+            <span key={ratio} className="type-paragraph-xsmall">
+              {Math.round(niceMax * ratio)}
+            </span>
+          ))}
+        </div>
+      )}
 
-        {ySteps.map((ratio) => {
-          const y = 178 - ratio * 162;
-          const tickVal = Math.round(niceMax * ratio);
-          return (
-            <g key={ratio}>
-              <line
-                x1={xStart}
-                x2={xEnd}
-                y1={y}
-                y2={y}
-                className={styles.gridline}
-              />
-              {showYAxis && (
-                <text
-                  x={xStart - 10}
-                  y={y + 4}
-                  textAnchor="end"
-                  className={`${styles.axisLabel} type-paragraph-xsmall`}
-                >
-                  {tickVal}
-                </text>
+      <div className={styles.plotStage}>
+        <div className={styles.gridlines} aria-hidden="true">
+          {yStepsDescending.map((ratio) => (
+            <div key={ratio} className={styles.gridLine} />
+          ))}
+        </div>
+
+        <div className={styles.plotInner}>
+          {showArea && areaPath && (
+            <>
+              <svg
+                className={styles.areaSvg}
+                viewBox={`0 0 ${PLOT_WIDTH} ${PLOT_HEIGHT}`}
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id={areaGradientId}
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0%"
+                      stopColor="var(--color-blue-100)"
+                      stopOpacity="0.45"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor="var(--color-blue-50)"
+                      stopOpacity="0.06"
+                    />
+                  </linearGradient>
+                </defs>
+                <path d={areaPath} fill={`url(#${areaGradientId})`} />
+              </svg>
+
+              {verticalClipPath && (
+                <>
+                  <svg className={styles.clipDefs} aria-hidden="true">
+                    <defs>
+                      <clipPath
+                        id={verticalClipId}
+                        clipPathUnits="objectBoundingBox"
+                      >
+                        <path d={verticalClipPath} />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                  <div
+                    className={styles.verticalLines}
+                    style={{ clipPath: `url(#${verticalClipId})` }}
+                    aria-hidden="true"
+                  />
+                </>
               )}
-            </g>
-          );
-        })}
+            </>
+          )}
 
-        {areaPath && <path d={areaPath} fill="url(#trend-area-blue)" />}
+          <svg
+            className={styles.linesSvg}
+            viewBox={`0 0 ${PLOT_WIDTH} ${PLOT_HEIGHT}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <title>{title}</title>
+            {series.map((item) => {
+              const coords = buildCoords(
+                data,
+                item.key,
+                niceMax,
+                PLOT_WIDTH,
+                PLOT_HEIGHT,
+              );
+              return (
+                <path
+                  key={item.key}
+                  d={smoothPath(coords)}
+                  fill="none"
+                  vectorEffect="non-scaling-stroke"
+                  className={`${styles.line} ${styles[`tone-${item.tone}`]}`}
+                />
+              );
+            })}
+          </svg>
+        </div>
+      </div>
 
-        {series.map((item) => {
-          const coords = buildCoords(data, item.key, niceMax, xStart, plotWidth);
-          return (
-            <path
-              key={item.key}
-              d={smoothPath(coords)}
-              fill="none"
-              className={`${styles.line} ${styles[`tone-${item.tone}`]}`}
-            />
-          );
-        })}
+      {showYAxis && <span aria-hidden="true" />}
 
+      <div className={styles.xAxis} aria-hidden="true">
         {data.map((point, index) => (
-          <text
+          <span
             key={`${String(point[labelKey])}-${index}`}
-            x={xStart + (index * plotWidth) / stepCount}
-            y="200"
-            textAnchor="middle"
-            className={`${styles.axisLabel} type-paragraph-xsmall`}
+            className="type-paragraph-xsmall"
           >
             {String(point[labelKey])}
-          </text>
+          </span>
         ))}
-      </svg>
+      </div>
     </div>
   );
 }

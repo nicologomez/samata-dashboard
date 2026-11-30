@@ -2,6 +2,7 @@ import type { EmployerDashboardData } from "@/types/employer";
 import { careStatusIcons } from "@/lib/care";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { Pill } from "@/components/ui/Pill";
 import styles from "./CareAccess.module.css";
 
@@ -41,12 +42,15 @@ export function CareAccess({
         <ul className={styles.statuses}>
           {data.care.map((item) => (
             <li key={item.label}>
-              <span className={styles.statusIcon} data-status={item.label}>
-                <Icon
-                  name={careStatusIcons[item.label] ?? "hourglass"}
-                  size={16}
-                />
-              </span>
+              <InitialsAvatar
+                size="sm"
+                tone="subtle"
+                showInitials={false}
+                showIcon
+                icon={careStatusIcons[item.label] ?? "hourglass"}
+                name={item.label}
+                className={styles.statusIcon}
+              />
 
               <strong className="type-heading-alt-italic-h6">
                 {item.count}

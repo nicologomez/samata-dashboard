@@ -20,9 +20,11 @@ import { QuickActions } from "@/features/dashboard/QuickActions";
 import { TaskList } from "@/features/dashboard/TaskList";
 import { employerBillingFixture } from "@/data/employerBilling";
 import { employerInboxFixture } from "@/data/employerInbox";
+import { loginPageFixture } from "@/data/authLogin";
 import { employerIntegrationsFixture } from "@/data/employerIntegrations";
 import { employerSettingsFixture } from "@/data/employerSettings";
 import { employerSupportFixture } from "@/data/employerSupport";
+import { LoginForm } from "@/features/auth/LoginForm";
 import { AccessSummary } from "@/features/employees/AccessSummary";
 import { AddEmployeeDialog } from "@/features/employees/AddEmployeeDialog";
 import { EmployeeList } from "@/features/employees/EmployeeList";
@@ -348,6 +350,18 @@ export function OrganismsTemplatesView({ itemId }: Props) {
         </div>
       );
 
+    case "o-auth":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Universal Authentication (LoginForm — Role-Agnostic Entry)
+          </h3>
+          <div className={styles.canvasLight}>
+            <LoginForm data={loginPageFixture} />
+          </div>
+        </div>
+      );
+
     case "o-inbox":
       return (
         <div className={styles.stage}>
@@ -364,9 +378,20 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Built Employer Views &amp; Responsive Breakpoint Standards
+            Built Views (/login + 8 Employer Views) &amp; Breakpoint Standards
           </h3>
           <div className={styles.gridCards}>
+            <article className={styles.archCard}>
+              <Pill variant="hash">/login</Pill>
+              <strong className="type-label-medium-medium">LoginView</strong>
+              <p className="type-paragraph-xsmall">
+                Universal split-screen portal entry (photo + Value Card on
+                aqua wash, LoginForm, and legal notice); backend resolves role.
+              </p>
+              <Button variant="secondary" size="xs" href="/login">
+                Open /login
+              </Button>
+            </article>
             <article className={styles.archCard}>
               <Pill variant="hash">/</Pill>
               <strong className="type-label-medium-medium">

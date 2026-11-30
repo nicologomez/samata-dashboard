@@ -9,7 +9,6 @@ import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { Button } from "@/components/ui/Button";
-import { Pill } from "@/components/ui/Pill";
 import styles from "./AvailableIntegrations.module.css";
 
 const categoryTabs: readonly {
@@ -32,6 +31,7 @@ export function AvailableIntegrations({ items }: Props) {
   const [connectedOverrides, setConnectedOverrides] = useState<
     Record<string, boolean>
   >({});
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const visibleItems = useMemo(
     () => items.filter((item) => item.category === activeTab),
@@ -66,6 +66,7 @@ export function AvailableIntegrations({ items }: Props) {
       <div className={styles.grid}>
         {visibleItems.map((item) => {
           const isConnected = connectedOverrides[item.id] ?? item.connected;
+          const isExpanded = expandedId === item.id;
           return (
             <Card
               key={item.id}
@@ -109,23 +110,37 @@ export function AvailableIntegrations({ items }: Props) {
                 <p className={`${styles.description} type-paragraph-small`}>
                   {item.description}
                 </p>
+
+                {isExpanded && (
+                  <p className={`${styles.detailNote} type-paragraph-xsmall`}>
+                    Status: {isConnected ? "Active connection syncing automatically." : "Ready to authorize via OAuth / SCIM credentials."}
+                  </p>
+                )}
               </div>
 
               <div className={styles.footer}>
-                <Button variant="secondary" size="xs" onClick={() => {}}>
-                  Details
+                <Button
+                  variant="secondary"
+                  size="xs"
+                  aria-expanded={isExpanded}
+                  onClick={() =>
+                    setExpandedId((prev) => (prev === item.id ? null : item.id))
+                  }
+                >
+                  {isExpanded ? "Hide Details" : "Details"}
                 </Button>
 
                 {isConnected ? (
-                  <Pill
-                    variant="display"
-                    tone="plain"
+                  <Button
+                    variant="pills"
+                    size="xs"
+                    showLeftIcon
                     leftIcon="dot-small"
-                    className={styles.connectedPill}
+                    className={styles.connectedBtn}
                     onClick={() => toggleConnection(item)}
                   >
                     Connected
-                  </Pill>
+                  </Button>
                 ) : (
                   <Button
                     variant="primary"

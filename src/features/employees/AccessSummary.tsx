@@ -1,7 +1,7 @@
 import type { AccessSummaryData } from "@/types/employerEmployees";
 import { careStatusIcons } from "@/lib/care";
 import { Card } from "@/components/ui/Card";
-import { Icon } from "@/components/ui/Icon";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { Pill } from "@/components/ui/Pill";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import styles from "./AccessSummary.module.css";
@@ -27,12 +27,15 @@ export function AccessSummary({ data }: Props) {
         <ul className={styles.timeline}>
           {data.care.map((item) => (
             <li key={item.label} className={styles.row}>
-              <span className={styles.iconCircle} aria-hidden="true">
-                <Icon
-                  name={careStatusIcons[item.label] ?? "hourglass"}
-                  size={12}
-                />
-              </span>
+              <InitialsAvatar
+                size="xxs"
+                tone="subtle"
+                showInitials={false}
+                showIcon
+                icon={careStatusIcons[item.label] ?? "hourglass"}
+                name={item.label}
+                className={styles.iconCircle}
+              />
               <strong className={`${styles.count} type-heading-alt-italic-h6`}>
                 {item.count}
               </strong>

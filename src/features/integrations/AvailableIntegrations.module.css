@@ -89,6 +89,14 @@
   color: var(--text-primary);
 }
 
+.detailNote {
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
 .footer {
   display: flex;
   align-items: center;
@@ -98,12 +106,12 @@
   border-top: var(--stroke-sm) solid var(--border-subtle);
 }
 
-.connectedPill {
-  --pill-icon: var(--icon-success);
-  padding: var(--space-sm) var(--space-lg);
-  border: var(--stroke-sm) solid var(--border-default);
-  color: var(--interactive-primary);
-  cursor: pointer;
+.connectedBtn {
+  --button-foreground: var(--interactive-primary);
+}
+
+.connectedBtn > span:first-child {
+  color: var(--icon-success);
 }
 
 @media (max-width: 900px) {

@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { DropdownMenu, type DropdownOption } from "@/components/ui/DropdownMenu";
+import type { DropdownOption } from "@/components/ui/DropdownMenu";
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { Switcher, type SwitcherOption } from "@/components/ui/Switcher";
 import type {
   InboxFilterTab,
@@ -34,28 +36,6 @@ export function InboxFeed({ initialNotifications }: Props) {
   );
   const [activeTab, setActiveTab] = useState<InboxFilterTab>("all");
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>("All");
-  const [filterOpen, setFilterOpen] = useState(false);
-  const filterRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!filterOpen) return;
-    function onPointerDown(event: MouseEvent) {
-      if (!filterRef.current?.contains(event.target as Node)) {
-        setFilterOpen(false);
-      }
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setFilterOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [filterOpen]);
 
   const unreadCount = useMemo(
     () => notifications.filter((item) => item.unread).length,
@@ -141,40 +121,22 @@ export function InboxFeed({ initialNotifications }: Props) {
             Mark all as read
           </Button>
 
-          <div ref={filterRef} className={styles.filterAnchor}>
-            <Button
-              variant="basic"
-              state="transparent"
-              mode="icon"
-              size="xs"
-              leftIcon="filter-lines"
-              aria-label="Filter notifications by source"
-              aria-expanded={filterOpen}
-              aria-haspopup="listbox"
-              onClick={() => setFilterOpen((open) => !open)}
-            />
-            {filterOpen && (
-              <div className={styles.filterPopover}>
-                <DropdownMenu
-                  options={sourceFilterOptions}
-                  value={sourceFilter}
-                  showLeftIcon
-                  ariaLabel="Filter notifications by source"
-                  onSelect={(next) => {
-                    setSourceFilter(next);
-                    setFilterOpen(false);
-                  }}
-                />
-              </div>
-            )}
-          </div>
-
-          <Button
-            variant="basic"
-            state="transparent"
+          <FilterMenu
             mode="icon"
-            size="xs"
-            leftIcon="settings-02"
+            triggerShape="rounded-rect"
+            triggerState="transparent"
+            leftIcon="filter-lines"
+            showOptionLeftIcon
+            options={sourceFilterOptions}
+            value={sourceFilter}
+            onSelect={setSourceFilter}
+            ariaLabel="Filter notifications by source"
+          />
+
+          <RoundedRectangleButton
+            icon="settings-02"
+            size="md"
+            state="transparent"
             href="/settings"
             aria-label="Notification settings"
           />

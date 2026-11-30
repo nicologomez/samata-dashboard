@@ -20,20 +20,6 @@
   flex-wrap: wrap;
 }
 
-.filterAnchor {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.filterPopover {
-  position: absolute;
-  top: calc(100% + var(--space-sm));
-  right: 0;
-  z-index: 30;
-  min-width: 220px;
-}
-
 .feed {
   display: flex;
   flex-direction: column;
@@ -168,10 +154,5 @@
 
   .rowMain {
     gap: var(--space-lg);
-  }
-
-  .filterPopover {
-    right: 0;
-    min-width: 200px;
   }
 }

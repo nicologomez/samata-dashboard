@@ -1,27 +1,33 @@
 "use client";
 
 import { useState } from "react";
+import type { Period } from "@/types/common";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import {
   InputField,
   SelectField,
   TextField,
 } from "@/components/ui/FormControls";
+import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { NavButton } from "@/components/ui/NavButton";
+import { PeriodSelect } from "@/components/ui/PeriodSelect";
 import { Pill } from "@/components/ui/Pill";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Radio } from "@/components/ui/Radio";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { ScrollArea, ScrollBar } from "@/components/ui/ScrollArea";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Select } from "@/components/ui/Select";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Switcher } from "@/components/ui/Switcher";
+import { TabButton } from "@/components/ui/TabButton";
 import { TileButton } from "@/components/ui/TileButton";
 import { Toggle } from "@/components/ui/Toggle";
 import styles from "./DesignSystemHub.module.css";
@@ -57,7 +63,11 @@ export function PrimitivesView({ itemId }: Props) {
   const [switcherPills, setSwitcherPills] = useState<
     "all" | "pending" | "active" | "grace" | "off"
   >("all");
+  const [tabsReg, setTabsReg] = useState("overview");
+  const [tabsSm, setTabsSm] = useState("tab-1");
   const [selectVal, setSelectVal] = useState("all");
+  const [periodVal, setPeriodVal] = useState<Period>("monthly");
+  const [filterVal, setFilterVal] = useState<"all" | "active" | "pending">("all");
   const [searchVal, setSearchVal] = useState("");
   const [textVal, setTextVal] = useState("isabela@trilumenai.com");
   const [insetVal, setInsetVal] = useState("TrilumenAI Inc.");
@@ -279,6 +289,142 @@ export function PrimitivesView({ itemId }: Props) {
         </div>
       );
 
+    case "p-rounded-rectangle-button":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            RoundedRectangleButton (711:5599) — Sizes (md / sm) &amp; States
+          </h3>
+          <div className={styles.canvasMuted}>
+            <div className={styles.flexWrap}>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="md"
+                  state="default"
+                  staticState
+                  aria-label="md default"
+                />
+                <code className="type-paragraph-xsmall">md · Default</code>
+              </div>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="md"
+                  state="hover"
+                  staticState
+                  aria-label="md hover"
+                />
+                <code className="type-paragraph-xsmall">md · Hover</code>
+              </div>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="md"
+                  state="pressed"
+                  staticState
+                  aria-label="md pressed"
+                />
+                <code className="type-paragraph-xsmall">md · Pressed</code>
+              </div>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="md"
+                  state="transparent"
+                  staticState
+                  aria-label="md transparent"
+                />
+                <code className="type-paragraph-xsmall">md · Transparent</code>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.canvasMuted}>
+            <div className={styles.flexWrap}>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="sm"
+                  state="default"
+                  staticState
+                  aria-label="sm default"
+                />
+                <code className="type-paragraph-xsmall">sm · Default</code>
+              </div>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="sm"
+                  state="hover"
+                  staticState
+                  aria-label="sm hover"
+                />
+                <code className="type-paragraph-xsmall">sm · Hover</code>
+              </div>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="sm"
+                  state="pressed"
+                  staticState
+                  aria-label="sm pressed"
+                />
+                <code className="type-paragraph-xsmall">sm · Pressed</code>
+              </div>
+              <div className={styles.stackMd}>
+                <RoundedRectangleButton
+                  icon="close"
+                  size="sm"
+                  state="transparent"
+                  staticState
+                  aria-label="sm transparent"
+                />
+                <code className="type-paragraph-xsmall">sm · Transparent</code>
+              </div>
+            </div>
+          </div>
+
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Any Registered Icon + Interactive State (vs Inline Ink Ramp)
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <RoundedRectangleButton
+                icon="chevron-down"
+                size="md"
+                state="transparent"
+                aria-label="Profile dropdown specimen"
+              />
+              <RoundedRectangleButton
+                icon="menu"
+                size="md"
+                state="transparent"
+                aria-label="Menu specimen"
+              />
+              <RoundedRectangleButton
+                icon="filter-lines"
+                size="md"
+                state="transparent"
+                aria-label="Filter specimen"
+              />
+              <RoundedRectangleButton
+                icon="settings-02"
+                size="md"
+                state="transparent"
+                aria-label="Settings specimen"
+              />
+            </div>
+            <p className="type-paragraph-small" style={{ color: "var(--text-secondary)" }}>
+              Standalone chrome/dismiss triggers use <code>RoundedRectangleButton</code>;
+              table rows, card shelves (e.g. Employee Roster Sync), and inline
+              <code>PeriodSelect</code> chevrons use plain <code>--interactive-primary</code>{" "}
+              ink buttons (<code>Button variant=&quot;basic&quot; state=&quot;transparent&quot; mode=&quot;icon&quot;</code>).
+            </p>
+          </div>
+        </div>
+      );
+
     case "p-card":
       return (
         <div className={styles.stage}>
@@ -469,6 +615,44 @@ export function PrimitivesView({ itemId }: Props) {
                   ]}
                 />
               </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-filtermenu":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            FilterMenu — Button &amp; Icon Triggers Backed by DropdownMenu
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <FilterMenu
+                ariaLabel="Filter status demo"
+                label={filterVal === "all" ? "Filter" : filterVal}
+                value={filterVal}
+                onSelect={setFilterVal}
+                options={[
+                  { value: "all", label: "All Statuses" },
+                  { value: "active", label: "Active" },
+                  { value: "pending", label: "Pending" },
+                ]}
+              />
+              <FilterMenu
+                mode="icon"
+                variant="basic"
+                triggerState="transparent"
+                leftIcon="filter-lines"
+                ariaLabel="Compact icon filter demo"
+                value={filterVal}
+                onSelect={setFilterVal}
+                options={[
+                  { value: "all", label: "All Statuses" },
+                  { value: "active", label: "Active" },
+                  { value: "pending", label: "Pending" },
+                ]}
+              />
             </div>
           </div>
         </div>
@@ -716,13 +900,19 @@ export function PrimitivesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Progress Steps (0%, 35%, 68%, 100%)
+            ProgressBar — Linear Bar &amp; Circles Variants (--bg-primary track + --gradient-blue-600-500-600)
           </h3>
-          <div className={styles.canvasLight} style={{ maxWidth: 360 }}>
+          <div className={styles.canvasLight} style={{ maxWidth: 420 }}>
+            <span className="type-label-medium-small">variant=&quot;bar&quot;</span>
             <ProgressBar label="Empty progress" value={0} />
             <ProgressBar label="Low progress" value={35} />
             <ProgressBar label="Target progress" value={68} />
             <ProgressBar label="Complete progress" value={100} />
+
+            <span className="type-label-medium-small">variant=&quot;circles&quot; (auto-fits container width)</span>
+            <ProgressBar variant="circles" label="35% circles progress" value={35} />
+            <ProgressBar variant="circles" label="71% circles progress (142/200)" value={142} max={200} />
+            <ProgressBar variant="circles" label="100% circles progress" value={100} />
           </div>
         </div>
       );
@@ -812,6 +1002,27 @@ export function PrimitivesView({ itemId }: Props) {
                 ]}
                 onChange={setSelectVal}
               />
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-periodselect":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            PeriodSelect — Pre-configured Select Primitive
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <PeriodSelect
+                label="Interactive period select"
+                value={periodVal}
+                onChange={setPeriodVal}
+              />
+              <code className="type-paragraph-xsmall">
+                Selected period: {periodVal}
+              </code>
             </div>
           </div>
         </div>
@@ -950,6 +1161,80 @@ export function PrimitivesView({ itemId }: Props) {
                   <code className="type-paragraph-xsmall">{variant}</code>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-tabbutton":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            TabButton (1477:36521) — Regular (14px) &amp; sm (12px) States
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.gridCards}>
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">size=&quot;regular&quot;</span>
+                <div className={styles.flexWrap} role="tablist" aria-label="Regular tab buttons">
+                  <TabButton size="regular" active label="Clicked" />
+                  <TabButton size="regular" active={false} label="Default" />
+                </div>
+              </div>
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">size=&quot;sm&quot;</span>
+                <div className={styles.flexWrap} role="tablist" aria-label="Small tab buttons">
+                  <TabButton size="sm" active label="Clicked-sm" />
+                  <TabButton size="sm" active={false} label="Default-sm" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-horizontaltabs":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            HorizontalTabs (3119:104162) — Dynamic Tab Count &amp; Size Variants
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackMd}>
+              <span className="type-label-medium-small">
+                size=&quot;regular&quot; (4 tabs)
+              </span>
+              <HorizontalTabs
+                size="regular"
+                value={tabsReg}
+                onChange={setTabsReg}
+                tabs={[
+                  { id: "overview", label: "All" },
+                  { id: "open", label: "Open" },
+                  { id: "pending", label: "Pending" },
+                  { id: "resolved", label: "Resolved" },
+                ]}
+              />
+            </div>
+
+            <div className={styles.stackMd}>
+              <span className="type-label-medium-small">
+                size=&quot;sm&quot; (6+ tabs, dynamic width &amp; horizontal overflow safe)
+              </span>
+              <HorizontalTabs
+                size="sm"
+                value={tabsSm}
+                onChange={setTabsSm}
+                tabs={[
+                  { id: "tab-1", label: "Overview" },
+                  { id: "tab-2", label: "Sessions" },
+                  { id: "tab-3", label: "Utilization" },
+                  { id: "tab-4", label: "Cohorts" },
+                  { id: "tab-5", label: "Invoices" },
+                  { id: "tab-6", label: "Compliance" },
+                  { id: "tab-7", label: "Exports" },
+                ]}
+              />
             </div>
           </div>
         </div>

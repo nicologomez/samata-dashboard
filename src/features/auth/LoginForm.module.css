@@ -1,0 +1,89 @@
+.form {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-6xl);
+}
+
+.heading {
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.optionsRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.rememberControl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xl);
+  cursor: pointer;
+}
+
+.rememberLabel {
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.actionLink {
+  color: var(--interactive-link);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  transition: color 140ms ease;
+}
+
+.actionLink:hover {
+  color: var(--interactive-link-hover);
+}
+
+.feedbackError,
+.feedbackSuccess {
+  width: 100%;
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-md);
+  border: var(--stroke-sm) solid transparent;
+}
+
+.feedbackError {
+  background: var(--bg-error);
+  border-color: var(--border-error);
+  color: var(--text-error);
+}
+
+.feedbackSuccess {
+  background: var(--bg-success);
+  border-color: var(--border-success);
+  color: var(--text-success);
+}
+
+.submitStack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xl);
+}
+
+.submitButton {
+  width: 100%;
+}
+
+.signupPrompt {
+  color: var(--text-primary);
+  text-align: center;
+}

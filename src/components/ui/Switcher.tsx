@@ -1,6 +1,13 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { Icon, type IconName } from "./Icon";
 import styles from "./Switcher.module.css";
 
@@ -26,7 +33,7 @@ type Props<T extends string = string> = {
   className?: string;
 };
 
-/** Universal segmented pill switcher covering all Figma Switcher (713:13188) variants: sm, xs, and multi-pill Switcher2. */
+/** Universal segmented pill switcher covering all Figma Switcher (713:13188) variants with hug sizing and drag-to-scroll. */
 export function Switcher<T extends string = string>({
   options,
   value,
@@ -37,6 +44,92 @@ export function Switcher<T extends string = string>({
   fullWidth = false,
   className = "",
 }: Props<T>) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef({
+    active: false,
+    startX: 0,
+    startScroll: 0,
+    moved: false,
+  });
+  const [dragging, setDragging] = useState(false);
+  const [scrollable, setScrollable] = useState(false);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    function syncScrollable() {
+      const node = trackRef.current;
+      if (!node) return;
+      setScrollable(node.scrollWidth > node.clientWidth + 1);
+    }
+
+    syncScrollable();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(syncScrollable);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+    window.addEventListener("resize", syncScrollable);
+    return () => window.removeEventListener("resize", syncScrollable);
+  }, [options.length, variant, fullWidth]);
+
+  useEffect(() => {
+    function handlePointerMove(event: PointerEvent) {
+      if (!dragState.current.active) return;
+      const el = trackRef.current;
+      if (!el) return;
+      const dx = event.clientX - dragState.current.startX;
+      if (Math.abs(dx) > 4 && !dragState.current.moved) {
+        dragState.current.moved = true;
+        setDragging(true);
+      }
+      if (dragState.current.moved) {
+        el.scrollLeft = dragState.current.startScroll - dx;
+      }
+    }
+
+    function handlePointerUp() {
+      if (!dragState.current.active) return;
+      dragState.current.active = false;
+      setDragging(false);
+      if (dragState.current.moved) {
+        window.setTimeout(() => {
+          dragState.current.moved = false;
+        }, 0);
+      }
+    }
+
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+    };
+  }, []);
+
+  function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.button !== 0 || event.pointerType === "touch") return;
+    const el = trackRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+    dragState.current = {
+      active: true,
+      startX: event.clientX,
+      startScroll: el.scrollLeft,
+      moved: false,
+    };
+  }
+
+  function onClickCapture(event: ReactMouseEvent<HTMLDivElement>) {
+    if (dragState.current.moved) {
+      event.preventDefault();
+      event.stopPropagation();
+      dragState.current.moved = false;
+    }
+  }
+
   function moveFocus(currentIndex: number, step: number) {
     if (options.length === 0) return;
     let next = (currentIndex + step + options.length) % options.length;
@@ -77,10 +170,15 @@ export function Switcher<T extends string = string>({
 
   return (
     <div
+      ref={trackRef}
       role="tablist"
       aria-label={ariaLabel}
       data-variant={variant}
       data-full-width={fullWidth ? "true" : undefined}
+      data-scrollable={scrollable ? "true" : undefined}
+      data-dragging={dragging ? "true" : undefined}
+      onPointerDown={onPointerDown}
+      onClickCapture={onClickCapture}
       className={`${styles.track} ${className}`}
     >
       {options.map((option, index) => {

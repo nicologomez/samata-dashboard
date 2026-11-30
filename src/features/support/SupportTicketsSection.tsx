@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
+import { paginateItems } from "@/lib/pagination";
 import type {
   SupportTicketRecord,
   TicketPriority,
@@ -8,12 +9,15 @@ import type {
   TicketTabId,
 } from "@/types/employerSupport";
 import { Button } from "@/components/ui/Button";
+import type { DropdownOption } from "@/components/ui/DropdownMenu";
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import {
   InsetSelectField,
   InsetTextField,
 } from "@/components/ui/FormControls";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { Pill, type PillTone } from "@/components/ui/Pill";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
@@ -57,11 +61,11 @@ const priorityPillMap: Record<
   low: { label: "Low", tone: "plain" },
 };
 
-const priorityCycle: readonly PriorityFilter[] = [
-  "all",
-  "high",
-  "medium",
-  "low",
+const priorityFilterOptions: readonly DropdownOption<PriorityFilter>[] = [
+  { value: "all", label: "All Priorities" },
+  { value: "high", label: "High" },
+  { value: "medium", label: "Medium" },
+  { value: "low", label: "Low" },
 ];
 
 const columns: readonly DataTableColumn<SupportTicketRecord, ColumnKey>[] = [
@@ -180,21 +184,27 @@ export function SupportTicketsSection({ tickets, totalTickets }: Props) {
     });
   }, [ticketList, activeTab, priorityFilter, effectiveQuery]);
 
-  const maxPage = Math.max(0, Math.ceil(filteredTickets.length / PAGE_SIZE) - 1);
-  const safePage = Math.min(page, maxPage);
+  const countDenominator =
+    activeTab === "all" && priorityFilter === "all" && !effectiveQuery
+      ? totalTickets + (ticketList.length - tickets.length)
+      : filteredTickets.length;
 
-  const visibleTickets = useMemo(() => {
-    if (showAll) return filteredTickets;
-    const start = safePage * PAGE_SIZE;
-    return filteredTickets.slice(start, start + PAGE_SIZE);
-  }, [filteredTickets, showAll, safePage]);
-
-  function cyclePriority() {
-    const idx = priorityCycle.indexOf(priorityFilter);
-    const next = priorityCycle[(idx + 1) % priorityCycle.length];
-    setPriorityFilter(next);
-    setPage(0);
-  }
+  const {
+    maxPage,
+    visibleItems: visibleTickets,
+    footerSummary,
+  } = useMemo(
+    () =>
+      paginateItems(filteredTickets, {
+        page,
+        pageSize: PAGE_SIZE,
+        showAll,
+        totalCountOverride: countDenominator,
+        entityLabel: "Tickets",
+        emptyLabel: "No matching support tickets",
+      }),
+    [filteredTickets, page, showAll, countDenominator],
+  );
 
   function handleCreateTicket(event: FormEvent) {
     event.preventDefault();
@@ -226,21 +236,6 @@ export function SupportTicketsSection({ tickets, totalTickets }: Props) {
     setPage(0);
     setNewTicketOpen(false);
   }
-
-  const startNum =
-    showAll || visibleTickets.length === 0 ? 1 : safePage * PAGE_SIZE + 1;
-  const endNum = showAll
-    ? visibleTickets.length
-    : safePage * PAGE_SIZE + visibleTickets.length;
-  const countDenominator =
-    activeTab === "all" && priorityFilter === "all" && !effectiveQuery
-      ? totalTickets + (ticketList.length - tickets.length)
-      : filteredTickets.length;
-
-  const footerSummary =
-    visibleTickets.length === 0
-      ? "No matching support tickets"
-      : `Showing ${startNum}-${endNum} of ${countDenominator} Tickets`;
 
   return (
     <section
@@ -280,17 +275,20 @@ export function SupportTicketsSection({ tickets, totalTickets }: Props) {
               }}
               className={styles.searchField}
             />
-            <Button
-              variant="secondary"
-              size="xs"
-              showLeftIcon
-              leftIcon="settings-04"
-              onClick={cyclePriority}
-            >
-              {priorityFilter === "all"
-                ? "Filter"
-                : priorityPillMap[priorityFilter].label}
-            </Button>
+            <FilterMenu
+              ariaLabel="Filter tickets by priority"
+              label={
+                priorityFilter === "all"
+                  ? "Filter"
+                  : priorityPillMap[priorityFilter].label
+              }
+              options={priorityFilterOptions}
+              value={priorityFilter}
+              onSelect={(next) => {
+                setPriorityFilter(next);
+                setPage(0);
+              }}
+            />
             <Button
               variant="primary"
               size="xs"
@@ -309,12 +307,10 @@ export function SupportTicketsSection({ tickets, totalTickets }: Props) {
               <strong className="type-label-medium-medium">
                 Submit New Support Ticket
               </strong>
-              <Button
-                variant="basic"
+              <RoundedRectangleButton
+                icon="close"
+                size="sm"
                 state="transparent"
-                size="xs"
-                mode="icon"
-                leftIcon="close"
                 aria-label="Close new ticket form"
                 onClick={() => setNewTicketOpen(false)}
               />

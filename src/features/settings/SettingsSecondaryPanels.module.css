@@ -116,23 +116,6 @@
   color: var(--text-primary);
 }
 
-.menuBtn {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  color: var(--icon-secondary);
-}
-
-.menuBtn:hover {
-  background: var(--bg-primary-brand);
-  color: var(--icon-primary);
-}
-
 .permissionsGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) repeat(4, 90px);
