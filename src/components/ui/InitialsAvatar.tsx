@@ -28,7 +28,7 @@ type Props = {
   icon?: IconName;
   showInitials?: boolean;
   showIcon?: boolean;
-  tone?: "blue" | "soft" | "subtle";
+  tone?: "blue" | "orange" | "soft" | "subtle";
   className?: string;
 };
 

@@ -101,11 +101,12 @@ export function OverviewSection({ itemId }: Props) {
                 effects)
               </li>
               <li>
-                <code>src/components/ui/</code> (26 canonical UI primitive files &amp; 62 registered SVG icons, including <code>RoundedRectangleButton</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
+                <code>src/components/ui/</code> (27 canonical UI primitive files &amp; 64 registered SVG icons, including <code>Modal</code>, <code>RoundedRectangleButton</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
               </li>
               <li>
-                <code>src/components/patterns/</code> (10 data/KPI templates
-                including <code>BarChart</code>, <code>FunnelChart</code>,{" "}
+                <code>src/components/patterns/</code> (12 data/chrome molecules
+                including <code>WorkspaceCard</code>, <code>AccountDropdown</code>,{" "}
+                <code>BarChart</code>, <code>FunnelChart</code>,{" "}
                 <code>QuotaCard</code>, <code>TrendChart</code>, and{" "}
                 <code>DataTable</code>)
               </li>
@@ -281,6 +282,16 @@ export function OverviewSection({ itemId }: Props) {
               <code>DataTable</code> multi-action props.
             </li>
             <li>
+              Added <code>Modal</code>, <code>ModalTitle</code>, and{" "}
+              <code>ModalAction</code> (<code>1358:27560</code>) in{" "}
+              <code>src/components/ui/Modal.tsx</code>; promoted{" "}
+              <code>WorkspaceCard</code> (<code>374:845</code>) &amp;{" "}
+              <code>AccountDropdown</code> (<code>666:9476</code>) to{" "}
+              <code>src/components/patterns/</code>; wired seamless in-header{" "}
+              <code>GlobalSearchView</code> (<code>663:7745</code>),{" "}
+              <code>InboxModal</code>, and <code>AddEmployeeDialog</code>.
+            </li>
+            <li>
               Shipped universal <code>/login</code> (<code>LoginView</code> +{" "}
               <code>LoginForm</code> + <code>authService</code> role contract)
               and <code>/integrations</code>, <code>/billing</code>,{" "}
@@ -305,10 +316,6 @@ export function OverviewSection({ itemId }: Props) {
             <li>
               <strong>ActionMenu:</strong> Row-level popover menu for DataTable
               three-dot triggers across Employees &amp; Settings.
-            </li>
-            <li>
-              <strong>Modal / Dialog Shell:</strong> Reusable dialog container
-              extracted from <code>AddEmployeeDialog</code>.
             </li>
             <li>
               <strong>EmptyState:</strong> Shared zero-data card generalizing

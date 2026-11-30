@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { DropdownOption } from "@/components/ui/DropdownMenu";
@@ -8,11 +7,13 @@ import { FilterMenu } from "@/components/ui/FilterMenu";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { Switcher, type SwitcherOption } from "@/components/ui/Switcher";
-import type {
+import {
   InboxFilterTab,
   InboxNotification,
   InboxSourceCategory,
 } from "@/types/employerInbox";
+import { InboxNotificationList } from "./InboxNotificationList";
+import { useInboxNotifications } from "./useInboxNotifications";
 import styles from "./InboxFeed.module.css";
 
 type SourceFilter = "All" | InboxSourceCategory;
@@ -31,16 +32,10 @@ type Props = {
 };
 
 export function InboxFeed({ initialNotifications }: Props) {
-  const [notifications, setNotifications] = useState<readonly InboxNotification[]>(
-    initialNotifications,
-  );
+  const { notifications, unreadCount, markAsRead, toggleRead, markAllAsRead } =
+    useInboxNotifications(initialNotifications);
   const [activeTab, setActiveTab] = useState<InboxFilterTab>("all");
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>("All");
-
-  const unreadCount = useMemo(
-    () => notifications.filter((item) => item.unread).length,
-    [notifications],
-  );
 
   const visibleNotifications = useMemo(
     () =>
@@ -64,28 +59,6 @@ export function InboxFeed({ initialNotifications }: Props) {
     ],
     [unreadCount],
   );
-
-  function markAsRead(id: string) {
-    setNotifications((prev) =>
-      prev.map((item) =>
-        item.id === id && item.unread ? { ...item, unread: false } : item,
-      ),
-    );
-  }
-
-  function toggleRead(id: string) {
-    setNotifications((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, unread: !item.unread } : item,
-      ),
-    );
-  }
-
-  function markAllAsRead() {
-    setNotifications((prev) =>
-      prev.map((item) => (item.unread ? { ...item, unread: false } : item)),
-    );
-  }
 
   return (
     <section className={styles.section} aria-label="Inbox notifications">
@@ -144,61 +117,11 @@ export function InboxFeed({ initialNotifications }: Props) {
       </div>
 
       {visibleNotifications.length > 0 ? (
-        <ul className={styles.feed}>
-          {visibleNotifications.map((item) => (
-            <li
-              key={item.id}
-              data-unread={item.unread ? "true" : undefined}
-              className={styles.row}
-            >
-              <div className={styles.rowMain}>
-                <InitialsAvatar
-                  size="md"
-                  tone="subtle"
-                  showInitials={false}
-                  showIcon
-                  icon={item.icon}
-                  name={item.source}
-                  className={styles.rowAvatar}
-                />
-
-                <div className={styles.rowText}>
-                  <Link
-                    href={item.href}
-                    onClick={() => markAsRead(item.id)}
-                    className={`${styles.titleLink} type-label-medium-medium`}
-                  >
-                    {item.title}
-                  </Link>
-                  <p className={`${styles.summary} type-paragraph-small`}>
-                    {item.summary}
-                  </p>
-                  <span className={`${styles.meta} type-paragraph-xsmall`}>
-                    {item.timestampLabel} &middot; {item.source}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className={styles.readToggle}
-                onClick={() => toggleRead(item.id)}
-                aria-label={
-                  item.unread
-                    ? `Mark "${item.title}" as read`
-                    : `Mark "${item.title}" as unread`
-                }
-                title={item.unread ? "Mark as read" : "Mark as unread"}
-              >
-                {item.unread ? (
-                  <span className={styles.unreadDot} aria-hidden="true" />
-                ) : (
-                  <span className={styles.readDot} aria-hidden="true" />
-                )}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <InboxNotificationList
+          notifications={visibleNotifications}
+          onMarkAsRead={markAsRead}
+          onToggleRead={toggleRead}
+        />
       ) : (
         <div className={styles.empty}>
           <InitialsAvatar

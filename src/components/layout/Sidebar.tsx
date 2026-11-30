@@ -3,9 +3,8 @@
 import { type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Avatar } from "@/components/ui/Avatar";
+import { WorkspaceCard } from "@/components/patterns/WorkspaceCard";
 import { type IconName } from "@/components/ui/Icon";
-import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { NavButton } from "@/components/ui/NavButton";
 import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import styles from "./Sidebar.module.css";
@@ -21,8 +20,8 @@ export type PortalWorkspace = {
   readonly label: string;
   readonly name: string;
   readonly subtitle: string;
+  readonly logoSrc?: string;
   readonly avatarSrc?: string;
-  readonly emptyNote?: string;
 };
 
 type NavSection = {
@@ -34,24 +33,35 @@ type Props = {
   homeHref?: string;
   workspace?: PortalWorkspace;
   topItem?: PortalNavItem;
+  topItemActive?: boolean;
+  onTopItemClick?: () => void;
   groups: readonly NavSection[];
   footerGroup?: NavSection;
   quotaCard?: ReactNode;
   open: boolean;
   onClose: () => void;
+  onAnyNavClick?: () => void;
 };
 
-/** Portal-agnostic sticky navigation rail with brand lockup, optional workspace switcher, grouped links, and bottom slot. */
+/** Portal-agnostic sticky navigation rail composing WorkspaceCard, NavButton groups, and QuotaCard slot. */
 export function Sidebar({
   homeHref = "/",
   workspace,
   topItem,
+  topItemActive,
+  onTopItemClick,
   groups,
   footerGroup,
   quotaCard,
   open,
   onClose,
+  onAnyNavClick,
 }: Props) {
+  function handleRouteNavigate() {
+    onClose();
+    onAnyNavClick?.();
+  }
+
   function renderNavItem(item: PortalNavItem) {
     return (
       <NavButton
@@ -60,7 +70,7 @@ export function Sidebar({
         icon={item.icon}
         label={item.label}
         badge={item.badge}
-        onNavigate={onClose}
+        onNavigate={handleRouteNavigate}
       />
     );
   }
@@ -71,7 +81,7 @@ export function Sidebar({
       aria-label="Primary navigation"
     >
       <div className={styles.brand}>
-        <Link href={homeHref} aria-label="Go to Home">
+        <Link href={homeHref} aria-label="Go to Home" onClick={handleRouteNavigate}>
           <Image
             src="/images/samata-logo.svg"
             alt="Samata Health"
@@ -96,38 +106,32 @@ export function Sidebar({
           <span className={`${styles.groupLabel} type-overlines-small`}>
             {workspace.label}
           </span>
-          <button
-            className={styles.switcher}
-            type="button"
-            aria-label={`${workspace.name} workspace selector`}
-          >
-            {workspace.avatarSrc ? (
-              <Avatar src={workspace.avatarSrc} name={workspace.name} size="sm" />
-            ) : (
-              <InitialsAvatar name={workspace.name} size="sm" />
-            )}
-            <span>
-              <strong className="type-label-medium-medium">
-                {workspace.name}
-              </strong>
-              <small className="type-paragraph-small">
-                {workspace.subtitle}
-              </small>
-            </span>
-            <RoundedRectangleButton
-              as="span"
-              icon="chevron-down"
-              size="md"
-              state="transparent"
-              className={styles.chevron}
-            />
-          </button>
+          <WorkspaceCard
+            name={workspace.name}
+            subtitle={workspace.subtitle}
+            logoSrc={workspace.logoSrc}
+            avatarSrc={workspace.avatarSrc}
+          />
         </div>
       )}
 
       {topItem && (
         <nav aria-label={topItem.label} className={styles.inbox}>
-          {renderNavItem(topItem)}
+          {onTopItemClick ? (
+            <NavButton
+              icon={topItem.icon}
+              label={topItem.label}
+              badge={topItem.badge}
+              active={topItemActive}
+              onClick={() => {
+                onClose();
+                onAnyNavClick?.();
+                onTopItemClick();
+              }}
+            />
+          ) : (
+            renderNavItem(topItem)
+          )}
         </nav>
       )}
 

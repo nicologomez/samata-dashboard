@@ -43,52 +43,6 @@
   margin: 0 var(--space-md);
 }
 
-.switcher {
-  display: flex;
-  align-items: center;
-  gap: var(--space-lg);
-  width: 100%;
-  min-height: 56px;
-  border: var(--stroke-sm) solid var(--bg-primary);
-  border-radius: var(--radius-md);
-  text-align: left;
-  padding: var(--space-md);
-  background: var(--bg-brand-subtle);
-  color: var(--text-primary);
-}
-
-.switcher > span:nth-child(2) {
-  flex: 1;
-  min-width: 0;
-}
-
-.switcher strong,
-.switcher small {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.switcher small {
-  color: var(--text-secondary);
-}
-
-.orgPanel {
-  display: grid;
-  gap: var(--space-xxs);
-  background: var(--bg-primary);
-  border: var(--stroke-sm) solid var(--border-default);
-  border-radius: var(--radius-md);
-  padding: var(--space-xl);
-  box-shadow: var(--effect-shadows-shadow-xs);
-}
-
-.orgPanel p {
-  color: var(--text-secondary);
-  margin-top: var(--space-xs);
-}
-
 .links,
 .inbox {
   display: grid;

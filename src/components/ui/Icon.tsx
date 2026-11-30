@@ -63,6 +63,8 @@ export const iconNames = [
   "eye-off",
   "edit-02",
   "check-done-01",
+  "annotation-info",
+  "dots-horizontal",
 ] as const;
 
 export type IconName = (typeof iconNames)[number];
@@ -78,7 +80,8 @@ export type IconSize =
   | 28
   | 32
   | 36
-  | 40;
+  | 40
+  | 46;
 
 type Props = {
   name: IconName;

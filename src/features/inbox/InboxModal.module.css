@@ -1,0 +1,16 @@
+.scrollBody {
+  flex: 1;
+  min-height: 0;
+}
+
+.emptyMessage {
+  padding: var(--space-5xl) var(--space-2xl);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.caughtUp {
+  padding: var(--space-2xl);
+  text-align: center;
+  color: var(--text-tertiary);
+}

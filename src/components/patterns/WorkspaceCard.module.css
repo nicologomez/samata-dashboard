@@ -1,0 +1,70 @@
+@layer patterns {
+  .card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    border: var(--stroke-xl) solid var(--white-50);
+    border-radius: var(--radius-md);
+    background: var(--bg-brand-subtle);
+    box-shadow: var(--effect-shad);
+    padding: var(--space-lg) var(--space-xl);
+    text-align: left;
+    color: var(--text-primary);
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .interactive {
+    cursor: pointer;
+  }
+
+  .interactive:hover {
+    border-color: var(--border-hover);
+  }
+
+  .logoBox {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .meta strong,
+  .meta small {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .meta strong {
+    color: var(--text-primary);
+  }
+
+  .meta small {
+    color: var(--text-secondary);
+  }
+
+  .chevron {
+    flex: none;
+    color: var(--interactive-primary);
+    transition: color 120ms ease;
+  }
+
+  .interactive:hover .chevron {
+    color: var(--interactive-primary-hover);
+  }
+
+  .interactive:active .chevron {
+    color: var(--interactive-primary-pressed);
+  }
+}

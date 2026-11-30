@@ -5,6 +5,8 @@ import { employerNav, inboxLink, type NavGroup } from "@/config/navigation";
 import type { EmployerShellData } from "@/types/employer";
 import { QuotaCard } from "@/components/patterns/QuotaCard";
 import { AddEmployeeDialog } from "@/features/employees/AddEmployeeDialog";
+import { InboxModal } from "@/features/inbox/InboxModal";
+import { useInboxNotifications } from "@/features/inbox/useInboxNotifications";
 import { PortalShell } from "./PortalShell";
 
 const primaryGroups: readonly NavGroup[] = ["Overview", "Workspace"];
@@ -14,9 +16,12 @@ type Props = {
   data: EmployerShellData;
 };
 
-/** Employer-specific adapter connecting navigation config, session quota card, and AddEmployeeDialog to PortalShell. */
+/** Employer-specific adapter connecting navigation config, TrilumenAI workspace card, InboxModal, Global Search, and AddEmployeeDialog to PortalShell. */
 export function EmployerShell({ children, data }: Props) {
   const [inviteOpen, setInviteOpen] = useState(false);
+  const [inboxOpen, setInboxOpen] = useState(false);
+  const { notifications, unreadCount, markAsRead, toggleRead, markAllAsRead } =
+    useInboxNotifications(data.inboxNotifications);
 
   const groups = primaryGroups.map((group) => ({
     title: group,
@@ -49,9 +54,14 @@ export function EmployerShell({ children, data }: Props) {
           label: data.profile.plan,
           name: data.profile.company,
           subtitle: data.profile.domain,
-          emptyNote: "No other organizations in this demo.",
+          logoSrc: "/images/org-trilumen.svg",
         }}
-        topItem={inboxLink}
+        topItem={{
+          ...inboxLink,
+          badge: unreadCount > 0 ? unreadCount : undefined,
+        }}
+        topItemActive={inboxOpen}
+        onTopItemClick={() => setInboxOpen((prev) => !prev)}
         groups={groups}
         footerGroup={footerGroup}
         quotaCard={quotaCard}
@@ -59,9 +69,11 @@ export function EmployerShell({ children, data }: Props) {
         profile={{
           user: data.profile.user,
           role: data.profile.role,
+          email: data.profile.email,
+          badge: data.profile.badge,
           avatarSrc: "/images/settings/avatar-isabela.png",
-          menuNote: "Employer demo profile",
         }}
+        searchItems={data.searchItems}
         primaryAction={{
           label: "Add Employees",
           onClick: () => setInviteOpen(true),
@@ -69,6 +81,15 @@ export function EmployerShell({ children, data }: Props) {
       >
         {children}
       </PortalShell>
+      <InboxModal
+        open={inboxOpen}
+        onClose={() => setInboxOpen(false)}
+        notifications={notifications}
+        unreadCount={unreadCount}
+        onMarkAllRead={markAllAsRead}
+        onMarkAsRead={markAsRead}
+        onToggleRead={toggleRead}
+      />
       <AddEmployeeDialog
         open={inviteOpen}
         onClose={() => setInviteOpen(false)}

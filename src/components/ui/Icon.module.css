@@ -48,6 +48,9 @@
   .icon[data-size="40"] {
     --icon-size: 40px;
   }
+  .icon[data-size="46"] {
+    --icon-size: 46px;
+  }
 
   .icon[data-icon="home"] {
     mask-image: url("/icons/home.svg");
@@ -296,5 +299,13 @@
   .icon[data-icon="check-done-01"] {
     mask-image: url("/icons/check-done-01.svg");
     -webkit-mask-image: url("/icons/check-done-01.svg");
+  }
+  .icon[data-icon="annotation-info"] {
+    mask-image: url("/icons/annotation-info.svg");
+    -webkit-mask-image: url("/icons/annotation-info.svg");
+  }
+  .icon[data-icon="dots-horizontal"] {
+    mask-image: url("/icons/dots-horizontal.svg");
+    -webkit-mask-image: url("/icons/dots-horizontal.svg");
   }
 }

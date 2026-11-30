@@ -18,6 +18,11 @@
     color: var(--text-brand-dark);
   }
 
+  .avatar[data-tone="orange"] {
+    background: var(--color-orange-500);
+    color: var(--color-gray-0);
+  }
+
   .avatar[data-tone="subtle"] {
     background: var(--bg-brand-subtle);
     color: var(--text-primary);

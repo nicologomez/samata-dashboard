@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Pill } from "@/components/ui/Pill";
 import { Switcher } from "@/components/ui/Switcher";
+import { AccountDropdown } from "@/components/patterns/AccountDropdown";
 import { ActionBanner } from "@/components/patterns/ActionBanner";
 import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
@@ -16,6 +17,7 @@ import { MetricWideBlock } from "@/components/patterns/MetricWideBlock";
 import { QuotaCard } from "@/components/patterns/QuotaCard";
 import { Sparkline } from "@/components/patterns/Sparkline";
 import { TrendChart } from "@/components/patterns/TrendChart";
+import { WorkspaceCard } from "@/components/patterns/WorkspaceCard";
 import styles from "./DesignSystemHub.module.css";
 
 const demoMetrics: readonly Metric[] = [
@@ -193,6 +195,49 @@ export function PatternsView({ itemId }: Props) {
         </div>
       );
     }
+    case "m-accountdropdown":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            AccountDropdown (666:9476) — TopNavBar Profile Menu Molecule
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <AccountDropdown
+                name="Isabela Castillo"
+                email="isabela@trilumenai.com"
+                role="HR Manager"
+                badge="Admin"
+                avatarSrc="/images/settings/avatar-isabela.png"
+                menuItems={[
+                  {
+                    label: "Give Feedback",
+                    icon: "annotation-info",
+                    href: "/support#support-tickets",
+                  },
+                  {
+                    label: "Help Center",
+                    icon: "help-circle",
+                    href: "/support",
+                  },
+                  {
+                    label: "Chat With Us",
+                    icon: "message-dots-square",
+                    href: "/support#csm-rail",
+                  },
+                ]}
+                footerLinks={[
+                  { label: "Terms", href: "/settings" },
+                  { label: "Privacy", href: "/settings" },
+                  { label: "Blog", href: "/support" },
+                ]}
+                logoutHref="/login"
+              />
+            </div>
+          </div>
+        </div>
+      );
+
     case "m-actionbanner":
       return (
         <div className={styles.stage}>
@@ -451,6 +496,34 @@ export function PatternsView({ itemId }: Props) {
                   label="Neutral sparkline"
                 />
                 <span className="type-paragraph-xsmall">neutral</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "m-workspacecard":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            WorkspaceCard (374:845) — Cross-Portal Sidebar Workspace Switcher
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <div style={{ width: 248 }}>
+                <WorkspaceCard
+                  name="TrilumenAI"
+                  subtitle="trilumenai.com"
+                  logoSrc="/images/org-trilumen.svg"
+                  onClick={() => {}}
+                />
+              </div>
+              <div style={{ width: 248 }}>
+                <WorkspaceCard
+                  name="Harbor Practice"
+                  subtitle="harborcare.org"
+                  onClick={() => {}}
+                />
               </div>
             </div>
           </div>

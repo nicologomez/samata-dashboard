@@ -7,6 +7,8 @@ export const employerDashboardFixture: EmployerDashboardData = {
     plan: "Growth Plan",
     user: "Isabela Castillo",
     role: "HR Manager",
+    email: "isabela@trilumenai.com",
+    badge: "Admin",
     syncConnected: true,
   },
   sessionUsage: { used: 142, limit: 200 },

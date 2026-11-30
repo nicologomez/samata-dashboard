@@ -136,7 +136,7 @@ export const tabSpecs: readonly TabSpec[] = [
         path: "src/components/ui/Icon.tsx + public/icons/",
         scope: "Universal (All Portals)",
         summary:
-          "All 62 registered mask-rendered SVGs scaling cleanly from 8px to 40px and inheriting currentColor.",
+          "All 64 registered mask-rendered SVGs scaling cleanly from 8px to 46px and inheriting currentColor.",
         whenToUse:
           "Reuse registered icons or register an existing SVG from public/icons/ before exporting new assets.",
       },
@@ -245,6 +245,15 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Figma Inputs system (node 277:724): InputField (standalone acyclic atom), SelectField, TextField, regular/small sizes, multiline support, visual states (default/focused/typing/filled/disabled), showLabel, showHelperText, and left/right icon slots.",
         whenToUse: "Use InputField/SelectField (and aliases InsetTextField/InsetSelectField) across modals, inline forms, and Settings panels.",
+      },
+      {
+        id: "p-modal",
+        label: "Modal (Modal, ModalTitle & ModalAction)",
+        atomic: "Atom",
+        path: "src/components/ui/Modal.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma Modal system (nodes 1358:27560, 644:2673 Modal-Title, 644:2693 Modal-Action) supporting centered dialogs, sidebar-adjacent Inbox drawers, and search sheets with Escape/backdrop dismissal.",
+        whenToUse: "Build every overlay dialog (AddEmployeeDialog), sidebar drawer modal (InboxModal), and search sheet using Modal, ModalTitle, and ModalAction.",
       },
       {
         id: "p-navbutton",
@@ -371,6 +380,15 @@ export const tabSpecs: readonly TabSpec[] = [
     subtitle: "Molecules · src/components/patterns/",
     items: [
       {
+        id: "m-accountdropdown",
+        label: "AccountDropdown",
+        atomic: "Molecule",
+        path: "src/components/patterns/AccountDropdown.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma Profile Dropdown card (node 666:9476) pairing lg Avatar, identity stack, nested aqua-100 role/Admin badge container, icon action links, Log Out secondary button, and legal links.",
+        whenToUse: "Instanced inside Header profile menu across Employer, Employee, Therapist, and Admin portals.",
+      },
+      {
         id: "m-actionbanner",
         label: "ActionBanner",
         atomic: "Molecule",
@@ -460,6 +478,15 @@ export const tabSpecs: readonly TabSpec[] = [
         summary: "Responsive multi-series trend chart with unified HTML X/Y axes (type-paragraph-xsmall), horizontal gridlines, soft blue area wash, and dynamic vertical hatching.",
         whenToUse: "Display longitudinal participation, engagement, or utilization trends.",
       },
+      {
+        id: "m-workspacecard",
+        label: "WorkspaceCard",
+        atomic: "Molecule",
+        path: "src/components/patterns/WorkspaceCard.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Cross-portal workspace identity card (Figma Nav Card 374:845) with aqua-100 surface, 2px white-50 stroke, --effect-shad glow, 36px white LogoBox or Avatar/InitialsAvatar, and interactive/primary chevron.",
+        whenToUse: "Instanced inside Sidebar workspace slot across Employer, Group Practice, and Admin portals.",
+      },
     ],
   },
   {
@@ -469,11 +496,11 @@ export const tabSpecs: readonly TabSpec[] = [
     items: [
       {
         id: "o-chrome",
-        label: "Portal Chrome (Shell, Sidebar, Header)",
+        label: "Portal Chrome (Shell, Sidebar, Header & Global Search)",
         atomic: "Organisms",
-        path: "src/components/layout/PortalShell.tsx + EmployerShell.tsx",
+        path: "src/components/layout/PortalShell.tsx + EmployerShell.tsx + features/search/GlobalSearchView.tsx",
         scope: "Shared Portal Chrome",
-        summary: "Refactored portal-agnostic Sidebar, Header, PlaceholderPage, and PortalShell wrapped by thin EmployerShell adapter.",
+        summary: "Refactored portal-agnostic Sidebar (with WorkspaceCard), Header (with AccountDropdown & inline 663:7745 search mode), GlobalSearchView, and InboxModal wrapped by thin EmployerShell adapter.",
         whenToUse: "Reuse PortalShell directly when launching Employee, Therapist, or Admin portals.",
       },
       {

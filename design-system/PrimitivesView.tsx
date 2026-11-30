@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/FormControls";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { ModalAction, ModalTitle } from "@/components/ui/Modal";
 import { NavButton } from "@/components/ui/NavButton";
 import { PeriodSelect } from "@/components/ui/PeriodSelect";
 import { Pill } from "@/components/ui/Pill";
@@ -1295,6 +1296,52 @@ export function PrimitivesView({ itemId }: Props) {
                   ]}
                 />
               </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-modal":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Modal Primitives (1358:27560) — ModalTitle (644:2673) &amp; ModalAction (644:2693)
+          </h3>
+          <div className={styles.stackMd}>
+            <div className={styles.canvasLight} style={{ padding: 0, overflow: "hidden" }}>
+              <ModalTitle
+                title="Inbox"
+                showBackButton
+                onBack={() => {}}
+                actionLabel="Mark all as read"
+                onAction={() => {}}
+                showMoreButton
+                renderMoreMenu={(closeMenu) => (
+                  <DropdownMenu
+                    ariaLabel="Specimen modal menu"
+                    options={[
+                      { value: "view-all", label: "View all", leftIcon: "inbox" },
+                      { value: "filter", label: "Filter", leftIcon: "filter-lines" },
+                      { value: "manage", label: "Manage", leftIcon: "settings-04" },
+                    ]}
+                    showLeftIcon
+                    onSelect={() => closeMenu()}
+                  />
+                )}
+                onClose={() => {}}
+              />
+              <div style={{ padding: "var(--space-3xl)" }}>
+                <p className="type-paragraph-small" style={{ color: "var(--text-secondary)" }}>
+                  Canonical dialog frame shared across AddEmployeeDialog (center), InboxModal
+                  (sidebar-adjacent), and SearchModal (search-sheet).
+                </p>
+              </div>
+              <ModalAction
+                secondaryLabel="Cancel"
+                onSecondary={() => {}}
+                primaryLabel="Continue"
+                onPrimary={() => {}}
+              />
             </div>
           </div>
         </div>
