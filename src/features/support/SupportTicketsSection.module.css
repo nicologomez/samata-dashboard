@@ -106,23 +106,12 @@
   gap: var(--space-md);
 }
 
-.input {
+.ticketSubjectField {
   flex: 1 1 260px;
-  height: 36px;
-  padding-inline: var(--space-lg);
-  border: var(--stroke-sm) solid var(--input-boxes-border);
-  border-radius: var(--radius-sm);
-  background: var(--input-boxes-bg);
-  color: var(--input-boxes-content);
 }
 
-.select {
-  height: 36px;
-  padding-inline: var(--space-md);
-  border: var(--stroke-sm) solid var(--input-boxes-border);
-  border-radius: var(--radius-sm);
-  background: var(--input-boxes-bg);
-  color: var(--input-boxes-content);
+.ticketMetaSelect {
+  flex: 0 1 190px;
 }
 
 @media (max-width: 600px) {

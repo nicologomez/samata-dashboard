@@ -1,6 +1,7 @@
 "use client";
 
 import type { SettingsNavGroup } from "@/types/employerSettings";
+import { NavButton } from "@/components/ui/NavButton";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { useSettingsContext } from "./SettingsContext";
 import styles from "./SettingsSubnavSidebar.module.css";
@@ -50,16 +51,12 @@ export function SettingsSubnavSidebar({ groups }: Props) {
                 const isActive = activeItem === item.id;
                 return (
                   <li key={item.id}>
-                    <button
-                      type="button"
-                      className={`${styles.navBtn} type-label-medium-medium`}
-                      data-active={isActive ? "true" : "false"}
-                      data-danger={item.danger ? "true" : "false"}
-                      aria-current={isActive ? "true" : undefined}
+                    <NavButton
+                      label={item.label}
+                      active={isActive}
+                      tone={item.danger ? "danger" : "default"}
                       onClick={() => selectNavItem(group.id, item.id)}
-                    >
-                      {item.label}
-                    </button>
+                    />
                   </li>
                 );
               })}

@@ -48,37 +48,6 @@
   gap: var(--space-xl);
 }
 
-.shortcutBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-lg);
-  border: var(--stroke-sm) solid var(--input-boxes-border);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--interactive-primary);
-  cursor: pointer;
-  transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
-}
-
-.shortcutBtn:hover {
-  background: var(--bg-primary);
-  border-color: var(--border-hover);
-  color: var(--text-primary);
-}
-
-.shortcutBtn:focus-visible {
-  outline: var(--stroke-xl) solid var(--border-focus);
-  outline-offset: var(--space-2px);
-}
-
-.shortcutIcon {
-  color: var(--icon-primary);
-}
-
 @media (max-width: 600px) {
   .banner {
     padding: var(--space-3xl);

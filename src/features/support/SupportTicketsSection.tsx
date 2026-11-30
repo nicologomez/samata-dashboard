@@ -8,6 +8,10 @@ import type {
   TicketTabId,
 } from "@/types/employerSupport";
 import { Button } from "@/components/ui/Button";
+import {
+  InsetSelectField,
+  InsetTextField,
+} from "@/components/ui/FormControls";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { Pill, type PillTone } from "@/components/ui/Pill";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -316,38 +320,46 @@ export function SupportTicketsSection({ tickets, totalTickets }: Props) {
               />
             </div>
             <div className={styles.newTicketFields}>
-              <input
-                type="text"
+              <InsetTextField
+                id="support-ticket-subject"
+                label="Issue or Question"
+                size="small"
                 required
                 placeholder="Describe your issue or question..."
                 value={draftSubject}
                 onChange={(event) => setDraftSubject(event.target.value)}
-                className={`${styles.input} type-paragraph-small`}
+                className={styles.ticketSubjectField}
               />
-              <select
-                aria-label="Ticket category"
+              <InsetSelectField
+                id="support-ticket-category"
+                label="Category"
+                size="small"
                 value={draftCategory}
+                options={[
+                  "HRIS Integration",
+                  "Billing",
+                  "Security",
+                  "Employee Management",
+                  "Technical Issue",
+                ]}
                 onChange={(event) => setDraftCategory(event.target.value)}
-                className={`${styles.select} type-paragraph-xsmall`}
-              >
-                <option value="HRIS Integration">HRIS Integration</option>
-                <option value="Billing">Billing</option>
-                <option value="Security">Security</option>
-                <option value="Employee Management">Employee Management</option>
-                <option value="Technical Issue">Technical Issue</option>
-              </select>
-              <select
-                aria-label="Ticket priority"
+                className={styles.ticketMetaSelect}
+              />
+              <InsetSelectField
+                id="support-ticket-priority"
+                label="Priority"
+                size="small"
                 value={draftPriority}
+                options={[
+                  { value: "high", label: "High" },
+                  { value: "medium", label: "Medium" },
+                  { value: "low", label: "Low" },
+                ]}
                 onChange={(event) =>
                   setDraftPriority(event.target.value as TicketPriority)
                 }
-                className={`${styles.select} type-paragraph-xsmall`}
-              >
-                <option value="high">High</option>
-                <option value="medium">Medium</option>
-                <option value="low">Low</option>
-              </select>
+                className={styles.ticketMetaSelect}
+              />
               <Button type="submit" variant="primary" size="xs">
                 Submit Ticket
               </Button>

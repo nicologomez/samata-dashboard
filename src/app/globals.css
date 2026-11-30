@@ -3,54 +3,58 @@
 @import "../styles/effects.css";
 @import "../styles/typography.css";
 
-* {
-  box-sizing: border-box;
-}
+@layer reset, primitives, patterns;
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ul,
-ol,
-dl,
-dd,
-figure,
-blockquote {
-  margin: 0;
-}
-ul,
-ol {
-  padding: 0;
-}
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-}
-body {
-  background: var(--bg-primary-brand);
-  color: var(--text-primary);
-}
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-button {
-  cursor: pointer;
-}
-a {
-  color: inherit;
-}
-:focus-visible {
-  outline: var(--stroke-xl) solid var(--border-focus);
-  outline-offset: var(--space-2px);
-}
-[hidden] {
-  display: none !important;
+@layer reset {
+  * {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+  ul,
+  ol {
+    padding: 0;
+  }
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+  body {
+    background: var(--bg-primary-brand);
+    color: var(--text-primary);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: var(--stroke-xl) solid var(--border-focus);
+    outline-offset: var(--space-2px);
+  }
+  [hidden] {
+    display: none !important;
+  }
 }

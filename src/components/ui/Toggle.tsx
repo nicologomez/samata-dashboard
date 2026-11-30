@@ -3,21 +3,25 @@
 import { useState } from "react";
 import styles from "./Toggle.module.css";
 
+type ToggleSize = "sm" | "md";
+
 type Props = {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
+  size?: ToggleSize;
   disabled?: boolean;
   label?: string;
   id?: string;
   className?: string;
 };
 
-/** Universal pill switch atom (40x20) following Figma Toggle (524:3368). */
+/** Universal pill Toggle switch primitive following Figma (524:3369): md (40x20) & sm (36x18). */
 export function Toggle({
   checked,
   defaultChecked = false,
   onCheckedChange,
+  size = "md",
   disabled = false,
   label = "Toggle setting",
   id,
@@ -45,6 +49,7 @@ export function Toggle({
       aria-label={label}
       disabled={disabled}
       onClick={handleClick}
+      data-size={size}
       data-checked={isChecked ? "true" : "false"}
       className={`${styles.toggle} ${className}`}
     >

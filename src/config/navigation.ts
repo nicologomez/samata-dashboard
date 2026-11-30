@@ -43,6 +43,7 @@ export const inboxLink = {
   label: "Inbox",
   href: "/inbox",
   icon: "inbox",
+  badge: 3,
 } as const;
 
 export const employerQuickActions = [

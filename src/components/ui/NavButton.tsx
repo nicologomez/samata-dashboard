@@ -7,47 +7,116 @@ import { Icon, type IconName } from "./Icon";
 import { Pill } from "./Pill";
 import styles from "./NavButton.module.css";
 
-type Props = {
-  href: string;
+type NavButtonState = "default" | "hover" | "clicked";
+
+type BaseProps = {
   icon?: IconName;
+  showIcon?: boolean;
   label?: string;
   badge?: string | number;
+  showPill?: boolean;
+  rightIcon?: IconName;
+  showArrow?: boolean;
+  active?: boolean;
+  state?: NavButtonState;
+  tone?: "default" | "danger";
   children?: ReactNode;
-  onNavigate?: () => void;
   className?: string;
 };
 
-/** Sidebar route link with active state, optional icon, and optional Pill badge. */
+type LinkNavProps = BaseProps & {
+  href: string;
+  onNavigate?: () => void;
+  onClick?: never;
+};
+
+type ActionNavProps = BaseProps & {
+  href?: undefined;
+  onClick?: () => void;
+  onNavigate?: never;
+};
+
+export type NavButtonProps = LinkNavProps | ActionNavProps;
+
+/** Navigation button / route link following Figma Nav-Button (305:2091) across Portal & Settings sidebars. */
 export function NavButton({
-  href,
   icon,
+  showIcon = true,
   label,
   badge,
+  showPill = true,
+  rightIcon = "chevron-down",
+  showArrow = false,
+  active,
+  state,
+  tone = "default",
   children,
-  onNavigate,
   className = "",
-}: Props) {
-  const selected = usePathname() === href;
+  ...rest
+}: NavButtonProps) {
+  const pathname = usePathname();
+  const isRouteActive =
+    "href" in rest && rest.href !== undefined ? pathname === rest.href : false;
+  const selected = active ?? (state === "clicked" || isRouteActive);
+  const resolvedState: NavButtonState =
+    state ?? (selected ? "clicked" : "default");
 
-  return (
-    <Link
-      href={href}
-      onClick={onNavigate}
-      aria-current={selected ? "page" : undefined}
-      className={`${styles.link} type-label-medium-medium ${selected ? styles.active : ""} ${className}`}
-    >
-      {icon && <Icon name={icon} size={20} className={styles.icon} />}
-      <span className={styles.label}>{children ?? label}</span>
-      {badge !== undefined && (
+  const inner = (
+    <>
+      <span className={styles.leftCluster}>
+        {icon && showIcon && (
+          <Icon name={icon} size={20} className={styles.icon} />
+        )}
+        <span className={`${styles.label} type-label-medium-medium`}>
+          {children ?? label}
+        </span>
+      </span>
+
+      {badge !== undefined && showPill && (
         <Pill
           variant="display"
           tone="plain"
-          showLeftIcon={false}
+          showLeftIcon
           showRightIcon={false}
+          className={styles.badgePill}
         >
           {badge}
         </Pill>
       )}
-    </Link>
+
+      {showArrow && (
+        <Icon name={rightIcon} size={20} className={styles.arrowIcon} />
+      )}
+    </>
+  );
+
+  const classes = `${styles.link} ${selected ? styles.active : ""} ${className}`;
+
+  if ("href" in rest && rest.href !== undefined) {
+    return (
+      <Link
+        href={rest.href}
+        onClick={rest.onNavigate}
+        aria-current={selected ? "page" : undefined}
+        data-state={resolvedState}
+        data-tone={tone}
+        className={classes}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={rest.onClick}
+      aria-current={selected ? "true" : undefined}
+      data-state={resolvedState}
+      data-tone={tone}
+      className={classes}
+    >
+      {inner}
+    </button>
   );
 }

@@ -4,7 +4,7 @@ import type {
   EmployeeRecord,
   EmployeeStatus,
 } from "@/types/employerEmployees";
-import { Avatar } from "@/components/ui/Avatar";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { Button } from "@/components/ui/Button";
 import { Pill, type PillTone } from "@/components/ui/Pill";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -94,7 +94,7 @@ function renderEmployeeCell(row: EmployeeRecord, columnKey: ColumnKey) {
     case "employee":
       return (
         <div className={styles.memberCell}>
-          <Avatar name={row.name} size={32} />
+          <InitialsAvatar name={row.name} size="sm" />
           <div className={styles.memberMeta}>
             <strong className={`${styles.memberName} type-label-medium-medium`}>
               {row.name}

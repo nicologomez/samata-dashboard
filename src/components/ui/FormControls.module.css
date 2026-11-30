@@ -1,106 +1,200 @@
-.stack {
-  display: grid;
-  gap: var(--space-sm);
-  color: var(--text-primary);
-}
+@layer primitives {
+  .fieldGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-width: 0;
+    width: 100%;
+  }
 
-.stack input {
-  min-height: 40px;
-  padding: var(--space-md) var(--space-xl);
-  border-radius: var(--radius-md);
-  background: var(--input-boxes-bg);
-  border: var(--stroke-sm) solid var(--input-boxes-border);
-  color: var(--input-boxes-content);
-}
+  .fieldGroup[data-open="true"] {
+    z-index: 30;
+  }
 
-.stack input:focus-visible {
-  outline: var(--stroke-xl) solid var(--input-boxes-border-focus);
-}
+  .selectAnchor {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
 
-.stack input:disabled {
-  background: var(--input-boxes-bg-disabled);
-  color: var(--input-boxes-content-disabled);
-}
+  .insetBox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxs);
+    width: 100%;
+    padding: var(--space-lg) var(--space-xl);
+    border: var(--stroke-sm) solid var(--input-boxes-border);
+    border-radius: var(--radius-md);
+    background: var(--input-boxes-bg);
+    text-align: left;
+    cursor: text;
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
 
-.fieldGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  min-width: 0;
-  width: 100%;
-}
+  .selectButton {
+    cursor: pointer;
+  }
 
-.insetBox {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xxs);
-  width: 100%;
-  padding: var(--space-lg) var(--space-xl);
-  border: var(--stroke-sm) solid var(--input-boxes-border);
-  border-radius: var(--radius-md);
-  background: var(--input-boxes-bg);
-  cursor: text;
-  transition: border-color 140ms ease;
-}
+  .fieldGroup:not([data-disabled="true"]) .insetBox:hover {
+    border-color: var(--input-boxes-border-hover);
+  }
 
-.insetBox:hover {
-  border-color: var(--input-boxes-border-hover);
-}
+  .fieldGroup:not([data-disabled="true"]) .insetBox:focus-within,
+  .fieldGroup:not([data-disabled="true"]) .selectButton:focus-visible,
+  .fieldGroup[data-state="focused"]:not([data-disabled="true"]) .insetBox,
+  .fieldGroup[data-state="typing"]:not([data-disabled="true"]) .insetBox,
+  .fieldGroup[data-open="true"]:not([data-disabled="true"]) .insetBox {
+    outline: none;
+    border-color: var(--input-boxes-border-focus);
+  }
 
-.insetBox:focus-within {
-  border-color: var(--input-boxes-border-focus);
-  box-shadow: var(--effect-shadow-focus);
-}
+  .fieldGroup[data-disabled="true"] .insetBox {
+    border-color: var(--input-boxes-border);
+    background: var(--input-boxes-bg-disabled);
+    cursor: not-allowed;
+  }
 
-.insetLabel {
-  color: var(--input-boxes-content-idle);
-}
+  .insetLabel {
+    color: var(--input-boxes-content-idle);
+  }
 
-.insetInput {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--input-boxes-content-idle);
-}
+  .fieldGroup[data-disabled="true"] .insetLabel {
+    color: var(--input-boxes-content-disabled);
+  }
 
-.insetInput:focus {
-  outline: none;
-  color: var(--input-boxes-content);
-}
+  .controlRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    min-width: 0;
+  }
 
-.selectRow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  width: 100%;
-}
+  .controlRowMultiline {
+    align-items: flex-end;
+  }
 
-.insetSelect {
-  appearance: none;
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  padding-right: var(--space-3xl);
-  background: transparent;
-  color: var(--input-boxes-content-idle);
-  cursor: pointer;
-}
+  .insetInput {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--input-boxes-content);
+  }
 
-.insetSelect:focus {
-  outline: none;
-  color: var(--input-boxes-content);
-}
+  .insetInput::placeholder {
+    color: var(--input-boxes-content-idle);
+  }
 
-.selectChevron {
-  position: absolute;
-  right: 0;
-  pointer-events: none;
-  color: var(--icon-primary);
-}
+  .fieldGroup[data-state="default"] .insetInput,
+  .fieldGroup[data-state="focused"] .insetInput {
+    color: var(--input-boxes-content-idle);
+  }
 
-.helperText {
-  color: var(--input-boxes-content-idle);
+  .fieldGroup[data-state="filled"] .insetInput,
+  .fieldGroup[data-state="typing"] .insetInput,
+  .insetInput:focus {
+    outline: none;
+    color: var(--input-boxes-content);
+  }
+
+  .insetInput:disabled {
+    color: var(--input-boxes-content-disabled);
+    cursor: not-allowed;
+  }
+
+  .insetTextarea {
+    resize: vertical;
+    min-height: 44px;
+  }
+
+  .fieldIcon {
+    flex: none;
+    color: var(--input-boxes-content-idle);
+  }
+
+  .fieldGroup[data-disabled="true"] .fieldIcon {
+    color: var(--input-boxes-content-disabled);
+  }
+
+  .iconActionBtn {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--input-boxes-content-idle);
+    cursor: pointer;
+    flex: none;
+  }
+
+  .iconActionBtn:disabled {
+    cursor: not-allowed;
+  }
+
+  .selectRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .insetSelect {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding-right: var(--space-3xl);
+    color: var(--input-boxes-content-idle);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fieldGroup[data-state="filled"] .insetSelect,
+  .fieldGroup[data-open="true"] .insetSelect {
+    color: var(--input-boxes-content);
+  }
+
+  .fieldGroup[data-disabled="true"] .insetSelect {
+    color: var(--input-boxes-content-disabled);
+  }
+
+  .selectChevron {
+    position: absolute;
+    right: 0;
+    flex: none;
+    pointer-events: none;
+    color: var(--icon-primary);
+  }
+
+  .fieldGroup[data-open="true"] .selectChevron {
+    color: var(--input-boxes-border-focus);
+  }
+
+  .fieldGroup[data-disabled="true"] .selectChevron {
+    color: var(--icon-disabled);
+  }
+
+  .menuPopover {
+    position: absolute;
+    top: calc(100% + var(--space-xs));
+    left: 0;
+    right: 0;
+    z-index: 40;
+  }
+
+  .helperText {
+    color: var(--input-boxes-content-idle);
+  }
+
+  .fieldGroup[data-disabled="true"] .helperText {
+    color: var(--input-boxes-content-disabled);
+  }
 }

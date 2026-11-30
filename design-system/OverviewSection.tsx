@@ -101,7 +101,7 @@ export function OverviewSection({ itemId }: Props) {
                 effects)
               </li>
               <li>
-                <code>src/components/ui/</code> (12 core primitives)
+                <code>src/components/ui/</code> (22 canonical UI primitive files &amp; 58 registered SVG icons)
               </li>
               <li>
                 <code>src/components/patterns/</code> (7 data/KPI templates)
@@ -132,19 +132,21 @@ export function OverviewSection({ itemId }: Props) {
               </li>
               <li>
                 <code>src/views/employer/*</code> (Dashboard, Analytics,
-                Employees)
+                Employees, Integrations, Billing, Support, Settings, Inbox)
               </li>
               <li>
-                <code>src/features/dashboard/*</code> (CareAccess, TaskList,
-                EmployeeParticipation)
+                <code>src/features/dashboard/</code>,{" "}
+                <code>analytics/</code>, <code>employees/</code> &amp;{" "}
+                <code>inbox/</code>
               </li>
               <li>
-                <code>src/features/analytics/*</code> &amp;{" "}
-                <code>src/features/employees/*</code>
+                <code>src/features/integrations/</code>,{" "}
+                <code>billing/</code>, <code>support/</code> &amp;{" "}
+                <code>settings/</code>
               </li>
               <li>
-                <code>src/data/employer*</code> &amp;{" "}
-                <code>src/types/employer*</code>
+                <code>src/data/employer*</code>,{" "}
+                <code>src/types/employer*</code> &amp; <code>public/images/</code>
               </li>
             </ul>
           </article>
@@ -196,7 +198,8 @@ export function OverviewSection({ itemId }: Props) {
           <ul className="type-paragraph-small">
             <li>
               Removed unused orphan UI (<code>Toast</code>, <code>Tooltip</code>
-              , dead <code>FormControls</code> exports).
+              , legacy <code>FormControls</code> exports) &amp; temporary Support
+              pre-Figma draft icon names.
             </li>
             <li>
               Fixed <code>gradients.css</code> broken refs (
@@ -206,11 +209,19 @@ export function OverviewSection({ itemId }: Props) {
             </li>
             <li>
               Fixed syntax typo in <code>effects.css</code> (leading{" "}
-              <code>s </code>).
+              <code>s </code>) &amp; removed phantom <code>&quot;settings&quot;</code>{" "}
+              icon key from <code>Icon.tsx</code>.
             </li>
             <li>
-              Removed phantom <code>&quot;settings&quot;</code> icon name from{" "}
-              <code>Icon.tsx</code>.
+              Updated <code>MetricWideBlock</code> vertical rhythm to{" "}
+              <code>--space-6xl</code> and fixed <code>DataTable</code> cross-browser
+              track weights + mobile-only horizontal scroll (<code>&lt;=1024px</code>).
+            </li>
+            <li>
+              Eliminated intermittent route-navigation CSS override races via
+              CSS cascade layers (<code>@layer reset, primitives, patterns</code>{" "}
+              in <code>globals.css</code>) so feature/pattern overrides always
+              beat base primitive rules regardless of chunk load order.
             </li>
           </ul>
         </article>
@@ -222,21 +233,48 @@ export function OverviewSection({ itemId }: Props) {
             showLeftIcon
             showRightIcon={false}
           >
-            Refactored Architecture
+            Added &amp; Extended System
           </Pill>
           <ul className="type-paragraph-small">
             <li>
-              Extracted portal-agnostic <code>PortalShell</code>,{" "}
-              <code>Sidebar</code>, and <code>Header</code>; reduced{" "}
-              <code>EmployerShell</code> to a thin config adapter.
+              Added <code>DropdownMenu</code> (<code>1358:28407</code>) and replaced all native{" "}
+              <code>&lt;select&gt;</code> controls inside <code>Select</code>,{" "}
+              <code>PeriodSelect</code>, and <code>SelectField</code> /{" "}
+              <code>InsetSelectField</code> with custom menus, <code>chevron-up</code>{" "}
+              open state, and <code>--input-boxes-border-focus</code> border feedback.
             </li>
             <li>
-              Replaced <code>Header</code> raw search input with{" "}
-              <code>SearchInput</code> &amp; added <code>plus</code> icon CTA.
+              Added <code>InitialsAvatar</code> (separate from photo-only <code>Avatar</code>),{" "}
+              <code>StatusBadge</code>, <code>Radio</code>, and{" "}
+              <code>ScrollBar</code> / <code>ScrollArea</code>; aligned{" "}
+              <code>NavButton</code>, <code>TileButton</code>, <code>FormControls</code>{" "}
+              (sizes/icons/states/multiline), &amp; <code>Toggle</code> (<code>sm</code>/<code>md</code>)
+              1:1 to Figma specs.
             </li>
             <li>
-              Replaced <code>NavButton</code> inline badge CSS with Figma{" "}
-              <code>Pill</code>.
+              Eliminated ad-hoc UI leaks across <code>EmployeeList</code>,{" "}
+              <code>Header</code>, <code>Sidebar</code>, <code>SettingsSubnavSidebar</code>,{" "}
+              <code>SettingsSecondaryPanels</code>, <code>CustomerSuccessCard</code>,{" "}
+              <code>SupportHeroBanner</code>, &amp; <code>SupportTicketsSection</code>{" "}
+              by swapping them to single-source-of-truth component instances.
+            </li>
+            <li>
+              Added <code>Switcher</code> (<code>713:13188</code> —{" "}
+              <code>sm</code>, <code>xs</code>, <code>pills</code>) &amp;
+              registered <code>filter-lines</code> and <code>settings-02</code>{" "}
+              in <code>Icon.tsx</code> (<code>58</code> total); extended{" "}
+              <code>Metric.displayValue</code>, <code>AtAGlance</code> (static{" "}
+              <code>metrics</code> + <code>showPeriodSelect</code>),{" "}
+              <code>InitialsAvatar</code> (<code>subtle</code> tone),{" "}
+              <code>Sidebar</code> badge forwarding, &amp;{" "}
+              <code>DataTable</code> multi-action props.
+            </li>
+            <li>
+              Shipped <code>/integrations</code>, <code>/billing</code>,{" "}
+              <code>/support</code>, <code>/settings</code>, &amp;{" "}
+              <code>/inbox</code> (8/8 Employer routes complete) with reusable{" "}
+              <code>PortalShell</code>, <code>Sidebar</code>, and{" "}
+              <code>public/images/</code> assets.
             </li>
           </ul>
         </article>
@@ -252,20 +290,20 @@ export function OverviewSection({ itemId }: Props) {
           </Pill>
           <ul className="type-paragraph-small">
             <li>
-              <strong>ActionMenu:</strong> Popover menu for the table 3-dot row
-              button and Filter trigger.
+              <strong>ActionMenu:</strong> Row-level popover menu for DataTable
+              three-dot triggers across Employees &amp; Settings.
             </li>
             <li>
               <strong>Modal / Dialog Shell:</strong> Reusable dialog container
               extracted from <code>AddEmployeeDialog</code>.
             </li>
             <li>
-              <strong>EmptyState:</strong> Clean zero-data card when searches or
-              filters return 0 rows.
+              <strong>EmptyState:</strong> Shared zero-data card generalizing
+              filter/search empty views from <code>InboxFeed</code> and tables.
             </li>
             <li>
-              <strong>ToggleSwitch:</strong> Needed when{" "}
-              <code>/integrations</code> and <code>/settings</code> start.
+              <strong>Employee &amp; Therapist Views:</strong> Next portal
+              groups reusing <code>PortalShell</code> and all 22 primitives.
             </li>
           </ul>
         </article>

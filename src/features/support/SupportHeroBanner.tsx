@@ -1,8 +1,8 @@
 "use client";
 
 import type { SupportHeroData } from "@/types/employerSupport";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Icon } from "@/components/ui/Icon";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useSupportContext } from "./SupportContext";
@@ -56,15 +56,16 @@ export function SupportHeroBanner({ data }: Props) {
 
         <div className={styles.shortcuts} role="navigation" aria-label="Support quick links">
           {data.shortcuts.map((item) => (
-            <button
+            <Button
               key={item.id}
-              type="button"
-              className={`${styles.shortcutBtn} type-label-medium-small`}
+              variant="pills"
+              size="xs"
+              showLeftIcon
+              leftIcon={item.icon}
               onClick={() => handleShortcut(item.id, item.targetId)}
             >
-              <Icon name={item.icon} size={14} className={styles.shortcutIcon} />
-              <span>{item.label}</span>
-            </button>
+              {item.label}
+            </Button>
           ))}
         </div>
       </Card>

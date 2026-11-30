@@ -4,8 +4,8 @@ import { useState } from "react";
 import type { CustomerSuccessManagerData } from "@/types/employerSupport";
 import { Avatar } from "@/components/ui/Avatar";
 import { Card } from "@/components/ui/Card";
-import { Icon } from "@/components/ui/Icon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { TileButton } from "@/components/ui/TileButton";
 import styles from "./CustomerSuccessCard.module.css";
 
 type Props = {
@@ -53,33 +53,21 @@ export function CustomerSuccessCard({ data }: Props) {
           {data.actions.map((action) => {
             const triggered = activeAction === action.id;
             return (
-              <button
+              <TileButton
                 key={action.id}
-                type="button"
-                className={styles.tileButton}
+                title={action.title}
+                description={
+                  triggered
+                    ? action.id === "start-chat"
+                      ? "Connecting you with Helena..."
+                      : "Booking times loaded"
+                    : action.detail
+                }
+                icon={action.icon}
+                iconSize={24}
                 aria-pressed={triggered}
                 onClick={() => setActiveAction(triggered ? null : action.id)}
-              >
-                <span className={styles.iconBox} aria-hidden="true">
-                  <Icon
-                    name={action.icon}
-                    size={24}
-                    className={styles.tileIcon}
-                  />
-                </span>
-                <span className={styles.tileCopy}>
-                  <strong className={`${styles.tileTitle} type-label-medium-medium`}>
-                    {action.title}
-                  </strong>
-                  <span className={`${styles.tileSub} type-paragraph-xsmall`}>
-                    {triggered
-                      ? action.id === "start-chat"
-                        ? "Connecting you with Helena..."
-                        : "Booking times loaded"
-                      : action.detail}
-                  </span>
-                </span>
-              </button>
+              />
             );
           })}
         </div>

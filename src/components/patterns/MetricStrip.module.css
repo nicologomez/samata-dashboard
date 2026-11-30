@@ -1,18 +1,22 @@
-.strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2xl);
-  min-width: 0;
-}
+@layer primitives, patterns;
 
-@media (max-width: 700px) {
+@layer patterns {
   .strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xl);
+    min-width: 0;
   }
-}
 
-@media (max-width: 600px) {
-  .strip {
-    grid-template-columns: 1fr;
+  @media (max-width: 700px) {
+    .strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .strip {
+      grid-template-columns: 1fr;
+    }
   }
 }

@@ -1,0 +1,57 @@
+@layer primitives {
+  .bar {
+    position: relative;
+    display: inline-block;
+    flex: none;
+  }
+
+  .bar[data-orientation="vertical"] {
+    width: 5px;
+    height: 130px;
+  }
+
+  .bar[data-orientation="horizontal"] {
+    width: 130px;
+    height: 5px;
+  }
+
+  .thumb {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-gray-200);
+  }
+
+  .area {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-200) transparent;
+  }
+
+  .area[data-orientation="vertical"] {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .area[data-orientation="horizontal"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .area[data-orientation="both"] {
+    overflow: auto;
+  }
+
+  .area::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .area::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .area::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--color-gray-200);
+  }
+}

@@ -1,0 +1,46 @@
+@layer primitives {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+  }
+
+  .icon {
+    flex: none;
+    color: inherit;
+  }
+
+  .badge[data-variant="check"] {
+    background: var(--color-success-200);
+    color: var(--color-success-900);
+  }
+
+  .badge[data-variant="dash"] {
+    background: var(--color-gray-200);
+    color: var(--text-secondary);
+  }
+
+  .badge[data-variant="cross"] {
+    background: var(--color-error-200);
+    color: var(--color-error-900);
+  }
+
+  .badge[data-variant="waiting"] {
+    background: var(--color-blue-100);
+    color: var(--color-blue-900);
+  }
+
+  .badge[data-variant="warning"] {
+    background: var(--color-warning-100);
+    color: var(--color-warning-900);
+  }
+
+  .badge[data-variant="check-dark"] {
+    background: var(--color-success-500);
+    color: var(--color-gray-0);
+  }
+}

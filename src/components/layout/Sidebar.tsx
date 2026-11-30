@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { NavButton } from "@/components/ui/NavButton";
 import styles from "./Sidebar.module.css";
 
@@ -12,12 +13,14 @@ export type PortalNavItem = {
   readonly label: string;
   readonly href: string;
   readonly icon: IconName;
+  readonly badge?: string | number;
 };
 
 export type PortalWorkspace = {
   readonly label: string;
   readonly name: string;
   readonly subtitle: string;
+  readonly avatarSrc?: string;
   readonly emptyNote?: string;
 };
 
@@ -48,8 +51,6 @@ export function Sidebar({
   open,
   onClose,
 }: Props) {
-  const [orgOpen, setOrgOpen] = useState(false);
-
   function renderNavItem(item: PortalNavItem) {
     return (
       <NavButton
@@ -57,6 +58,7 @@ export function Sidebar({
         href={item.href}
         icon={item.icon}
         label={item.label}
+        badge={item.badge}
         onNavigate={onClose}
       />
     );
@@ -97,11 +99,12 @@ export function Sidebar({
             className={styles.switcher}
             type="button"
             aria-label={`${workspace.name} workspace selector`}
-            aria-expanded={orgOpen}
-            aria-controls="workspace-options"
-            onClick={() => setOrgOpen((value) => !value)}
           >
-            <Avatar name={workspace.name} size={36} />
+            {workspace.avatarSrc ? (
+              <Avatar src={workspace.avatarSrc} name={workspace.name} size="sm" />
+            ) : (
+              <InitialsAvatar name={workspace.name} size="sm" />
+            )}
             <span>
               <strong className="type-label-medium-medium">
                 {workspace.name}
@@ -112,21 +115,6 @@ export function Sidebar({
             </span>
             <Icon name="chevron-down" size={20} className={styles.chevron} />
           </button>
-          {orgOpen && (
-            <div
-              id="workspace-options"
-              className={styles.orgPanel}
-              role="status"
-            >
-              <strong className="type-label-medium-medium">
-                {workspace.name}
-              </strong>
-              <small className="type-paragraph-xsmall">Selected workspace</small>
-              {workspace.emptyNote && (
-                <p className="type-paragraph-xsmall">{workspace.emptyNote}</p>
-              )}
-            </div>
-          )}
         </div>
       )}
 

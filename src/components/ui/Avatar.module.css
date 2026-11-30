@@ -1,28 +1,68 @@
-.avatar {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  overflow: hidden;
-  border-radius: var(--radius-full);
-  color: var(--text-brand-dark);
-  background: var(--color-blue-200);
-}
+@layer primitives {
+  .avatar {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--bg-tertiary);
+  }
 
-.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+  .avatar[data-size="3xs"] {
+    width: 16px;
+    height: 16px;
+  }
 
-.avatar[data-size="32"] {
-  width: 32px;
-  height: 32px;
-}
+  .avatar[data-size="xxs"] {
+    width: 20px;
+    height: 20px;
+  }
 
-.avatar[data-size="36"] {
-  width: 36px;
-  height: 36px;
+  .avatar[data-size="xs"] {
+    width: 24px;
+    height: 24px;
+  }
+
+  .avatar[data-size="sm"] {
+    width: 32px;
+    height: 32px;
+  }
+
+  .avatar[data-size="md"] {
+    width: 40px;
+    height: 40px;
+  }
+
+  .avatar[data-size="lg"] {
+    width: 48px;
+    height: 48px;
+  }
+
+  .avatar[data-size="xl"] {
+    width: 56px;
+    height: 56px;
+  }
+
+  .avatar[data-size="2xl"] {
+    width: 64px;
+    height: 64px;
+  }
+
+  .avatar[data-size="3xl"] {
+    width: 80px;
+    height: 80px;
+  }
+
+  .avatar[data-size="4xl"] {
+    width: 96px;
+    height: 96px;
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
 }

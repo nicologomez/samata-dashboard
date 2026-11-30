@@ -1,47 +1,63 @@
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 40px;
-  height: 20px;
-  padding: var(--space-xxs);
-  border: none;
-  border-radius: var(--radius-full);
-  background: var(--color-gray-300);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 150ms ease;
-}
+@layer primitives {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 20px;
+    padding: var(--space-xxs);
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--color-gray-200);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease;
+  }
 
-.toggle[data-checked="true"] {
-  background: var(--bg-accent-blue);
-}
+  .toggle[data-size="sm"] {
+    width: 36px;
+    height: 18px;
+  }
 
-.toggle:not(:disabled):hover {
-  filter: brightness(0.96);
-}
+  .toggle[data-checked="true"] {
+    background: var(--bg-accent-blue);
+  }
 
-.toggle:focus-visible {
-  outline: none;
-  box-shadow: var(--effect-shadow-focus);
-}
+  .toggle:not(:disabled):hover {
+    filter: brightness(0.96);
+  }
 
-.toggle:disabled {
-  background: var(--bg-disabled);
-  cursor: not-allowed;
-}
+  .toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--effect-shadow-focus);
+  }
 
-.thumb {
-  display: block;
-  width: 16px;
-  height: 16px;
-  border-radius: var(--radius-full);
-  background: var(--color-gray-0);
-  box-shadow: var(--effect-shadows-shadow-xs);
-  transform: translateX(0);
-  transition: transform 150ms ease;
-}
+  .toggle:disabled {
+    background: var(--bg-disabled);
+    cursor: not-allowed;
+  }
 
-.toggle[data-checked="true"] .thumb {
-  transform: translateX(20px);
+  .thumb {
+    display: block;
+    width: 20px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    background: var(--bg-primary);
+    box-shadow: var(--effect-shadows-shadow-sm);
+    transform: translateX(0);
+    transition: transform 150ms ease;
+  }
+
+  .toggle[data-size="sm"] .thumb {
+    width: 18px;
+    height: 14px;
+  }
+
+  .toggle[data-checked="true"] .thumb {
+    transform: translateX(16px);
+  }
+
+  .toggle[data-size="sm"][data-checked="true"] .thumb {
+    transform: translateX(14px);
+  }
 }

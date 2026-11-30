@@ -5,6 +5,7 @@ import type {
   SettingsGroupId,
   SettingsNavItemId,
 } from "@/types/employerSettings";
+import type { IconName } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { BenefitConfigCard } from "./BenefitConfigCard";
@@ -25,6 +26,13 @@ const groupTitles: Record<SettingsGroupId, string> = {
   compliance: "Compliance",
 };
 
+const groupIcons: Record<SettingsGroupId, IconName> = {
+  organization: "sparkles",
+  access: "manager",
+  preferences: "settings-fill",
+  compliance: "clipboard",
+};
+
 const nextGroupConfig: Record<
   SettingsGroupId,
   {
@@ -41,12 +49,12 @@ const nextGroupConfig: Record<
   access: {
     nextGroup: "preferences",
     nextFirstItem: "notifications",
-    buttonLabel: "Preferences",
+    buttonLabel: "Preferences Settings",
   },
   preferences: {
     nextGroup: "compliance",
     nextFirstItem: "audit-log",
-    buttonLabel: "Compliance",
+    buttonLabel: "Compliance Settings",
   },
   compliance: null,
 };
@@ -67,7 +75,7 @@ export function SettingsMainPane({ data }: Props) {
     >
       <SectionHeader
         id="settings-group-heading"
-        icon="sparkles"
+        icon={groupIcons[activeGroup]}
         title={groupTitles[activeGroup]}
       />
 
@@ -99,7 +107,10 @@ export function SettingsMainPane({ data }: Props) {
 
       {activeGroup === "compliance" && (
         <div className={styles.stack}>
-          <ComplianceSettingsPanels auditLogs={data.auditLogs} />
+          <ComplianceSettingsPanels
+            auditLogs={data.auditLogs}
+            dangerActions={data.dangerActions}
+          />
         </div>
       )}
 

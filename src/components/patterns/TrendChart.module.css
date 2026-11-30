@@ -1,38 +1,42 @@
-.wrap {
-  display: grid;
-  gap: var(--space-lg);
-  min-width: 0;
-}
+@layer primitives, patterns;
 
-.wrap svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+@layer patterns {
+  .wrap {
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+  }
 
-.gridline {
-  stroke: var(--border-subtle);
-  stroke-width: 1px;
-}
+  .wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 
-.line {
-  stroke-width: 2.5px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+  .gridline {
+    stroke: var(--border-subtle);
+    stroke-width: 1px;
+  }
 
-.tone-blue {
-  stroke: var(--color-blue-500);
-}
+  .line {
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-.tone-brand {
-  stroke: var(--color-aqua-400);
-}
+  .tone-blue {
+    stroke: var(--color-blue-500);
+  }
 
-.tone-orange {
-  stroke: var(--color-orange-500);
-}
+  .tone-brand {
+    stroke: var(--color-aqua-400);
+  }
 
-.axisLabel {
-  fill: var(--text-tertiary);
+  .tone-orange {
+    stroke: var(--color-orange-500);
+  }
+
+  .axisLabel {
+    fill: var(--text-tertiary);
+  }
 }

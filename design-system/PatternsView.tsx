@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Metric, Period, TrendPoint } from "@/types/common";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { PeriodSelect } from "@/components/ui/PeriodSelect";
+import { Icon } from "@/components/ui/Icon";
 import { Pill } from "@/components/ui/Pill";
 import { ActionBanner } from "@/components/patterns/ActionBanner";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
@@ -79,10 +80,10 @@ const demoCols: readonly DataTableColumn<
   DemoRow,
   "name" | "module" | "seats" | "state"
 >[] = [
-  { key: "name", label: "Resource", width: "220px", sortable: true, sortValue: (r) => r.name },
-  { key: "module", label: "Module", sortable: true, sortValue: (r) => r.module },
-  { key: "seats", label: "Seats", width: "140px", sortable: true, sortValue: (r) => r.seats },
-  { key: "state", label: "State", width: "140px", sortable: true, sortValue: (r) => r.state },
+  { key: "name", label: "Resource", weight: 1.4, sortable: true, sortValue: (r) => r.name },
+  { key: "module", label: "Module", weight: 1, sortable: true, sortValue: (r) => r.module },
+  { key: "seats", label: "Seats", weight: 1, sortable: true, sortValue: (r) => r.seats },
+  { key: "state", label: "State", weight: 1, sortable: true, sortValue: (r) => r.state },
 ];
 
 type Props = {
@@ -128,7 +129,7 @@ export function PatternsView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            DataTable — Select-All / Dash &amp; Direct Chevron Sort
+            DataTable — Weighted Tracks (weight), Multi-Action Column &amp; Mobile Scroll
           </h3>
           <DataTable
             tableLabel="Sample resource table"
@@ -138,6 +139,9 @@ export function PatternsView({ itemId }: Props) {
             getRowLabel={(r) => r.name}
             selectable
             hasRowAction
+            actionColumnWidth="88px"
+            showActionHeaderLabel
+            actionHeaderLabel="Actions"
             footerSummary="Showing 1-3 of 3 Items"
             showAllLabel="Show All"
             renderCell={(row, key) => {
@@ -158,8 +162,12 @@ export function PatternsView({ itemId }: Props) {
               );
             }}
             renderRowAction={() => (
-              <span className="type-paragraph-xsmall" aria-hidden="true">
-                •••
+              <span
+                style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+                aria-hidden="true"
+              >
+                <Icon name="download-01" size={16} />
+                <Icon name="three-dot" size={16} />
               </span>
             )}
           />
@@ -218,7 +226,7 @@ export function PatternsView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            MetricWideBlock — 4-Column Gradient Banner (32px Gap)
+            MetricWideBlock — 4-Column Gradient Banner (--space-6xl)
           </h3>
           <div className={styles.canvasLight}>
             <MetricWideBlock

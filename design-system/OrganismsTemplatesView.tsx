@@ -19,17 +19,29 @@ import { EmployeeParticipation } from "@/features/dashboard/EmployeeParticipatio
 import { QuickActions } from "@/features/dashboard/QuickActions";
 import { TaskList } from "@/features/dashboard/TaskList";
 import { employerBillingFixture } from "@/data/employerBilling";
+import { employerInboxFixture } from "@/data/employerInbox";
 import { employerIntegrationsFixture } from "@/data/employerIntegrations";
 import { employerSettingsFixture } from "@/data/employerSettings";
 import { employerSupportFixture } from "@/data/employerSupport";
 import { AccessSummary } from "@/features/employees/AccessSummary";
 import { AddEmployeeDialog } from "@/features/employees/AddEmployeeDialog";
 import { EmployeeList } from "@/features/employees/EmployeeList";
+import { InboxFeed } from "@/features/inbox/InboxFeed";
 import { BillingOverviewCard } from "@/features/billing/BillingOverviewCard";
 import { SeatUtilizationCard } from "@/features/billing/SeatUtilizationCard";
+import { SpendTrendSection } from "@/features/billing/SpendTrendSection";
 import { IntegrationConnectionCard } from "@/features/integrations/IntegrationConnectionCard";
+import { IntegrationsQuickActions } from "@/features/integrations/IntegrationsQuickActions";
+import { BenefitConfigCard } from "@/features/settings/BenefitConfigCard";
+import { OrganizationProfileCard } from "@/features/settings/OrganizationProfileCard";
 import { SettingsConnectionsCard } from "@/features/settings/SettingsConnectionsCard";
-import { StatusHealthPanel } from "@/features/support/SupportHealthRails";
+import { CustomerSuccessCard } from "@/features/support/CustomerSuccessCard";
+import { SupportProvider } from "@/features/support/SupportContext";
+import {
+  AccountHealthPanel,
+  StatusHealthPanel,
+} from "@/features/support/SupportHealthRails";
+import { SupportHeroBanner } from "@/features/support/SupportHeroBanner";
 import styles from "./DesignSystemHub.module.css";
 
 type Props = {
@@ -38,7 +50,9 @@ type Props = {
 
 /** Renders live dedicated pages for Chrome, Features (Organisms), and Portal Views (Templates). */
 export function OrganismsTemplatesView({ itemId }: Props) {
-  const [glanceMode, setGlanceMode] = useState<"strip" | "wide">("wide");
+  const [glanceMode, setGlanceMode] = useState<"strip" | "wide" | "static">(
+    "wide",
+  );
   const [dialogOpen, setDialogOpen] = useState(false);
 
   switch (itemId) {
@@ -82,7 +96,7 @@ export function OrganismsTemplatesView({ itemId }: Props) {
         <div className={styles.stage}>
           <div className={styles.docHeaderTop}>
             <h3 className="type-heading-h6">
-              AtAGlance (Switch strip vs. wide mode)
+              AtAGlance (strip, wide &amp; static showPeriodSelect=false)
             </h3>
             <div className={styles.flexWrap}>
               <Button
@@ -99,19 +113,36 @@ export function OrganismsTemplatesView({ itemId }: Props) {
               >
                 wide (Analytics &amp; Employees)
               </Button>
+              <Button
+                variant={glanceMode === "static" ? "primary" : "secondary"}
+                size="xs"
+                onClick={() => setGlanceMode("static")}
+              >
+                static (Integrations)
+              </Button>
             </div>
           </div>
           <div className={styles.canvasLight}>
-            <AtAGlance
-              metricsByPeriod={
-                glanceMode === "wide"
-                  ? employerEmployeesFixture.metricsByPeriod
-                  : employerDashboardFixture.metricsByPeriod
-              }
-              layout={glanceMode}
-              heading={employerEmployeesFixture.companyName}
-              subtitle={employerEmployeesFixture.summaryNote}
-            />
+            {glanceMode === "static" ? (
+              <AtAGlance
+                metrics={employerIntegrationsFixture.atAGlance.metrics}
+                layout="wide"
+                heading={employerIntegrationsFixture.atAGlance.heading}
+                subtitle={employerIntegrationsFixture.atAGlance.subtitle}
+                showPeriodSelect={false}
+              />
+            ) : (
+              <AtAGlance
+                metricsByPeriod={
+                  glanceMode === "wide"
+                    ? employerEmployeesFixture.metricsByPeriod
+                    : employerDashboardFixture.metricsByPeriod
+                }
+                layout={glanceMode}
+                heading={employerEmployeesFixture.companyName}
+                subtitle={employerEmployeesFixture.summaryNote}
+              />
+            )}
           </div>
         </div>
       );
@@ -232,12 +263,19 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Integration Connection Card (Reused for HRIS &amp; SSO)
+            Integrations Organisms (QuickActions + Layered Connection Shelves)
           </h3>
-          <div className={styles.gridCards}>
-            {employerIntegrationsFixture.connections.map((conn) => (
-              <IntegrationConnectionCard key={conn.id} data={conn} />
-            ))}
+          <div className={styles.canvasLight}>
+            <div style={{ maxWidth: 270 }}>
+              <IntegrationsQuickActions
+                data={employerIntegrationsFixture.quickActions}
+              />
+            </div>
+            <div className={styles.gridCards}>
+              {employerIntegrationsFixture.connections.map((conn) => (
+                <IntegrationConnectionCard key={conn.id} data={conn} />
+              ))}
+            </div>
           </div>
         </div>
       );
@@ -246,11 +284,16 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Billing Rail Cards (Overview &amp; Seat Utilization)
+            Billing Suite (SpendTrend Chart + Overview &amp; Seat Utilization Rails)
           </h3>
-          <div className={styles.gridCards}>
-            <BillingOverviewCard data={employerBillingFixture.overview} />
-            <SeatUtilizationCard data={employerBillingFixture.seatUtilization} />
+          <div className={styles.canvasLight}>
+            <SpendTrendSection data={employerBillingFixture.spendTrend} />
+            <div className={styles.gridCards}>
+              <BillingOverviewCard data={employerBillingFixture.overview} />
+              <SeatUtilizationCard
+                data={employerBillingFixture.seatUtilization}
+              />
+            </div>
           </div>
         </div>
       );
@@ -259,14 +302,29 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Support Right-Rail Health Status Panel
+            Support Suite (Search Hero, CSM Card with Photo Avatar &amp; Health Rails)
           </h3>
-          <div className={styles.gridCards}>
-            <StatusHealthPanel
-              statuses={employerSupportFixture.systemStatuses}
-              lastCheckedLabel={employerSupportFixture.lastCheckedLabel}
-            />
-          </div>
+          <SupportProvider>
+            <div className={styles.canvasLight}>
+              <SupportHeroBanner data={employerSupportFixture.hero} />
+              <div className={styles.flexWrap} style={{ alignItems: "stretch" }}>
+                <div style={{ width: 270 }}>
+                  <CustomerSuccessCard data={employerSupportFixture.csm} />
+                </div>
+                <div style={{ width: 270 }}>
+                  <StatusHealthPanel
+                    statuses={employerSupportFixture.systemStatuses}
+                    lastCheckedLabel={employerSupportFixture.lastCheckedLabel}
+                  />
+                </div>
+                <div style={{ width: 270 }}>
+                  <AccountHealthPanel
+                    rows={employerSupportFixture.accountHealth}
+                  />
+                </div>
+              </div>
+            </div>
+          </SupportProvider>
         </div>
       );
 
@@ -274,11 +332,31 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Settings Connected Platforms Module
+            Settings Forms &amp; Connections (Organization, Benefit Policy, Connected Platforms)
           </h3>
-          <SettingsConnectionsCard
-            connections={employerSettingsFixture.connections}
-          />
+          <div className={styles.canvasLight}>
+            <OrganizationProfileCard
+              initialData={employerSettingsFixture.organizationProfile}
+            />
+            <BenefitConfigCard
+              initialData={employerSettingsFixture.benefitConfig}
+            />
+            <SettingsConnectionsCard
+              connections={employerSettingsFixture.connections}
+            />
+          </div>
+        </div>
+      );
+
+    case "o-inbox":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Inbox Suite (Switcher xs + DropdownMenu Filter + InitialsAvatar Subtle Badges)
+          </h3>
+          <div className={styles.canvasLight}>
+            <InboxFeed initialNotifications={employerInboxFixture.notifications} />
+          </div>
         </div>
       );
 
@@ -380,6 +458,20 @@ export function OrganismsTemplatesView({ itemId }: Props) {
                 Open /settings
               </Button>
             </article>
+            <article className={styles.archCard}>
+              <Pill variant="hash">/inbox</Pill>
+              <strong className="type-label-medium-medium">
+                EmployerInboxView
+              </strong>
+              <p className="type-paragraph-xsmall">
+                Notification toolbar (xs Switcher, Mark all as read,
+                DropdownMenu filter, Settings shortcut) + feed with unread surface
+                tints and status dots.
+              </p>
+              <Button variant="secondary" size="xs" href="/inbox">
+                Open /inbox
+              </Button>
+            </article>
           </div>
         </div>
       );
@@ -388,15 +480,16 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Pending Employer &amp; Multi-Portal Blueprint
+            Employer Complete (8/8 Routes) &amp; Multi-Portal Blueprint
           </h3>
           <div className={styles.gridCards}>
             <article className={styles.archCard}>
-              <Pill variant="hash">/inbox</Pill>
+              <Pill variant="hash">(employee) &amp; (therapist)</Pill>
               <p className="type-paragraph-small">
                 Follow <code>tutorials/README-5STEPS.md</code>; reuse{" "}
-                <code>DataTable</code> and role-neutral <code>PortalShell</code>{" "}
-                for upcoming Employee and Therapist portals.
+                <code>PortalShell</code>, <code>DataTable</code>,{" "}
+                <code>Switcher</code>, and all 22 canonical UI primitives when
+                launching Employee and Therapist portals.
               </p>
             </article>
           </div>

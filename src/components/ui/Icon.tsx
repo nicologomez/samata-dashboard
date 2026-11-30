@@ -52,10 +52,17 @@ export const iconNames = [
   "file-06",
   "message-dots-square",
   "book-solid",
+  "manager",
+  "settings-fill",
+  "circle-hollow",
+  "clock",
+  "warning",
+  "filter-lines",
+  "settings-02",
 ] as const;
 
 export type IconName = (typeof iconNames)[number];
-export type IconSize = 8 | 12 | 14 | 16 | 18 | 20 | 24 | 32 | 40;
+export type IconSize = 8 | 12 | 14 | 16 | 18 | 20 | 24 | 28 | 32 | 36 | 40;
 
 type Props = {
   name: IconName;

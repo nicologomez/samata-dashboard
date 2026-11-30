@@ -68,6 +68,7 @@ export function EmployerShell({ children, data }: Props) {
         profile={{
           user: data.profile.user,
           role: data.profile.role,
+          avatarSrc: "/images/settings/avatar-isabela.png",
           menuNote: "Employer demo profile",
         }}
         primaryAction={{

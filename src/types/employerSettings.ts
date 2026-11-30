@@ -73,43 +73,60 @@ export interface SettingsConnectionRow {
   readonly href: string;
 }
 
+export type TeamRoleName = "Admin" | "Manager" | "Finance" | "Viewer";
+
 export interface TeamRoleMember {
   readonly id: string;
   readonly name: string;
   readonly email: string;
-  readonly role: "Owner" | "HR Manager" | "Billing Admin" | "Read-Only Analyst";
-  readonly lastActive: string;
+  readonly avatarSrc: string;
+  readonly role: TeamRoleName;
+  readonly status: "active" | "pending";
 }
 
 export interface RolePermissionItem {
   readonly id: string;
-  readonly capability: string;
-  readonly description: string;
-  readonly enabled: boolean;
+  readonly feature: string;
+  readonly admin: boolean;
+  readonly manager: boolean;
+  readonly finance: boolean;
+  readonly viewer: boolean;
 }
 
 export interface NotificationPreferenceItem {
   readonly id: string;
   readonly label: string;
   readonly description: string;
-  readonly enabled: boolean;
+  readonly email: boolean;
+  readonly inApp: boolean;
+  readonly slack: boolean;
 }
 
 export interface LocalizationSettingsData {
+  readonly language: string;
+  readonly languageOptions: readonly string[];
   readonly timezone: string;
   readonly timezoneOptions: readonly string[];
   readonly dateFormat: string;
   readonly dateFormatOptions: readonly string[];
-  readonly language: string;
-  readonly languageOptions: readonly string[];
+  readonly currency: string;
+  readonly currencyOptions: readonly string[];
 }
 
 export interface AuditLogRow {
   readonly id: string;
-  readonly timestamp: string;
+  readonly summary: string;
+  readonly timestampLabel: string;
   readonly actor: string;
-  readonly action: string;
-  readonly target: string;
+}
+
+export interface DangerZoneAction {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly actionLabel: string;
+  readonly confirmedLabel: string;
+  readonly tone: "aqua" | "danger";
 }
 
 export interface EmployerSettingsData {
@@ -122,4 +139,5 @@ export interface EmployerSettingsData {
   readonly notificationPrefs: readonly NotificationPreferenceItem[];
   readonly localization: LocalizationSettingsData;
   readonly auditLogs: readonly AuditLogRow[];
+  readonly dangerActions: readonly DangerZoneAction[];
 }

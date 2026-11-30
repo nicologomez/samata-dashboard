@@ -1,23 +1,27 @@
-.spark {
-  display: block;
-  width: 112px;
-  height: 34px;
-}
+@layer primitives, patterns;
 
-.spark path {
-  stroke-width: 2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+@layer patterns {
+  .spark {
+    display: block;
+    width: 112px;
+    height: 34px;
+  }
 
-.tone-positive path {
-  stroke: var(--icon-success);
-}
+  .spark path {
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-.tone-negative path {
-  stroke: var(--icon-error);
-}
+  .tone-positive path {
+    stroke: var(--icon-success);
+  }
 
-.tone-neutral path {
-  stroke: var(--icon-secondary);
+  .tone-negative path {
+    stroke: var(--icon-error);
+  }
+
+  .tone-neutral path {
+    stroke: var(--icon-secondary);
+  }
 }
