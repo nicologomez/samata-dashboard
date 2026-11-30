@@ -56,7 +56,7 @@ samata-dashboard/
 ├── design-system/                           # Live /samata-design-system interactive hub
 │   ├── DesignSystemHub.tsx + .module.css
 │   ├── registry.ts                          # Structured index of Foundations, UI, Patterns, Organisms & Views
-│   ├── OverviewSection.tsx                  # Architecture overview, ownership split & shipped changes
+│   ├── OverviewSection.tsx                  # Architecture overview & universal/exclusive layer split
 │   ├── FoundationsView.tsx                  # Tokens, typography, gradients, shadows & 64 registered icons
 │   ├── PrimitivesView.tsx                   # Interactive property matrices for all UI primitives
 │   ├── PatternsView.tsx                     # Live specimens for DataTable, Charts, WorkspaceCard, AccountDropdown, etc.

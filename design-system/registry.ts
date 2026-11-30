@@ -56,17 +56,6 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse:
           "Deciding whether a new component belongs in components/ui, components/patterns, or features/<domain>.",
       },
-      {
-        id: "ov-cleanup",
-        label: "Codebase Cleanup & Next",
-        atomic: "Changelog",
-        path: "src/styles/ + src/components/",
-        scope: "Universal (All Portals)",
-        summary:
-          "Summary of removed scrap, fixed token typos, refactored PortalShell chrome, and recommended next primitives.",
-        whenToUse:
-          "Tracking system hygiene as Billing, Integrations, and Employee/Therapist portals launch.",
-      },
     ],
   },
   {

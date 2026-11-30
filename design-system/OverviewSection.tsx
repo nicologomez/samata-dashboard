@@ -79,15 +79,14 @@ export function OverviewSection({ itemId }: Props) {
     );
   }
 
-  if (itemId === "ov-ownership") {
-    return (
-      <div className={styles.stage}>
-        <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-          Commonalities vs. Portal-Exclusive Split
-        </h3>
-        <div className={styles.gridCards}>
-          <article className={styles.archCard}>
-            <Pill
+  return (
+    <div className={styles.stage}>
+      <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+        Commonalities vs. Portal-Exclusive Split
+      </h3>
+      <div className={styles.gridCards}>
+        <article className={styles.archCard}>
+          <Pill
               variant="display"
               tone="success"
               showLeftIcon
@@ -183,151 +182,3 @@ export function OverviewSection({ itemId }: Props) {
       </div>
     );
   }
-
-  return (
-    <div className={styles.stage}>
-      <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-        Codebase Hygiene Executed &amp; Recommended Next Builds
-      </h3>
-      <div className={styles.gridCards}>
-        <article className={styles.archCard}>
-          <Pill
-            variant="display"
-            tone="success"
-            showLeftIcon
-            showRightIcon={false}
-          >
-            Cleaned &amp; Fixed Now
-          </Pill>
-          <ul className="type-paragraph-small">
-            <li>
-              Removed unused orphan UI (<code>Toast</code>, <code>Tooltip</code>
-              , legacy <code>FormControls</code> exports) &amp; temporary Support
-              pre-Figma draft icon names.
-            </li>
-            <li>
-              Fixed <code>gradients.css</code> broken refs (
-              <code>--color-aqua-aqua-50</code>, <code>--color-white-*</code>)
-              and removed scratch tokens (<code>--test*</code>,{" "}
-              <code>--soc5</code>).
-            </li>
-            <li>
-              Fixed syntax typo in <code>effects.css</code> (leading{" "}
-              <code>s </code>) &amp; removed phantom <code>&quot;settings&quot;</code>{" "}
-              icon key from <code>Icon.tsx</code>.
-            </li>
-            <li>
-              Updated <code>MetricWideBlock</code> vertical rhythm to{" "}
-              <code>--space-6xl</code> and fixed <code>DataTable</code> cross-browser
-              track weights + mobile-only horizontal scroll (<code>&lt;=1024px</code>).
-            </li>
-            <li>
-              Eliminated intermittent route-navigation CSS override races via
-              CSS cascade layers (<code>@layer reset, primitives, patterns</code>{" "}
-              in <code>globals.css</code>) so feature/pattern overrides always
-              beat base primitive rules regardless of chunk load order.
-            </li>
-          </ul>
-        </article>
-
-        <article className={styles.archCard}>
-          <Pill
-            variant="display"
-            tone="info"
-            showLeftIcon
-            showRightIcon={false}
-          >
-            Added &amp; Extended System
-          </Pill>
-          <ul className="type-paragraph-small">
-            <li>
-              Added <code>DropdownMenu</code> (<code>1358:28407</code>) and replaced all native{" "}
-              <code>&lt;select&gt;</code> controls inside <code>Select</code>,{" "}
-              <code>PeriodSelect</code>, and <code>SelectField</code> /{" "}
-              <code>InsetSelectField</code> with custom menus, <code>chevron-up</code>{" "}
-              open state, and <code>--input-boxes-border-focus</code> border feedback.
-            </li>
-            <li>
-              Added <code>InitialsAvatar</code> (separate from photo-only <code>Avatar</code>),{" "}
-              <code>StatusBadge</code>, <code>Radio</code>, and{" "}
-              <code>ScrollBar</code> / <code>ScrollArea</code>; aligned{" "}
-              <code>NavButton</code>, <code>TileButton</code>, <code>FormControls</code>{" "}
-              (sizes/icons/states/multiline), &amp; <code>Toggle</code> (<code>sm</code>/<code>md</code>)
-              1:1 to Figma specs.
-            </li>
-            <li>
-              Eliminated ad-hoc UI leaks across <code>EmployeeList</code>,{" "}
-              <code>Header</code>, <code>Sidebar</code>, <code>SettingsSubnavSidebar</code>,{" "}
-              <code>AccessSettingsPanels</code>, <code>CustomerSuccessCard</code>,{" "}
-              <code>SupportHeroBanner</code>, &amp; <code>SupportTicketsSection</code>{" "}
-              by swapping them to single-source-of-truth component instances.
-            </li>
-            <li>
-              Added <code>BarChart</code> in <code>src/components/patterns/</code>{" "}
-              and refactored <code>SpendTrendSection</code> (<code>/billing</code>)
-              and <code>SessionUtilization</code> (<code>/analytics</code>) onto
-              one aligned adaptable pattern with toggleable gridlines, X/Y axes,
-              and capacity track bars.
-            </li>
-            <li>
-              Added <code>Switcher</code> (<code>713:13188</code> —{" "}
-              <code>sm</code>, <code>xs</code>, <code>pills</code>), registered{" "}
-              <code>eye</code>, <code>eye-off</code>, <code>edit-02</code> &amp;{" "}
-              <code>check-done-01</code> in{" "}
-              <code>Icon.tsx</code> (<code>62</code> total); extended{" "}
-              <code>Metric.displayValue</code>, <code>AtAGlance</code> (static{" "}
-              <code>metrics</code> + <code>showPeriodSelect</code>),{" "}
-              <code>InitialsAvatar</code> (<code>subtle</code> tone),{" "}
-              <code>Sidebar</code> badge forwarding, &amp;{" "}
-              <code>DataTable</code> multi-action props.
-            </li>
-            <li>
-              Added <code>Modal</code>, <code>ModalTitle</code>, and{" "}
-              <code>ModalAction</code> (<code>1358:27560</code>) in{" "}
-              <code>src/components/ui/Modal.tsx</code>; promoted{" "}
-              <code>WorkspaceCard</code> (<code>374:845</code>) &amp;{" "}
-              <code>AccountDropdown</code> (<code>666:9476</code>) to{" "}
-              <code>src/components/patterns/</code>; wired seamless in-header{" "}
-              <code>GlobalSearchView</code> (<code>663:7745</code>),{" "}
-              <code>InboxModal</code>, and <code>AddEmployeeDialog</code>.
-            </li>
-            <li>
-              Shipped universal <code>/login</code> (<code>LoginView</code> +{" "}
-              <code>LoginForm</code> + <code>authService</code> role contract)
-              and <code>/integrations</code>, <code>/billing</code>,{" "}
-              <code>/support</code>, <code>/settings</code>, &amp;{" "}
-              <code>/inbox</code> (8/8 Employer routes complete) with reusable{" "}
-              <code>PortalShell</code>, <code>Sidebar</code>, and{" "}
-              <code>public/images/</code> assets.
-            </li>
-          </ul>
-        </article>
-
-        <article className={styles.archCard}>
-          <Pill
-            variant="display"
-            tone="warning"
-            showLeftIcon
-            showRightIcon={false}
-          >
-            Recommended Next Components
-          </Pill>
-          <ul className="type-paragraph-small">
-            <li>
-              <strong>ActionMenu:</strong> Row-level popover menu for DataTable
-              three-dot triggers across Employees &amp; Settings.
-            </li>
-            <li>
-              <strong>EmptyState:</strong> Shared zero-data card generalizing
-              filter/search empty views from <code>InboxFeed</code> and tables.
-            </li>
-            <li>
-              <strong>Employee &amp; Therapist Views:</strong> Next portal
-              groups reusing <code>PortalShell</code> and all 22 primitives.
-            </li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  );
-}
