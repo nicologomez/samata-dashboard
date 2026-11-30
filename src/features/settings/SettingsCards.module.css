@@ -1,0 +1,284 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+  padding: var(--space-4xl);
+  border-color: var(--border-subtle);
+  width: 100%;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  color: var(--text-primary);
+}
+
+.cardSubtitle {
+  max-width: 311px;
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xl);
+  flex-wrap: wrap;
+}
+
+.logoTile {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+  border: var(--stroke-sm) solid var(--border-subtle);
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.orgLogoImg {
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+}
+
+.brandMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.brandTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.brandTitle {
+  color: var(--text-primary);
+}
+
+.brandSub {
+  color: var(--text-secondary);
+}
+
+.inlineLink {
+  width: max-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--interactive-link);
+  cursor: pointer;
+}
+
+.inlineLink:hover {
+  color: var(--interactive-link-hover);
+}
+
+.formStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  width: 100%;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3xl);
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xl);
+  padding-top: var(--space-4xl);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.policyGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xl);
+}
+
+.policyGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.overline {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.settingRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xl);
+  flex-wrap: wrap;
+}
+
+.settingCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.settingTitle {
+  color: var(--text-primary);
+}
+
+.settingDesc {
+  color: var(--text-secondary);
+}
+
+.compactSelect {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.wideSelect {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.rowDivider {
+  width: 100%;
+  height: var(--stroke-sm);
+  background: var(--border-subtle);
+}
+
+.rowDividerSpaced {
+  width: 100%;
+  height: var(--stroke-sm);
+  background: var(--border-subtle);
+  margin-bottom: var(--space-3xl);
+}
+
+.groupDivider {
+  width: 100%;
+  height: var(--stroke-sm);
+  background: var(--border-default);
+}
+
+.connectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xl);
+  flex-wrap: wrap;
+}
+
+.connectionIdentity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xl);
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.connectionLogoBox {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.connectionLogoInset {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.connectionLogoFull {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+}
+
+.connectionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.connectionText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.connectionName {
+  color: var(--text-primary);
+}
+
+.connectionActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  flex-shrink: 0;
+}
+
+.connectedStatusPill {
+  --pill-icon: var(--icon-success);
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--stroke-sm) solid var(--border-default);
+  color: var(--interactive-primary);
+}
+
+.manageIntegrationsFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xl);
+  padding-top: var(--space-4xl);
+  border-top: var(--stroke-sm) solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+@media (max-width: 720px) {
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardSubtitle {
+    text-align: left;
+  }
+
+  .compactSelect,
+  .wideSelect {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: var(--space-2xl);
+  }
+}

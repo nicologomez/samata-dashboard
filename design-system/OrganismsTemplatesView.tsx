@@ -20,6 +20,7 @@ import { QuickActions } from "@/features/dashboard/QuickActions";
 import { TaskList } from "@/features/dashboard/TaskList";
 import { employerBillingFixture } from "@/data/employerBilling";
 import { employerIntegrationsFixture } from "@/data/employerIntegrations";
+import { employerSettingsFixture } from "@/data/employerSettings";
 import { employerSupportFixture } from "@/data/employerSupport";
 import { AccessSummary } from "@/features/employees/AccessSummary";
 import { AddEmployeeDialog } from "@/features/employees/AddEmployeeDialog";
@@ -27,6 +28,7 @@ import { EmployeeList } from "@/features/employees/EmployeeList";
 import { BillingOverviewCard } from "@/features/billing/BillingOverviewCard";
 import { SeatUtilizationCard } from "@/features/billing/SeatUtilizationCard";
 import { IntegrationConnectionCard } from "@/features/integrations/IntegrationConnectionCard";
+import { SettingsConnectionsCard } from "@/features/settings/SettingsConnectionsCard";
 import { StatusHealthPanel } from "@/features/support/SupportHealthRails";
 import styles from "./DesignSystemHub.module.css";
 
@@ -268,6 +270,18 @@ export function OrganismsTemplatesView({ itemId }: Props) {
         </div>
       );
 
+    case "o-settings":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Settings Connected Platforms Module
+          </h3>
+          <SettingsConnectionsCard
+            connections={employerSettingsFixture.connections}
+          />
+        </div>
+      );
+
     case "t-built":
       return (
         <div className={styles.stage}>
@@ -353,6 +367,19 @@ export function OrganismsTemplatesView({ itemId }: Props) {
                 Open /support
               </Button>
             </article>
+            <article className={styles.archCard}>
+              <Pill variant="hash">/settings</Pill>
+              <strong className="type-label-medium-medium">
+                EmployerSettingsView
+              </strong>
+              <p className="type-paragraph-xsmall">
+                Sticky 250px category sidebar + Organization Profile, Benefit
+                Configuration, Integrations, Access, Preferences, and Compliance.
+              </p>
+              <Button variant="secondary" size="xs" href="/settings">
+                Open /settings
+              </Button>
+            </article>
           </div>
         </div>
       );
@@ -365,10 +392,10 @@ export function OrganismsTemplatesView({ itemId }: Props) {
           </h3>
           <div className={styles.gridCards}>
             <article className={styles.archCard}>
-              <Pill variant="hash">/inbox · /settings</Pill>
+              <Pill variant="hash">/inbox</Pill>
               <p className="type-paragraph-small">
                 Follow <code>tutorials/README-5STEPS.md</code>; reuse{" "}
-                <code>Toggle</code> and role-neutral <code>PortalShell</code>{" "}
+                <code>DataTable</code> and role-neutral <code>PortalShell</code>{" "}
                 for upcoming Employee and Therapist portals.
               </p>
             </article>
