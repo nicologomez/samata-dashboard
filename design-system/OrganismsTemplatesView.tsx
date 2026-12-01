@@ -1,13 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { employerQuickActions } from "@/config/navigation";
+import {
+  employerNav,
+  employerQuickActions,
+  inboxLink,
+  type NavGroup,
+} from "@/config/navigation";
 import { employerAnalyticsFixture } from "@/data/employerAnalytics";
 import { employerDashboardFixture } from "@/data/employerDashboard";
 import { employerEmployeesFixture } from "@/data/employerEmployees";
+import { buildEmployerSearchItems } from "@/services/dashboardService";
+import type { PortalSearchCategory } from "@/types/search";
+import { Header } from "@/components/layout/Header";
 import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { QuotaCard } from "@/components/patterns/QuotaCard";
+import { Toast, ToastViewport } from "@/components/patterns/Toast";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Pill";
+import { GlobalSearchView } from "@/features/search/GlobalSearchView";
 import { BenefitHealth } from "@/features/analytics/BenefitHealth";
 import { BookingPatterns } from "@/features/analytics/BookingPatterns";
 import { FocusAreas } from "@/features/analytics/FocusAreas";
@@ -26,7 +38,10 @@ import { employerSettingsFixture } from "@/data/employerSettings";
 import { employerSupportFixture } from "@/data/employerSupport";
 import { LoginForm } from "@/features/auth/LoginForm";
 import { AccessSummary } from "@/features/employees/AccessSummary";
-import { AddEmployeeDialog } from "@/features/employees/AddEmployeeDialog";
+import {
+  AddEmployeeDialog,
+  type AddEmployeeCompletionToast,
+} from "@/features/employees/AddEmployeeDialog";
 import { EmployeeList } from "@/features/employees/EmployeeList";
 import { InboxFeed } from "@/features/inbox/InboxFeed";
 import { BillingOverviewCard } from "@/features/billing/BillingOverviewCard";
@@ -50,17 +65,193 @@ type Props = {
   itemId: string;
 };
 
+const chromeNavGroups: readonly {
+  title: NavGroup;
+  items: typeof employerNav;
+}[] = (["Overview", "Workspace"] as const).map((group) => ({
+  title: group,
+  items: employerNav.filter((item) => item.group === group) as unknown as typeof employerNav,
+}));
+
+const chromeFooterGroup = {
+  title: "General",
+  items: employerNav.filter((item) => item.group === "General"),
+};
+
+const chromeSearchItems = buildEmployerSearchItems();
+
 /** Renders live dedicated pages for Chrome, Features (Organisms), and Portal Views (Templates). */
 export function OrganismsTemplatesView({ itemId }: Props) {
+  const [dialogToast, setDialogToast] =
+    useState<AddEmployeeCompletionToast | null>(null);
   const [glanceMode, setGlanceMode] = useState<"strip" | "wide" | "static">(
     "wide",
   );
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [chromeSearchActive, setChromeSearchActive] = useState(false);
+  const [chromeSearchQuery, setChromeSearchQuery] = useState("Kiley");
+  const [chromeSearchTab, setChromeSearchTab] =
+    useState<PortalSearchCategory>("All");
+  const [globalSearchSampleQuery, setGlobalSearchSampleQuery] =
+    useState("Kiley");
+  const [globalSearchSampleTab, setGlobalSearchSampleTab] =
+    useState<PortalSearchCategory>("All");
 
   switch (itemId) {
     case "o-chrome":
       return (
         <div className={styles.stage}>
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">
+              Live Portal Chrome — Sidebar &amp; Top Navbar (Header)
+            </h3>
+            <div className={styles.flexWrap}>
+              <Button
+                variant={!chromeSearchActive ? "primary" : "secondary"}
+                size="xs"
+                onClick={() => setChromeSearchActive(false)}
+              >
+                Default Header
+              </Button>
+              <Button
+                variant={chromeSearchActive ? "primary" : "secondary"}
+                size="xs"
+                onClick={() => setChromeSearchActive(true)}
+              >
+                Inline Search Header (663:7745)
+              </Button>
+            </div>
+          </div>
+
+          <div className={styles.chromeShellPreview}>
+            <div className={styles.chromeSidebarSlot}>
+              <Sidebar
+                workspace={{
+                  label: employerDashboardFixture.profile.plan,
+                  name: employerDashboardFixture.profile.company,
+                  subtitle: employerDashboardFixture.profile.domain,
+                  logoSrc: "/images/org-trilumen.svg",
+                }}
+                topItem={inboxLink}
+                groups={chromeNavGroups}
+                footerGroup={chromeFooterGroup}
+                quotaCard={
+                  <QuotaCard
+                    title="Sessions this month"
+                    value={employerDashboardFixture.sessionUsage.used}
+                    progress={employerDashboardFixture.sessionUsage.used}
+                    max={employerDashboardFixture.sessionUsage.limit}
+                    progressLabel="Sessions used out of monthly allowance"
+                    progressVariant="circles"
+                    caption={`${employerDashboardFixture.sessionUsage.used} of ${employerDashboardFixture.sessionUsage.limit} used`}
+                    href="/analytics"
+                    ctaLabel="View Details"
+                  />
+                }
+                open={false}
+                onClose={() => {}}
+              />
+            </div>
+
+            <div className={styles.chromeMainSlot}>
+              <div className={styles.chromeHeaderWrap}>
+                <Header
+                  navItems={employerNav}
+                  profile={{
+                    user: employerDashboardFixture.profile.user,
+                    role: employerDashboardFixture.profile.role,
+                    email: employerDashboardFixture.profile.email,
+                    badge: employerDashboardFixture.profile.badge,
+                    avatarSrc: "/images/settings/avatar-isabela.png",
+                  }}
+                  primaryAction={{
+                    label: "Add Employees",
+                    onClick: () => {},
+                  }}
+                  searchActive={chromeSearchActive}
+                  searchQuery={chromeSearchQuery}
+                  onSearchQueryChange={setChromeSearchQuery}
+                  onSearchSubmit={() => setChromeSearchActive(true)}
+                  onSearchFilterToggle={() => {
+                    const order: readonly PortalSearchCategory[] = [
+                      "All",
+                      "Analytics",
+                      "Employees",
+                      "Integrations",
+                      "Billing",
+                      "Support",
+                      "Settings",
+                    ];
+                    const nextIdx =
+                      (order.indexOf(chromeSearchTab) + 1) % order.length;
+                    setChromeSearchTab(order[nextIdx]);
+                  }}
+                  onSearchClick={() => setChromeSearchActive(true)}
+                  onSearchClose={() => setChromeSearchActive(false)}
+                  onOpenMenu={() => {}}
+                />
+              </div>
+
+              <div className={styles.chromeSearchCanvas}>
+                {chromeSearchActive ? (
+                  <GlobalSearchView
+                    query={chromeSearchQuery}
+                    activeTab={chromeSearchTab}
+                    onTabChange={setChromeSearchTab}
+                    items={chromeSearchItems}
+                    onClearSearch={() => setChromeSearchQuery("")}
+                    onCloseSearch={() => setChromeSearchActive(false)}
+                  />
+                ) : (
+                  <PlaceholderPage title="Sample Portal Route" />
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">
+              Global Search Workspace (663:7745 Empty &amp; 663:8099 Results)
+            </h3>
+            <div className={styles.flexWrap}>
+              <Button
+                variant={globalSearchSampleQuery === "" ? "primary" : "secondary"}
+                size="xs"
+                onClick={() => setGlobalSearchSampleQuery("")}
+              >
+                Empty State
+              </Button>
+              <Button
+                variant={
+                  globalSearchSampleQuery === "Kiley" ? "primary" : "secondary"
+                }
+                size="xs"
+                onClick={() => setGlobalSearchSampleQuery("Kiley")}
+              >
+                Query: &quot;Kiley&quot;
+              </Button>
+              <Button
+                variant={
+                  globalSearchSampleQuery === "HRIS" ? "primary" : "secondary"
+                }
+                size="xs"
+                onClick={() => setGlobalSearchSampleQuery("HRIS")}
+              >
+                Query: &quot;HRIS&quot;
+              </Button>
+            </div>
+          </div>
+          <div className={styles.canvasLight}>
+            <GlobalSearchView
+              query={globalSearchSampleQuery}
+              activeTab={globalSearchSampleTab}
+              onTabChange={setGlobalSearchSampleTab}
+              items={chromeSearchItems}
+              onClearSearch={() => setGlobalSearchSampleQuery("")}
+              onCloseSearch={() => setGlobalSearchSampleQuery("")}
+            />
+          </div>
+
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
             Portal Chrome Layers (Universal Shell + Role Adapter)
           </h3>
@@ -226,7 +417,19 @@ export function OrganismsTemplatesView({ itemId }: Props) {
           <AddEmployeeDialog
             open={dialogOpen}
             onClose={() => setDialogOpen(false)}
+            options={employerEmployeesFixture.addEmployeeOptions}
+            onComplete={(nextToast) => setDialogToast(nextToast)}
           />
+          {dialogToast && (
+            <ToastViewport>
+              <Toast
+                variant={dialogToast.subtitle ? "subtitle" : "compact"}
+                title={dialogToast.title}
+                subtitle={dialogToast.subtitle}
+                onDismiss={() => setDialogToast(null)}
+              />
+            </ToastViewport>
+          )}
         </div>
       );
 
@@ -256,6 +459,7 @@ export function OrganismsTemplatesView({ itemId }: Props) {
             <BenefitHealth
               dateRanges={employerAnalyticsFixture.benefitHealth.dateRanges}
               byPeriod={employerAnalyticsFixture.benefitHealth.byPeriod}
+              details={employerAnalyticsFixture.benefitHealthDetails}
             />
           </div>
         </div>

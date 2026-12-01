@@ -10,6 +10,7 @@ import {
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { IconAction } from "@/components/ui/IconAction";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import type { PortalNavItem } from "./Sidebar";
@@ -50,9 +51,14 @@ const ACCOUNT_MENU_LINKS: readonly AccountMenuLink[] = [
 
 const ACCOUNT_FOOTER_LINKS: readonly AccountFooterLink[] = [
   { label: "Terms", href: "/settings" },
-  { label: "Privacy", href: "/settings" },
+  { label: "Privacy", href: "/privacy-safeguards" },
   { label: "Blog", href: "/support" },
 ];
+
+const EXTRA_PAGE_TITLES: Record<string, string> = {
+  "/inbox": "Inbox",
+  "/privacy-safeguards": "Privacy Safeguards",
+};
 
 type Props = {
   navItems: readonly Pick<PortalNavItem, "href" | "label">[];
@@ -90,7 +96,8 @@ export function Header({
 
   const pageTitle =
     navItems.find((item) => item.href === pathname)?.label ??
-    (pathname === "/inbox" ? "Inbox" : "Home");
+    EXTRA_PAGE_TITLES[pathname] ??
+    "Home";
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -155,25 +162,13 @@ export function Header({
                   aria-label="Search across Samata Health"
                   className={`${styles.searchInput} type-paragraph-small`}
                 />
-                {searchQuery.trim().length > 0 && (
-                  <button
-                    type="button"
-                    className={styles.searchInlineAction}
-                    aria-label="Clear search query"
-                    onClick={() => onSearchQueryChange?.("")}
-                  >
-                    <Icon name="close" size={16} />
-                  </button>
-                )}
                 {onSearchFilterToggle && (
-                  <button
-                    type="button"
-                    className={styles.searchInlineAction}
+                  <IconAction
+                    icon="settings-04"
+                    size="md"
                     aria-label="Toggle search filters"
                     onClick={onSearchFilterToggle}
-                  >
-                    <Icon name="settings-04" size={20} />
-                  </button>
+                  />
                 )}
               </label>
 

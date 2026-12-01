@@ -90,20 +90,6 @@
   min-width: 0;
 }
 
-.rowLink {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-xs);
-  color: var(--icon-secondary);
-}
-
-.rowLink:hover {
-  background: var(--bg-primary-brand);
-  color: var(--icon-primary);
-}
-
 @media (max-width: 820px) {
   .tableHeader {
     display: none;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 import type { DashboardTask } from "@/types/employer";
 
@@ -20,7 +21,25 @@ export function TaskList({ tasks }: { tasks: readonly DashboardTask[] }) {
       <SectionHeader id="task-title" icon="clipboard" title="Things to do" />
 
       {visible.length === 0 && (
-        <p className="type-paragraph-small">All tasks dismissed.</p>
+        <div className={styles.emptyBox}>
+          <div className={styles.emptyStack}>
+            <Image
+              src="/images/tasks-empty-leaf.png"
+              alt=""
+              width={50}
+              height={50}
+              aria-hidden="true"
+            />
+            <div className={styles.emptyCopy}>
+              <p className={`${styles.emptyTitle} type-label-medium-medium`}>
+                You&rsquo;re all set.
+              </p>
+              <p className={`${styles.emptyBody} type-paragraph-xsmall`}>
+                We&rsquo;ll surface anything that needs your attention here.
+              </p>
+            </div>
+          </div>
+        </div>
       )}
 
       {visible.length > 0 && (

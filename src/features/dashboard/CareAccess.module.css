@@ -1,6 +1,9 @@
 .panel {
   position: relative;
+  width: 100%;
   height: 100%;
+  flex: 1;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -12,6 +15,7 @@
   position: absolute;
   top: calc(var(--space-xs) * -1);
   right: var(--space-2xl);
+  line-height: 0;
   color: var(--icon-tertiary);
   pointer-events: none;
 }

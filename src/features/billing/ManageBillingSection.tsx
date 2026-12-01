@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import type { DropdownOption } from "@/components/ui/DropdownMenu";
 import { FilterMenu } from "@/components/ui/FilterMenu";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
+import { IconAction } from "@/components/ui/IconAction";
 import { Pill, type PillTone } from "@/components/ui/Pill";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -291,28 +292,22 @@ export function ManageBillingSection({
             showActionHeaderLabel
             actionHeaderLabel="Actions"
             renderRowAction={(row) => (
-              <Button
-                variant="basic"
-                state="transparent"
-                size="sm"
-                mode="icon"
-                leftIcon="download-01"
+              <IconAction
+                icon="download-01"
+                size="md"
                 aria-label={`Download ${row.invoiceNumber}`}
                 onClick={() => exportCsv([row])}
               />
             )}
             renderSecondaryRowAction={(row) => (
-              <Button
-                variant="basic"
-                state="transparent"
-                size="sm"
-                mode="icon"
-                leftIcon="three-dot"
+              <IconAction
+                icon="three-dot"
+                size="md"
                 aria-label={`More actions for ${row.invoiceNumber}`}
               />
             )}
             footerSummary={footerSummary}
-            showAllLabel={showAll ? "Show Page" : "Show All"}
+            showAll={showAll}
             onShowAll={() => setShowAll((prev) => !prev)}
             onPrevPage={() => {
               setShowAll(false);

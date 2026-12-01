@@ -27,6 +27,7 @@ type Props = {
   activeTab: PortalSearchCategory;
   onTabChange: (tab: PortalSearchCategory) => void;
   items: readonly PortalSearchItem[];
+  onClearSearch: () => void;
   onCloseSearch: () => void;
 };
 
@@ -47,12 +48,13 @@ function renderHighlightedText(text: string, query: string) {
   );
 }
 
-/** Seamless in-canvas Global Search view (Figma 663:7745 empty state + 663:8096 live results). */
+/** Seamless in-canvas Global Search view (Figma 663:7745 empty state + 663:8099 seamless results). */
 export function GlobalSearchView({
   query,
   activeTab,
   onTabChange,
   items,
+  onClearSearch,
   onCloseSearch,
 }: Props) {
   const router = useRouter();
@@ -102,9 +104,16 @@ export function GlobalSearchView({
           </div>
         </div>
       ) : (
-        <section className={styles.resultsCard} aria-label="Search matches">
+        <section className={styles.resultsSection} aria-label="Search matches">
           <div className={styles.resultsHeader}>
-            <span className="type-label-medium-medium">Results</span>
+            <span className="type-label-medium-large">Results</span>
+            <button
+              type="button"
+              className={`${styles.clearLink} type-link-12`}
+              onClick={onClearSearch}
+            >
+              Clear Results
+            </button>
           </div>
 
           {results.length > 0 ? (
@@ -119,28 +128,23 @@ export function GlobalSearchView({
                       initials={item.initials}
                     />
                     <div className={styles.resultText}>
-                      <div className={styles.resultMetaRow}>
-                        <span
-                          className={`${styles.resultCategory} type-label-medium-small`}
-                        >
-                          {item.category}
+                      <p className={styles.resultTitleLine}>
+                        <span className={`${styles.resultTitle} type-label-medium-large`}>
+                          {renderHighlightedText(item.title, trimmedQuery)}
                         </span>
                         {item.code && (
-                          <span
-                            className={`${styles.resultCode} type-label-medium-small`}
-                          >
+                          <span className={`${styles.resultCode} type-label-medium-medium`}>
                             {renderHighlightedText(item.code, trimmedQuery)}
                           </span>
                         )}
-                      </div>
-                      <p className={`${styles.resultTitle} type-label-medium-medium`}>
-                        {renderHighlightedText(item.title, trimmedQuery)}
                       </p>
-                      {item.subtitle && (
-                        <p className={`${styles.resultSubtitle} type-paragraph-small`}>
-                          {renderHighlightedText(item.subtitle, trimmedQuery)}
-                        </p>
-                      )}
+                      <p className={`${styles.resultSubtitle} type-paragraph-xsmall`}>
+                        {item.category}
+                        {item.subtitle ? " · " : ""}
+                        {item.subtitle
+                          ? renderHighlightedText(item.subtitle, trimmedQuery)
+                          : null}
+                      </p>
                     </div>
                   </div>
 
@@ -165,11 +169,9 @@ export function GlobalSearchView({
             </div>
           )}
 
-          <div className={styles.resultsFooter}>
-            <span className="type-paragraph-small">
-              {results.length} {results.length === 1 ? "result" : "results"} found
-            </span>
-          </div>
+          <p className={`${styles.resultsCount} type-paragraph-xsmall`}>
+            {results.length} {results.length === 1 ? "result" : "results"} found
+          </p>
         </section>
       )}
     </main>

@@ -13,7 +13,7 @@ type CareAccessData = Pick<
 
 export function CareAccess({
   data,
-  showBookmark = false,
+  showBookmark = true,
 }: {
   data: CareAccessData;
   showBookmark?: boolean;

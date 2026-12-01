@@ -440,6 +440,567 @@ export const employerAnalyticsFixture: EmployerAnalyticsData = {
     },
   },
 
+  benefitHealthDetails: {
+    total: {
+      id: "total",
+      modalTitle: "Total Employees",
+      overviewLabel: "Total Employees",
+      overviewValue: "248",
+      overviewDelta: "3%",
+      overviewRows: [
+        { label: "HRIS Sync", value: "180 (73%)" },
+        { label: "File Upload", value: "52 (21%)" },
+        { label: "Manual Entry", value: "16 (6%)" },
+      ],
+      pieSection: {
+        title: "Breakdown by Employment Type",
+        centerValue: "248",
+        centerLabel: "Total Employees",
+        caption: "Distribution of all eligible employees by employment type",
+        segments: [
+          {
+            id: "full-time",
+            label: "Full-time",
+            value: 154,
+            displayValue: "154 (62%)",
+            color: "var(--color-blue-800)",
+          },
+          {
+            id: "part-time",
+            label: "Part-time",
+            value: 46,
+            displayValue: "46 (19%)",
+            color: "var(--color-blue-500)",
+          },
+          {
+            id: "contract",
+            label: "Contract",
+            value: 32,
+            displayValue: "32 (6%)",
+            color: "var(--color-blue-300)",
+          },
+          {
+            id: "content-moderator",
+            label: "Content Moderator",
+            value: 16,
+            displayValue: "16 (6%)",
+            color: "var(--color-blue-100)",
+          },
+        ],
+      },
+      tableSection: {
+        title: "Record Quality",
+        columns: ["TYPE", "SIZE"],
+        rows: [
+          {
+            id: "missing-email",
+            cells: ["Missing email", "3 employees"],
+            hasChevron: true,
+            href: "/employees",
+          },
+          {
+            id: "missing-employment",
+            cells: ["Missing employment type", "6 employees"],
+            hasChevron: true,
+            href: "/employees",
+          },
+          {
+            id: "missing-location",
+            cells: ["Missing location", "4 employees"],
+            hasChevron: true,
+            href: "/employees",
+          },
+        ],
+      },
+      quickActions: [
+        {
+          id: "review-employees",
+          icon: "laptop-01",
+          title: "Review employees",
+          subtitle: "Check and update details",
+          href: "/employees",
+        },
+        {
+          id: "sync-hris",
+          icon: "send-01",
+          title: "Sync with HRIS",
+          subtitle: "Update employee data",
+          href: "/integrations",
+        },
+        {
+          id: "add-employees",
+          icon: "infinity-heart",
+          title: "Add Employees",
+          subtitle: "Manually add or upload",
+          actionId: "invite-employees",
+        },
+      ],
+    },
+
+    active: {
+      id: "active",
+      modalTitle: "Active Employees",
+      overviewLabel: "Active Employees",
+      overviewValue: "183",
+      overviewDelta: "12%",
+      overviewRows: [
+        { label: "Active Benefits", value: "183 (66%)" },
+        { label: "Pending Access", value: "43 (16%)" },
+        { label: "Paused Access", value: "22 (8%)" },
+        { label: "Grace Period", value: "8 (3%)" },
+        { label: "Deactivated", value: "23 (8%)" },
+      ],
+      pieSection: {
+        title: "Breakdown by Employment Type",
+        centerValue: "183",
+        centerLabel: "Active Employees",
+        caption: "Distribution of all active employees by employment type",
+        segments: [
+          {
+            id: "full-time",
+            label: "Full-time",
+            value: 128,
+            displayValue: "128 (70%)",
+            color: "var(--color-success-800)",
+          },
+          {
+            id: "part-time",
+            label: "Part-time",
+            value: 33,
+            displayValue: "33 (18%)",
+            color: "var(--color-success-500)",
+          },
+          {
+            id: "contract",
+            label: "Contract",
+            value: 18,
+            displayValue: "18 (10%)",
+            color: "var(--color-success-300)",
+          },
+          {
+            id: "content-moderator",
+            label: "Content Moderator",
+            value: 4,
+            displayValue: "4 (2%)",
+            color: "var(--color-success-100)",
+          },
+        ],
+      },
+      tableSection: {
+        title: "Annual Sessions Allocated",
+        columns: ["EMPLOYMENT TYPE", "ANNUAL SESSIONS", "NUMBER OF EMPLOYEES"],
+        rows: [
+          {
+            id: "full-time",
+            cells: ["Full-time", "12 sessions", "128 (70%)"],
+          },
+          {
+            id: "part-time",
+            cells: ["Part-time", "6 sessions", "33 (18%)"],
+          },
+          {
+            id: "contract",
+            cells: ["Contract", "3 sessions", "18 (10%)"],
+          },
+          {
+            id: "content-moderator",
+            cells: ["Content Moderator", "18 sessions", "4 (2%)"],
+          },
+        ],
+      },
+      quickActions: [
+        {
+          id: "manage-access",
+          icon: "laptop-01",
+          title: "Manage Access",
+          subtitle: "Pause, activate, or update",
+          href: "/employees",
+        },
+        {
+          id: "update-eligibility",
+          icon: "send-01",
+          title: "Update Eligibility",
+          subtitle: "Employment or plan changes",
+          href: "/employees",
+        },
+        {
+          id: "export-roster",
+          icon: "infinity-heart",
+          title: "Export Roster",
+          subtitle: "Download active list",
+          actionId: "employer-summary",
+        },
+      ],
+    },
+
+    completed: {
+      id: "completed",
+      modalTitle: "Sessions Completed",
+      overviewLabel: "Sessions Completed",
+      overviewValue: "393",
+      overviewDelta: "9%",
+      overviewRows: [
+        { label: "Full-time", value: "256 (65%)" },
+        { label: "Part-time", value: "96 (25%)" },
+        { label: "Contract", value: "41 (10%)" },
+        {
+          label: "Content Moderator",
+          value: "Below threshold",
+          hasInfo: true,
+        },
+      ],
+      privacyThresholdNote:
+        "Shown only for groups with 5+ employees. Data is aggregated to protect individual privacy.",
+      lineSection: {
+        title: "Sessions Over Time",
+        yMax: 100,
+        yTicks: [100, 80, 60, 40, 20, 0],
+        yUnit: "%",
+        seriesByPeriod: {
+          monthly: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [34, 42, 52, 49, 65, 66, 66, 68, 70, 83, 84, 89],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [22, 29, 22, 31, 34, 39, 39, 50, 44, 46, 61, 63],
+              },
+            ],
+          },
+          weekly: {
+            labels: ["W1", "W2", "W3", "W4"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [68, 74, 81, 89],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [48, 52, 58, 63],
+              },
+            ],
+          },
+          daily: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [54, 72, 86, 82, 64],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [42, 56, 61, 64, 48],
+              },
+            ],
+          },
+        },
+      },
+      modalitySection: {
+        title: "Sessions by Modality",
+        items: [
+          {
+            id: "video",
+            icon: "video-recorder",
+            value: "298",
+            label: "Video Sessions",
+          },
+          {
+            id: "call",
+            icon: "phone-call-03",
+            value: "72",
+            label: "Call Sessions",
+          },
+          {
+            id: "in-person",
+            icon: "walking-outline",
+            value: "23",
+            label: "In-Person Sessions",
+          },
+        ],
+      },
+      quickActions: [
+        {
+          id: "view-session-report",
+          icon: "laptop-01",
+          title: "View Session Report",
+          subtitle: "Detailed sessions summary",
+          actionId: "employer-summary",
+        },
+        {
+          id: "explore-resources",
+          icon: "send-01",
+          title: "Explore Resources",
+          subtitle: "See top topics and content",
+          href: "/support",
+        },
+        {
+          id: "share-insights",
+          icon: "infinity-heart",
+          title: "Share Insights",
+          subtitle: "Send insights and summary to HR",
+          actionId: "employer-summary",
+        },
+      ],
+    },
+
+    engaged: {
+      id: "engaged",
+      modalTitle: "Engaged Employees",
+      overviewLabel: "Average Session per Active Member",
+      overviewValue: "2.2",
+      overviewDelta: "4%",
+      overviewRows: [
+        { label: "Full-time", value: "2.0" },
+        { label: "Part-time", value: "2.4" },
+        { label: "Contract", value: "2.6" },
+        {
+          label: "Content Moderator",
+          value: "Below threshold",
+          hasInfo: true,
+        },
+      ],
+      privacyThresholdNote:
+        "Shown only for groups with 5+ employees. Data is aggregated to protect individual privacy.",
+      lineSection: {
+        title: "Trend Over Time",
+        yMax: 2.5,
+        yTicks: [2.5, 2, 1.5, 1, 0.5, 0],
+        seriesByPeriod: {
+          monthly: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [0.85, 1.02, 1.28, 1.24, 1.65, 1.68, 1.66, 1.68, 1.73, 1.92, 2.08, 2.22],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [0.55, 0.72, 0.53, 0.78, 0.86, 0.96, 1.0, 1.25, 1.1, 1.15, 1.52, 1.58],
+              },
+            ],
+          },
+          weekly: {
+            labels: ["W1", "W2", "W3", "W4"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [1.85, 1.98, 2.1, 2.22],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [1.3, 1.42, 1.5, 1.58],
+              },
+            ],
+          },
+          daily: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [1.6, 2.05, 2.3, 2.18, 1.9],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [1.2, 1.45, 1.62, 1.55, 1.38],
+              },
+            ],
+          },
+        },
+      },
+      adoptionSection: {
+        title: "Adoption Depth Tracker",
+        totalLabel: "183 Active Employees",
+        caption: "Active members grouped by sessions used this month.",
+        segments: [
+          {
+            id: "light",
+            headerLabel: "32% (Light)",
+            label: "Light (1-2 sessions)",
+            countLabel: "58 Employees",
+            pct: 32,
+            color: "var(--color-blue-200)",
+          },
+          {
+            id: "regular",
+            headerLabel: "45% (Regular)",
+            label: "Regular (3-5 Sessions)",
+            countLabel: "82 Employees",
+            pct: 45,
+            color: "var(--color-blue-500)",
+          },
+          {
+            id: "deep",
+            headerLabel: "27% (Deep)",
+            label: "Deep (6+ sessions)",
+            countLabel: "43 Employees",
+            pct: 27,
+            color: "var(--color-blue-800)",
+          },
+        ],
+      },
+      quickActions: [
+        {
+          id: "encourage-usage",
+          icon: "laptop-01",
+          title: "Encourage Usage",
+          subtitle: "Send reminders",
+          href: "/employees",
+        },
+        {
+          id: "promote-resources",
+          icon: "send-01",
+          title: "Promote Resources",
+          subtitle: "Share relevant content",
+          href: "/support",
+        },
+        {
+          id: "review-plan-design",
+          icon: "infinity-heart",
+          title: "Review Plan Design",
+          subtitle: "Assess coverage",
+          href: "/billing",
+        },
+      ],
+    },
+
+    full: {
+      id: "full",
+      modalTitle: "Full Benefit Utilization",
+      overviewLabel: "Full Benefit Utilization (Employees)",
+      overviewValue: "5",
+      overviewDelta: "+1",
+      overviewRows: [
+        { label: "Full-time", value: "4 (80%)" },
+        { label: "Part-time", value: "1 (20%)" },
+        { label: "Contract", value: "0 (0%)" },
+        {
+          label: "Content Moderator",
+          value: "Below threshold",
+          hasInfo: true,
+        },
+      ],
+      privacyThresholdNote:
+        "Shown only for groups with 5+ employees. Data is aggregated to protect individual privacy.",
+      lineSection: {
+        title: "Cumulative fully utilized employees",
+        yMax: 5,
+        yTicks: [5, 4, 3, 2, 1, 0],
+        seriesByPeriod: {
+          monthly: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [1.7, 2.1, 2.7, 2.6, 3.5, 3.55, 3.5, 3.55, 3.7, 4.4, 4.45, 4.75],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [1.1, 1.45, 1.1, 1.55, 1.65, 1.95, 2.0, 2.5, 2.2, 2.35, 3.05, 3.15],
+              },
+            ],
+          },
+          weekly: {
+            labels: ["W1", "W2", "W3", "W4"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [3, 4, 4, 5],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [2, 2, 3, 3],
+              },
+            ],
+          },
+          daily: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+            series: [
+              {
+                id: "2026",
+                label: "2026",
+                color: "var(--color-blue-500)",
+                values: [4, 4, 5, 5, 5],
+              },
+              {
+                id: "2025",
+                label: "2025",
+                color: "var(--color-blue-200)",
+                dashed: true,
+                values: [2, 3, 3, 3, 3],
+              },
+            ],
+          },
+        },
+      },
+      quickActions: [
+        {
+          id: "review-coverage",
+          icon: "laptop-01",
+          title: "Review Coverage",
+          subtitle: "Assess plan needs",
+          href: "/billing",
+        },
+        {
+          id: "promote-resources",
+          icon: "send-01",
+          title: "Promote Resources",
+          subtitle: "Share relevant content",
+          href: "/support",
+        },
+        {
+          id: "review-plan-design",
+          icon: "infinity-heart",
+          title: "Review Plan Design",
+          subtitle: "Assess coverage",
+          href: "/billing",
+        },
+      ],
+    },
+  },
+
   bookingPatterns: {
     weekly: {
       peakLabel: "Wed-Thu",

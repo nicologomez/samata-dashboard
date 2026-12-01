@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { CustomerSuccessManagerData } from "@/types/employerSupport";
+import { RailCard } from "@/components/patterns/RailCard";
 import { Avatar } from "@/components/ui/Avatar";
-import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TileButton } from "@/components/ui/TileButton";
 import styles from "./CustomerSuccessCard.module.css";
@@ -12,7 +12,7 @@ type Props = {
   data: CustomerSuccessManagerData;
 };
 
-/** Right-rail glowing CSM card housing Helena Ramirez's profile and direct live chat / call scheduling actions. */
+/** Right-rail CSM Organism pairing SectionHeader + RailCard variant="status". */
 export function CustomerSuccessCard({ data }: Props) {
   const [activeAction, setActiveAction] = useState<string | null>(null);
 
@@ -27,14 +27,7 @@ export function CustomerSuccessCard({ data }: Props) {
         icon="grid"
         title="Customer Success Manager"
       />
-
-      <Card
-        surface="default"
-        padding="none"
-        elevation="xs"
-        glow
-        className={styles.card}
-      >
+      <RailCard variant="status">
         <div className={styles.profileRow}>
           <Avatar name={data.name} src={data.avatarSrc} size={32} />
           <div className={styles.profileCopy}>
@@ -71,7 +64,7 @@ export function CustomerSuccessCard({ data }: Props) {
             );
           })}
         </div>
-      </Card>
+      </RailCard>
     </section>
   );
 }

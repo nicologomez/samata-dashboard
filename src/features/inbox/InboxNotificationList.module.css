@@ -23,9 +23,23 @@
   border-bottom: 0;
 }
 
+.feed[data-compact="true"] {
+  border-radius: 0;
+}
+
 .feed[data-compact="true"] .row {
   padding: var(--space-2xl);
   gap: var(--space-md);
+}
+
+.feed[data-compact="true"] .row:first-child {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.feed[data-compact="true"] .row:last-child {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .row[data-unread="true"] {

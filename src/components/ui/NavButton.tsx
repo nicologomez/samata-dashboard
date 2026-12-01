@@ -75,7 +75,7 @@ export function NavButton({
       {badge !== undefined && showPill && (
         <Pill
           variant="display"
-          tone="plain"
+          tone="transparent"
           showLeftIcon
           showRightIcon={false}
           className={styles.badgePill}

@@ -13,6 +13,7 @@ import {
   InsetSelectField,
   InsetTextField,
 } from "@/components/ui/FormControls";
+import { IconAction } from "@/components/ui/IconAction";
 import { Pill } from "@/components/ui/Pill";
 import { ScrollArea } from "@/components/ui/ScrollArea";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -231,12 +232,9 @@ export function AccessSettingsPanels({
                       </Pill>
                     </div>
 
-                    <Button
-                      variant="basic"
-                      state="transparent"
-                      mode="icon"
-                      size="xs"
-                      leftIcon="three-dot"
+                    <IconAction
+                      icon="three-dot"
+                      size="sm"
                       aria-label={`Cycle role for ${member.name}`}
                       title="Cycle role"
                       onClick={() => handleCycleRole(member.id)}

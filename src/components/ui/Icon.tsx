@@ -65,6 +65,21 @@ export const iconNames = [
   "check-done-01",
   "annotation-info",
   "dots-horizontal",
+  "briefcase-01",
+  "marker-pin-01",
+  "info",
+  "loading",
+  "moving",
+  "trash-03",
+  "reverse-right",
+  "laptop-01",
+  "send-01",
+  "infinity-heart",
+  "video-recorder",
+  "phone-call-03",
+  "walking-outline",
+  "pause-2",
+  "arrow-circle-broken-right",
 ] as const;
 
 export type IconName = (typeof iconNames)[number];

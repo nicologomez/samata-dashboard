@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Icon, iconNames } from "@/components/ui/Icon";
+import { Icon, iconNames, type IconName } from "@/components/ui/Icon";
 import { SearchInput } from "@/components/ui/SearchInput";
 import {
   allTypographyClasses,
@@ -244,12 +244,26 @@ export function FoundationsView({ itemId }: Props) {
     );
   }
 
+  const movingIcons: readonly IconName[] = ["loading", "moving"];
+
   const filteredIcons = iconNames.filter((name) =>
     name.includes(iconQuery.trim().toLowerCase()),
   );
 
   return (
     <div className={styles.stage}>
+      <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+        Icons (Moving &amp; Animated)
+      </h3>
+      <div className={styles.gridAuto}>
+        {movingIcons.map((name) => (
+          <div key={`moving-${name}`} className={styles.iconTile}>
+            <Icon name={name} size={24} />
+            <code className="type-paragraph-xsmall">{name}</code>
+          </div>
+        ))}
+      </div>
+
       <div className={styles.docHeaderTop}>
         <h3 className="type-heading-h6">
           Registered Icons ({filteredIcons.length} / {iconNames.length})

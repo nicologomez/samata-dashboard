@@ -1,0 +1,129 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+  padding: var(--space-4xl);
+  overflow-y: auto;
+}
+
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2xl);
+}
+
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-2xl) var(--space-3xl);
+  background: var(--bg-primary);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.kpiValue {
+  color: var(--text-primary);
+}
+
+.kpiLabel {
+  color: var(--text-secondary);
+}
+
+.issuesCard {
+  display: flex;
+  flex-direction: column;
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.issuesHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding: var(--space-lg) var(--space-2xl);
+  background: var(--bg-primary-brand);
+  border-bottom: var(--stroke-sm) solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.issuesHeader > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.statusCol {
+  width: 115px;
+  flex: none;
+}
+
+.issuesBody {
+  background: var(--bg-primary);
+}
+
+.noIssues {
+  margin: 0;
+  padding: var(--space-2xl);
+  color: var(--text-secondary);
+}
+
+.issueList {
+  margin: 0;
+  padding: var(--space-2xl);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.issueRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: var(--stroke-sm) solid var(--border-default);
+}
+
+.issueRow:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.issueCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  flex: 1;
+  min-width: 0;
+}
+
+.issueName {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.issueReason {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .body {
+    padding: var(--space-2xl);
+  }
+
+  .kpiRow {
+    grid-template-columns: 1fr;
+  }
+
+  .issueRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+}

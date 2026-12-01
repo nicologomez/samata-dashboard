@@ -7,7 +7,8 @@ type Props = {
   title: string;
   description: string;
   ctaLabel: string;
-  href: string;
+  href?: string;
+  onClick?: () => void;
   variant?: "compact" | "wide";
   artwork?: "flower" | "summary";
 };
@@ -18,6 +19,7 @@ export function ActionBanner({
   description,
   ctaLabel,
   href,
+  onClick,
   variant = "compact",
   artwork,
 }: Props) {
@@ -31,10 +33,24 @@ export function ActionBanner({
           <h3 className="type-heading-alt-regular-h5">{title}</h3>
           <p className="type-paragraph-xsmall">{description}</p>
         </div>
-        <Link href={href} className={`${styles.cta} type-label-medium-small`}>
-          <span>{ctaLabel}</span>
-          <Icon name="arrow-right" size={16} />
-        </Link>
+        {onClick ? (
+          <button
+            type="button"
+            onClick={onClick}
+            className={`${styles.cta} type-label-medium-small`}
+          >
+            <span>{ctaLabel}</span>
+            <Icon name="arrow-right" size={16} />
+          </button>
+        ) : (
+          <Link
+            href={href ?? "/"}
+            className={`${styles.cta} type-label-medium-small`}
+          >
+            <span>{ctaLabel}</span>
+            <Icon name="arrow-right" size={16} />
+          </Link>
+        )}
       </div>
 
       {artwork === "flower" && (

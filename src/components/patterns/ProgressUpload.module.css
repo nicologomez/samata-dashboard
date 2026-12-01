@@ -1,0 +1,57 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xl);
+  width: 100%;
+  padding: var(--space-2xl) var(--space-3xl);
+  background: var(--bg-primary-brand);
+  border-radius: var(--radius-md);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  flex: 1;
+}
+
+.fileName {
+  margin: 0;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.loadingIcon {
+  flex: none;
+}
+
+.completeIcon {
+  flex: none;
+  color: var(--icon-success);
+}
+
+.statusText {
+  margin: 0;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .card {
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+}

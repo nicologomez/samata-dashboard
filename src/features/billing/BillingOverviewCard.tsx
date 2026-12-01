@@ -2,16 +2,15 @@
 
 import { useState } from "react";
 import type { BillingOverviewData } from "@/types/employerBilling";
-import { Card } from "@/components/ui/Card";
+import { RailCard } from "@/components/patterns/RailCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Button } from "@/components/ui/Button";
 import styles from "./BillingOverviewCard.module.css";
 
 type Props = {
   data: BillingOverviewData;
 };
 
-/** Right-rail agreement metadata card paired beside Billing At a Glance. */
+/** Right-rail agreement metadata Organism pairing SectionHeader + RailCard variant="overview". */
 export function BillingOverviewCard({ data }: Props) {
   const [contactSent, setContactSent] = useState(false);
 
@@ -25,50 +24,25 @@ export function BillingOverviewCard({ data }: Props) {
         icon="grid"
         title="Overview"
       />
-
-      <Card
-        surface="default"
-        padding="none"
-        elevation="xs"
-        glow
-        className={styles.card}
-      >
-        <p className={`${styles.subtitle} type-paragraph-small`}>
-          {data.subtitle}
-        </p>
-
-        <dl className={styles.rows}>
-          {data.rows.map((row) => (
-            <div key={row.label} className={styles.row}>
-              <dt className={`${styles.term} type-label-medium-small`}>
-                {row.label}
-              </dt>
-              <dd className={`${styles.value} type-paragraph-xsmall`}>
-                {row.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className={styles.footer}>
-          <Button
-            variant="secondary"
-            size="xs"
-            href="/analytics"
-            className={styles.actionBtn}
-          >
-            {data.secondaryActionLabel}
-          </Button>
-          <Button
-            variant="primary"
-            size="xs"
-            onClick={() => setContactSent((prev) => !prev)}
-            className={styles.actionBtn}
-          >
-            {contactSent ? "Requested" : data.primaryActionLabel}
-          </Button>
-        </div>
-      </Card>
+      <RailCard
+        variant="overview"
+        subtitle={data.subtitle}
+        rows={data.rows}
+        actions={[
+          {
+            id: "view-benefits",
+            label: data.secondaryActionLabel,
+            variant: "secondary",
+            href: "/analytics",
+          },
+          {
+            id: "contact-us",
+            label: contactSent ? "Requested" : data.primaryActionLabel,
+            variant: "primary",
+            onClick: () => setContactSent((prev) => !prev),
+          },
+        ]}
+      />
     </section>
   );
 }

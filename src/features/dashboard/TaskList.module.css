@@ -72,3 +72,36 @@
   padding-top: var(--space-md);
   border-top: var(--stroke-sm) solid var(--border-default);
 }
+
+.emptyBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 278px;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.emptyStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xl);
+  max-width: 184px;
+  text-align: center;
+}
+
+.emptyCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.emptyTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.emptyBody {
+  margin: 0;
+  color: var(--text-secondary);
+}

@@ -308,4 +308,97 @@
     mask-image: url("/icons/dots-horizontal.svg");
     -webkit-mask-image: url("/icons/dots-horizontal.svg");
   }
+  .icon[data-icon="briefcase-01"] {
+    mask-image: url("/icons/briefcase-01.svg");
+    -webkit-mask-image: url("/icons/briefcase-01.svg");
+  }
+  .icon[data-icon="marker-pin-01"] {
+    mask-image: url("/icons/marker-pin-01.svg");
+    -webkit-mask-image: url("/icons/marker-pin-01.svg");
+  }
+  .icon[data-icon="info"] {
+    background-color: transparent;
+    background-image: url("/icons/info.svg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .icon[data-icon="loading"] {
+    background-color: transparent;
+    background-image: url("/icons/Loading.svg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    mask-image: none;
+    -webkit-mask-image: none;
+    animation: icon-spin 900ms linear infinite;
+  }
+  .icon[data-icon="moving"] {
+    mask-image: url("/icons/moving.svg");
+    -webkit-mask-image: url("/icons/moving.svg");
+    animation: icon-pulse 1400ms ease-in-out infinite;
+  }
+  .icon[data-icon="trash-03"] {
+    mask-image: url("/icons/trash-03.svg");
+    -webkit-mask-image: url("/icons/trash-03.svg");
+  }
+  .icon[data-icon="reverse-right"] {
+    mask-image: url("/icons/reverse-right.svg");
+    -webkit-mask-image: url("/icons/reverse-right.svg");
+  }
+  .icon[data-icon="laptop-01"] {
+    mask-image: url("/icons/laptop-01.svg");
+    -webkit-mask-image: url("/icons/laptop-01.svg");
+  }
+  .icon[data-icon="send-01"] {
+    mask-image: url("/icons/send-01.svg");
+    -webkit-mask-image: url("/icons/send-01.svg");
+  }
+  .icon[data-icon="infinity-heart"] {
+    mask-image: url("/icons/Infinity-Heart.svg");
+    -webkit-mask-image: url("/icons/Infinity-Heart.svg");
+  }
+  .icon[data-icon="video-recorder"] {
+    mask-image: url("/icons/video-recorder.svg");
+    -webkit-mask-image: url("/icons/video-recorder.svg");
+  }
+  .icon[data-icon="phone-call-03"] {
+    mask-image: url("/icons/phone-call-03.svg");
+    -webkit-mask-image: url("/icons/phone-call-03.svg");
+  }
+  .icon[data-icon="walking-outline"] {
+    mask-image: url("/icons/Walking-outline.svg");
+    -webkit-mask-image: url("/icons/Walking-outline.svg");
+  }
+  .icon[data-icon="pause-2"] {
+    mask-image: url("/icons/pause-2.svg");
+    -webkit-mask-image: url("/icons/pause-2.svg");
+  }
+  .icon[data-icon="arrow-circle-broken-right"] {
+    mask-image: url("/icons/arrow-circle-broken-right.svg");
+    -webkit-mask-image: url("/icons/arrow-circle-broken-right.svg");
+  }
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes icon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateY(-1px);
+  }
 }

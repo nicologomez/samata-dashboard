@@ -125,7 +125,7 @@ export const tabSpecs: readonly TabSpec[] = [
         path: "src/components/ui/Icon.tsx + public/icons/",
         scope: "Universal (All Portals)",
         summary:
-          "All 64 registered mask-rendered SVGs scaling cleanly from 8px to 46px and inheriting currentColor.",
+          "All 69 registered SVGs (mask-rendered + two-tone graphic & moving/animated loading icons) scaling cleanly from 8px to 46px.",
         whenToUse:
           "Reuse registered icons or register an existing SVG from public/icons/ before exporting new assets.",
       },
@@ -160,8 +160,17 @@ export const tabSpecs: readonly TabSpec[] = [
         atomic: "Atom",
         path: "src/components/ui/Button.tsx",
         scope: "Universal (All Portals)",
-        summary: "Complete action button supporting 6 variants, 5 sizes (xs–xl), inline transparent ink icon-only mode (--interactive-primary ramp), links, and explicit visual states.",
-        whenToUse: "Use for all CTAs and dense inline/table icon triggers (DataTable rows, Integration card overflow, inline PeriodSelect chevrons). Use RoundedRectangleButton for standalone chrome/dismiss icon buttons.",
+        summary: "Complete action button supporting 7 variants (primary, secondary, white, action, pills, basic, danger), 5 sizes (xs–xl), boxed icon-only mode, links, and explicit visual states.",
+        whenToUse: "Use for all text CTAs and boxed icon-only action squares (mode='icon' with primary/secondary fill). Use IconAction for background-free ink icon triggers, and RoundedRectangleButton for standalone chrome/dismiss boxes.",
+      },
+      {
+        id: "p-icon-action",
+        label: "IconAction",
+        atomic: "Atom",
+        path: "src/components/ui/IconAction.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Borderless, background-free icon action atom transitioning strictly across --interactive-primary, --interactive-primary-hover, --interactive-primary-pressed, and --icon-disabled in sm (16px), md (20px), and lg (24px).",
+        whenToUse: "Use for dense table row actions/menus (three-dot, edit-02, trash-03, download-01), DataTable pager arrows, card overflow triggers, inline search/input icon buttons, and ink-only FilterMenu triggers. Never adds a background fill.",
       },
       {
         id: "p-rounded-rectangle-button",
@@ -169,8 +178,8 @@ export const tabSpecs: readonly TabSpec[] = [
         atomic: "Atom",
         path: "src/components/ui/RoundedRectangleButton.tsx",
         scope: "Universal (All Portals)",
-        summary: "Figma Rounded-Rectangle-Button primitive (node 711:5599) supporting sm (20px / 18px icon) & md (24px / 22px icon), default/hover/pressed/transparent states, and any IconName.",
-        whenToUse: "Use exclusively for standalone chrome, profile menus, drawer toggles, toolbar icon triggers, and card/form dismiss actions (e.g. TopNavBar profile trigger, Sidebar close/switcher, TaskList dismiss, Inbox toolbar).",
+        summary: "Figma Rounded-Rectangle-Button primitive (node 711:5599) supporting sm (20px / 18px icon) & md (24px / 22px icon), default/hover/pressed/transparent states with --interactive-tertiary surface feedback, and any IconName.",
+        whenToUse: "Retain for standalone chrome, profile menus, modal back/more/close triggers, calendar month navigation, card/toast/form/selection-bar dismiss buttons, Inbox toolbar actions, and boxed table drill-down triggers (BenefitHealth).",
       },
       {
         id: "p-tabbutton",
@@ -200,6 +209,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Wrap framed metric panels, widgets, and summary rails inside Card.",
       },
       {
+        id: "p-calendar",
+        label: "Calendar",
+        atomic: "Atom",
+        path: "src/components/ui/Calendar.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma Calendar Module (node 2107:37507) with month navigation, today indicator dot, outside-month muted dates, and single-date selection.",
+        whenToUse: "Use in date pickers and scheduling popovers such as Add Employee benefit start date.",
+      },
+      {
         id: "p-checkbox",
         label: "Checkbox",
         atomic: "Atom",
@@ -216,6 +234,15 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Figma Dropdown List (node 1358:28407) with optional searchable InputField header, ScrollArea 5px bar, left/right swappable icons (chevron-right default), and interactive/tertiary-hover highlights.",
         whenToUse: "Backs Select, FilterMenu, and SelectField / InsetSelectField across all routes; use standalone for command or picker popovers.",
+      },
+      {
+        id: "p-fileicons",
+        label: "FileIcons",
+        atomic: "Atom",
+        path: "src/components/ui/FileIcons.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma File Type badge atom (node 1639:17085) covering PDF, JPG, JPEG, PNG, CSV, XLS, XLSX, DOCX, PPTX, and ZIP with semantic surface/border tokens and sm/md/lg scales.",
+        whenToUse: "Use in upload cards (ProgressUpload), attachment rows, and document lists via resolveFileIconType(filename).",
       },
       {
         id: "p-filtermenu",
@@ -259,7 +286,7 @@ export const tabSpecs: readonly TabSpec[] = [
         atomic: "Atom",
         path: "src/components/ui/Pill.tsx",
         scope: "Universal (All Portals)",
-        summary: "Figma Pill atom (nodes 305:1717 & 323:128) with Display/Action/Hash variants, 5 semantic tones, and independent left/right icon toggles.",
+        summary: "Figma Pill atom (nodes 305:1717 & 323:128) with Display/Action/Hash variants, 6 tones (including transparent for NavButton badges), and independent left/right icon toggles.",
         whenToUse: "Render KPI change deltas (action), status tags (display), or category hashes (hash) via feature lookup maps.",
       },
       {
@@ -279,6 +306,15 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Figma Radio primitive (node 282:1145) supporting sm (16px) & md (20px), checked/off states, optional label, hover/focus-ring/disabled styling.",
         whenToUse: "Use for single-choice selection groups in forms, onboarding flows, and configuration modals.",
+      },
+      {
+        id: "p-rangeslider",
+        label: "RangeSlider",
+        atomic: "Atom",
+        path: "src/components/ui/RangeSlider.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma dual-thumb RangeSlider (node 2345:197570) with track fill, 24px aqua-400 circular handles, bottom value readouts, pointer drag, and keyboard slider controls.",
+        whenToUse: "Use inside filter sheets and range selectors such as Employee Filter Annual Sessions.",
       },
       {
         id: "p-scrollarea",
@@ -353,6 +389,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Use in Dashboard Quick Actions and Support CSM contact action tiles.",
       },
       {
+        id: "p-tilebutton-vertical",
+        label: "TileButtonVertical",
+        atomic: "Atom",
+        path: "src/components/ui/TileButtonVertical.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma stacked vertical action tile (node 1580:44562) supporting 24px top icon, title + optional subtitle stack, link or button mode, and Default/Hover/Focused/Pressed/Disabled states.",
+        whenToUse: "Use in compact 3-up Quick Actions grids inside drawers and detail sheets such as Total Employees.",
+      },
+      {
         id: "p-toggle",
         label: "Toggle",
         atomic: "Atom",
@@ -368,6 +413,15 @@ export const tabSpecs: readonly TabSpec[] = [
     label: "Composite & Patterns",
     subtitle: "Molecules · src/components/patterns/",
     items: [
+      {
+        id: "m-toast",
+        label: "Toast",
+        atomic: "Molecule",
+        path: "src/components/patterns/Toast.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma Toast molecule (node 644:3534) in compact, subtitle, and progress variants with 0–2 XS Button actions, vertical divider, always-on close button, and responsive lower-right ToastViewport with 4s auto-dismiss.",
+        whenToUse: "Use for transient confirmations (employee invited, roster uploaded, sync status) without blocking modal or inline clutter.",
+      },
       {
         id: "m-accountdropdown",
         label: "AccountDropdown",
@@ -405,6 +459,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Wrap directory, invoice, ticket, activity log, and audit tables across any portal.",
       },
       {
+        id: "m-filedropzone",
+        label: "FileDropzone",
+        atomic: "Molecule",
+        path: "src/components/patterns/FileDropzone.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Dashed drag-and-drop file upload surface composing file Icon, instruction copy, hidden file input, and secondary Browse button.",
+        whenToUse: "Use for bulk roster uploads (AddEmployeeDialog) and future document/attachment drop targets; pair with ProgressUpload.",
+      },
+      {
         id: "m-funnelchart",
         label: "FunnelChart",
         atomic: "Molecule",
@@ -412,6 +475,24 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Domain-blind horizontal stepped conversion funnel with rounded trapezoid segments, stepped blue-50 to blue-500 gradient stops, conversion percentage pills, and horizontal overflow scroll safety.",
         whenToUse: "Render conversion stages in BenefitHealth (/analytics) or onboarding/engagement pipelines across portals.",
+      },
+      {
+        id: "m-linechart",
+        label: "LineChart",
+        atomic: "Molecule",
+        path: "src/components/patterns/LineChart.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Color-agnostic dual/multi-series smooth comparison line chart (Figma 2312:95699) with custom Y-axis ticks/units, dashed comparison line support, and color legend — intentionally omitting title and period dropdown.",
+        whenToUse: "Use inside Analytics detail sheets (Sessions Completed, Engaged Employees, Full Benefit Utilization) or comparison trend cards.",
+      },
+      {
+        id: "m-piechart",
+        label: "PieChart",
+        atomic: "Molecule",
+        path: "src/components/patterns/PieChart.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Color-agnostic rounded annular donut PieChart (Figma 2311:94230) with uniform segment gaps, center Besley value + label, optional legend, and caption.",
+        whenToUse: "Use for Total Employees (blue ramp), Active Employees (green ramp), or any categorical breakdown needing caller-controlled palette colors.",
       },
       {
         id: "m-metriccard",
@@ -441,6 +522,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Pair beside a 270px rail card inside AtAGlance layout='wide' for numeric or string metrics (e.g. 12m ago, $8,820).",
       },
       {
+        id: "m-progressupload",
+        label: "ProgressUpload",
+        atomic: "Molecule",
+        path: "src/components/patterns/ProgressUpload.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma Upload Progress row (nodes 646:3808 Uploading & 646:7583 Completed) pairing FileIcons, spinning loading / check-circle status, and dismiss button.",
+        whenToUse: "Use in bulk import dropzones (AddEmployeeDialog) and attachment upload flows.",
+      },
+      {
         id: "m-quotacard",
         label: "QuotaCard",
         atomic: "Molecule",
@@ -448,6 +538,15 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Cross-portal sidebar usage/earnings quota card (Figma 374:865) with aqua 50-100 gradient, 2px white-50 stroke, temp-inner shadow, Besley figure, adaptive ProgressBar circles, and 16px arrow link.",
         whenToUse: "Render in Sidebar quotaCard slot across Employer, Employee, Therapist, and Group Practice Manager portals.",
+      },
+      {
+        id: "m-railcard",
+        label: "RailCard",
+        atomic: "Molecule",
+        path: "src/components/patterns/RailCard.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Pure glowing rail card block (no SectionHeader) supporting Overview (horizontal rows + dual Fill footer buttons), Actions (status banner + controls slot + Fill footer), and Status (stacked dot rows + optional footer note) variants.",
+        whenToUse: "Compose below SectionHeader inside Organisms (IntegrationsQuickActions, BillingOverviewCard, Support CSM / Health panels).",
       },
       {
         id: "m-sparkline",
@@ -552,7 +651,7 @@ export const tabSpecs: readonly TabSpec[] = [
         atomic: "Organisms",
         path: "src/features/integrations/*",
         scope: "Employer-Exclusive",
-        summary: "IntegrationsQuickActions, layered IntegrationConnectionCard (Aqua/Success shelves), ActivityLogSection + LatestLogPanel inspector, and tabbed AvailableIntegrations.",
+        summary: "IntegrationsQuickActions (RailCard variant='actions' with Fill footer), layered IntegrationConnectionCard (Aqua/Success shelves), ActivityLogSection + LatestLogPanel inspector, and tabbed AvailableIntegrations.",
         whenToUse: "Powers /integrations across HRIS Sync, Identity & SSO, and Custom API connections.",
       },
       {
@@ -561,7 +660,7 @@ export const tabSpecs: readonly TabSpec[] = [
         atomic: "Organisms",
         path: "src/features/billing/*",
         scope: "Employer-Exclusive",
-        summary: "BillingOverviewCard, SpendTrendSection column chart, SeatUtilizationCard breakdown, and tabbed ManageBillingSection (Invoices DataTable, Payment Method cards/contacts/address/notifications, and Contract agreement/benefit scope/spend summary).",
+        summary: "BillingOverviewCard (RailCard variant='overview'), SpendTrendSection column chart, SeatUtilizationCard breakdown, and tabbed ManageBillingSection (Invoices DataTable, Payment Method cards/contacts/address/notifications, and Contract agreement/benefit scope/spend summary).",
         whenToUse: "Powers /billing for invoices, spend trend monitoring, seat allocation, and contract terms.",
       },
       {
@@ -570,7 +669,7 @@ export const tabSpecs: readonly TabSpec[] = [
         atomic: "Organisms",
         path: "src/features/support/*",
         scope: "Employer-Exclusive",
-        summary: "SupportHeroBanner, CustomerSuccessCard (with Avatar photo & action tiles), SupportTicketsSection (DataTable), Status/Account Health rails, FAQ accordion, and Resources rail.",
+        summary: "SupportHeroBanner, CustomerSuccessCard & Status/Account Health rails (composing RailCard variant='status'), SupportTicketsSection (DataTable), FAQ accordion, and Resources rail.",
         whenToUse: "Powers /support ticketing, enterprise CSM reachout, live status monitoring, and searchable FAQs.",
       },
       {

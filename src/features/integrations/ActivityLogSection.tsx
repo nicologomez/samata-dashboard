@@ -7,6 +7,7 @@ import type {
 import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
+import { IconAction } from "@/components/ui/IconAction";
 import { Pill } from "@/components/ui/Pill";
 import { useActivityLog } from "./ActivityLogContext";
 import styles from "./ActivityLogSection.module.css";
@@ -64,12 +65,9 @@ export function ActivityLogSection({ logs: propLogs }: Props) {
             ))}
           </div>
 
-          <Button
-            variant="basic"
-            state="transparent"
-            mode="icon"
-            size="xs"
-            leftIcon="three-dot"
+          <IconAction
+            icon="three-dot"
+            size="sm"
             aria-label="Activity log actions"
           />
         </div>
@@ -163,12 +161,9 @@ export function ActivityLogSection({ logs: propLogs }: Props) {
                       </Pill>
                     </div>
                     <div className={styles.actionCell} role="cell">
-                      <Button
-                        variant="basic"
-                        state="transparent"
-                        mode="icon"
-                        size="xs"
-                        leftIcon="chevron-right"
+                      <IconAction
+                        icon="chevron-right"
+                        size="sm"
                         aria-label={`Inspect ${row.dateLabel} ${row.timeLabel} log`}
                         onClick={(event) => {
                           event.stopPropagation();

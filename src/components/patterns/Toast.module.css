@@ -1,0 +1,116 @@
+.viewport {
+  position: fixed;
+  right: var(--space-4xl);
+  bottom: var(--space-4xl);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-md);
+  max-width: calc(100vw - var(--space-4xl) * 2);
+  pointer-events: none;
+}
+
+.viewport > * {
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+.toast {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  max-width: 100%;
+  padding: var(--space-lg);
+  background: var(--bg-brand-subtle);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--effect-shadows-shadow-xs);
+}
+
+.toast[data-variant="progress"] {
+  padding-bottom: var(--space-xl);
+  overflow: hidden;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  min-width: 0;
+  flex: 1;
+}
+
+.icon {
+  flex: none;
+  color: var(--icon-success);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: none;
+}
+
+.toast[data-variant="progress"] .actions {
+  gap: var(--space-lg);
+}
+
+.divider {
+  width: var(--stroke-sm);
+  height: 28px;
+  background: var(--border-default);
+  flex: none;
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--bg-brand);
+  transition: width 150ms linear;
+}
+
+@media (max-width: 600px) {
+  .viewport {
+    left: var(--space-2xl);
+    right: var(--space-2xl);
+    bottom: var(--space-2xl);
+    max-width: none;
+    align-items: stretch;
+  }
+
+  .toast {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

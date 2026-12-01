@@ -100,14 +100,14 @@ export function OverviewSection({ itemId }: Props) {
                 effects)
               </li>
               <li>
-                <code>src/components/ui/</code> (27 canonical UI primitive files &amp; 64 registered SVG icons, including <code>Modal</code>, <code>RoundedRectangleButton</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
+                <code>src/components/ui/</code> (28 canonical UI primitive files &amp; registered SVG icons, including <code>IconAction</code>, <code>RoundedRectangleButton</code>, <code>Modal</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
               </li>
               <li>
-                <code>src/components/patterns/</code> (12 data/chrome molecules
-                including <code>WorkspaceCard</code>, <code>AccountDropdown</code>,{" "}
-                <code>BarChart</code>, <code>FunnelChart</code>,{" "}
-                <code>QuotaCard</code>, <code>TrendChart</code>, and{" "}
-                <code>DataTable</code>)
+                <code>src/components/patterns/</code> (13 data/chrome molecules
+                including <code>RailCard</code>, <code>WorkspaceCard</code>,{" "}
+                <code>AccountDropdown</code>, <code>BarChart</code>,{" "}
+                <code>FunnelChart</code>, <code>QuotaCard</code>,{" "}
+                <code>TrendChart</code>, and <code>DataTable</code>)
               </li>
               <li>
                 <code>PortalShell</code>, <code>Sidebar</code>,{" "}

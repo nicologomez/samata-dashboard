@@ -1,0 +1,57 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-4xl);
+  overflow: hidden;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex: none;
+}
+
+.listTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.cellPrimary,
+.cellPrimaryRegular {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cellSecondary {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editBody {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4xl);
+}
+
+@media (max-width: 600px) {
+  .body,
+  .editBody {
+    padding: var(--space-2xl);
+  }
+}

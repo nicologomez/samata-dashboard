@@ -5,6 +5,7 @@ import { CareAccess } from "@/features/dashboard/CareAccess";
 import { EmployeeParticipation } from "@/features/dashboard/EmployeeParticipation";
 import { BenefitHealth } from "@/features/analytics/BenefitHealth";
 import { BookingPatterns } from "@/features/analytics/BookingPatterns";
+import { EmployerSummaryBanner } from "@/features/analytics/EmployerSummaryBanner";
 import { FocusAreas } from "@/features/analytics/FocusAreas";
 import { ProgramSignals } from "@/features/analytics/ProgramSignals";
 import { SessionUtilization } from "@/features/analytics/SessionUtilization";
@@ -50,6 +51,7 @@ export function EmployerAnalyticsView({
           <BenefitHealth
             dateRanges={data.benefitHealth.dateRanges}
             byPeriod={data.benefitHealth.byPeriod}
+            details={data.benefitHealthDetails}
           />
           <aside className={styles.railStack} aria-label="Booking insights">
             <BookingPatterns patternsByPeriod={data.bookingPatterns} />
@@ -73,14 +75,7 @@ export function EmployerAnalyticsView({
               planAllocated={data.sessionUtilization.planAllocated}
               monthly={data.sessionUtilization.monthly}
             />
-            <ActionBanner
-              title="Download Employer Summary"
-              description="Export aggregate benefit performance for internal reporting."
-              ctaLabel="Download Summary"
-              href="/analytics"
-              variant="wide"
-              artwork="summary"
-            />
+            <EmployerSummaryBanner />
           </div>
           <aside className={styles.rail} aria-label="Focus areas">
             <FocusAreas byPeriod={data.focusAreas} />

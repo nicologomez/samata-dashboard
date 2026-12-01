@@ -360,6 +360,45 @@
   cursor: pointer;
 }
 
+.chromeShellPreview {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: var(--bg-primary-brand);
+  box-shadow: var(--effect-shadows-shadow-xs);
+  overflow: visible;
+}
+
+.chromeSidebarSlot {
+  min-width: 0;
+  border-right: var(--stroke-sm) solid var(--border-default);
+}
+
+.chromeSidebarSlot aside {
+  position: static;
+  height: auto;
+  min-height: 620px;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+
+.chromeMainSlot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chromeHeaderWrap header {
+  position: static;
+  border-radius: 0 var(--radius-xl) 0 0;
+}
+
+.chromeSearchCanvas {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-md) var(--space-lg) var(--space-2xl);
+}
+
 @media (max-width: 1024px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
@@ -368,6 +407,24 @@
 
   .rail {
     position: static;
+  }
+
+  .chromeShellPreview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chromeSidebarSlot {
+    border-right: 0;
+    border-bottom: var(--stroke-sm) solid var(--border-default);
+  }
+
+  .chromeSidebarSlot aside {
+    min-height: auto;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .chromeHeaderWrap header {
+    border-radius: 0;
   }
 }
 

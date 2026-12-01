@@ -150,6 +150,7 @@ export function PortalShell({
             activeTab={searchTab}
             onTabChange={setSearchTab}
             items={searchItems}
+            onClearSearch={() => setSearchQuery("")}
             onCloseSearch={closeSearch}
           />
         ) : (

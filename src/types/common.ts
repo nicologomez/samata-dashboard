@@ -31,6 +31,7 @@ export interface QuickActionItem {
   readonly detail: string;
   readonly href: string;
   readonly icon: IconName;
+  readonly actionId?: "invite-employees" | "generate-report";
 }
 
 export interface SegmentedBarSegment {

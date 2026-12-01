@@ -3,7 +3,13 @@ import { Icon, type IconName } from "./Icon";
 import styles from "./Pill.module.css";
 
 export type PillVariant = "display" | "action" | "hash";
-export type PillTone = "plain" | "success" | "error" | "info" | "warning";
+export type PillTone =
+  | "plain"
+  | "transparent"
+  | "success"
+  | "error"
+  | "info"
+  | "warning";
 
 type Props = HTMLAttributes<HTMLSpanElement> & {
   variant?: PillVariant;

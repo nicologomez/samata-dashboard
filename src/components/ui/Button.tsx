@@ -15,7 +15,8 @@ type ButtonVariant =
   | "white"
   | "action"
   | "pills"
-  | "basic";
+  | "basic"
+  | "danger";
 
 type ButtonMode = "button" | "icon";
 

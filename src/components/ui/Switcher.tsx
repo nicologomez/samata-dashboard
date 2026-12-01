@@ -8,6 +8,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { Button } from "./Button";
 import { Icon, type IconName } from "./Icon";
 import styles from "./Switcher.module.css";
 
@@ -163,10 +164,7 @@ export function Switcher<T extends string = string>({
     }
   }
 
-  const labelTypeClass =
-    variant === "sm"
-      ? "type-label-medium-medium"
-      : "type-label-medium-small";
+  const labelTypeClass = "type-label-medium-small";
 
   return (
     <div
@@ -187,6 +185,42 @@ export function Switcher<T extends string = string>({
           showBadges &&
           option.showBadge !== false &&
           option.badge !== undefined;
+
+        if (variant === "sm" && selected) {
+          return (
+            <Button
+              key={option.value}
+              variant="primary"
+              size="xs"
+              role="tab"
+              aria-selected={selected}
+              tabIndex={0}
+              disabled={option.disabled}
+              data-selected="true"
+              showLeftIcon={Boolean(option.leftIcon)}
+              leftIcon={option.leftIcon}
+              className={styles.smActiveButton}
+              onClick={() => {
+                if (!option.disabled) onChange(option.value);
+              }}
+              onKeyDown={(event) => onKeyDown(event, index)}
+            >
+              {badgeVisible ? (
+                <>
+                  <span>{option.label}</span>
+                  <span
+                    className={`${styles.badge} type-label-medium-xsmall`}
+                    aria-hidden="true"
+                  >
+                    {option.badge}
+                  </span>
+                </>
+              ) : (
+                option.label
+              )}
+            </Button>
+          );
+        }
 
         return (
           <button

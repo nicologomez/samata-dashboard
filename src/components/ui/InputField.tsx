@@ -3,6 +3,7 @@ import type {
   TextareaHTMLAttributes,
 } from "react";
 import { Icon, type IconName } from "./Icon";
+import { IconAction } from "./IconAction";
 import styles from "./FormControls.module.css";
 
 export type InputSize = "regular" | "small";
@@ -116,15 +117,13 @@ export function InputField({
           {rightIcon &&
             showRightIcon &&
             (onRightIconClick ? (
-              <button
-                type="button"
-                className={styles.iconActionBtn}
+              <IconAction
+                icon={rightIcon}
+                size="md"
                 onClick={onRightIconClick}
                 aria-label={rightIconLabel}
                 disabled={isDisabled}
-              >
-                <Icon name={rightIcon} size={20} className={styles.fieldIcon} />
-              </button>
+              />
             ) : (
               <Icon name={rightIcon} size={20} className={styles.fieldIcon} />
             ))}

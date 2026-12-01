@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ConnectedIntegrationCardData } from "@/types/employerIntegrations";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
+import { IconAction } from "@/components/ui/IconAction";
 import { Pill } from "@/components/ui/Pill";
 import styles from "./IntegrationConnectionCard.module.css";
 
@@ -70,12 +71,9 @@ export function IntegrationConnectionCard({ data, onViewLogs }: Props) {
               </div>
             </div>
 
-            <Button
-              variant="basic"
-              state="transparent"
-              mode="icon"
-              size="xs"
-              leftIcon="three-dot"
+            <IconAction
+              icon="three-dot"
+              size="sm"
               aria-label={`${data.providerName} options`}
               className={styles.menuButton}
             />

@@ -52,6 +52,7 @@ export const employerQuickActions = [
     detail: "Add individually or bulk upload",
     href: "/employees",
     icon: "invite",
+    actionId: "invite-employees",
   },
   {
     label: "Manage Billing",
@@ -64,5 +65,6 @@ export const employerQuickActions = [
     detail: "Download anonymized usage data",
     href: "/analytics",
     icon: "report",
+    actionId: "generate-report",
   },
 ] as const satisfies readonly QuickActionItem[];

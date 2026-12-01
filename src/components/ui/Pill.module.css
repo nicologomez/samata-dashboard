@@ -44,6 +44,13 @@
     --pill-icon: var(--icon-secondary);
   }
 
+  .pill[data-tone="transparent"] {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    --pill-icon: var(--icon-success);
+  }
+
   .pill[data-tone="success"] {
     background: var(--bg-success);
     color: var(--color-success-900);

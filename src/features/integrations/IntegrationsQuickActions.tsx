@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import type { QuickActionsPanelData } from "@/types/employerIntegrations";
-import { Card } from "@/components/ui/Card";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Icon } from "@/components/ui/Icon";
-import { Toggle } from "@/components/ui/Toggle";
+import { RailCard } from "@/components/patterns/RailCard";
 import { Button } from "@/components/ui/Button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Toggle } from "@/components/ui/Toggle";
 import styles from "./IntegrationsQuickActions.module.css";
 
 type Props = {
@@ -14,7 +13,7 @@ type Props = {
   onViewActivity?: () => void;
 };
 
-/** Right-rail Quick Actions status and instant controls card for Integrations. */
+/** Right-rail Quick Actions Organism pairing SectionHeader + RailCard variant="actions". */
 export function IntegrationsQuickActions({ data, onViewActivity }: Props) {
   const [autoSync, setAutoSync] = useState(data.autoSyncDefaultEnabled);
   const [testLabel, setTestLabel] = useState(data.testActionLabel);
@@ -45,22 +44,28 @@ export function IntegrationsQuickActions({ data, onViewActivity }: Props) {
         icon="grid"
         title="Quick Actions"
       />
-      <Card
-        surface="default"
-        padding="none"
-        elevation="xs"
-        glow
-        className={styles.card}
+      <RailCard
+        variant="actions"
+        statusBanner={{
+          message: data.statusMessage,
+          icon: "check-circle",
+          tone: "success",
+        }}
+        actions={[
+          {
+            id: "view-activity",
+            label: data.viewActivityLabel,
+            variant: "secondary",
+            onClick: handleViewActivity,
+          },
+          {
+            id: "contact-us",
+            label: contactNotice ? "Requested" : data.contactUsLabel,
+            variant: "primary",
+            onClick: () => setContactNotice((prev) => !prev),
+          },
+        ]}
       >
-        <div className={styles.statusRow}>
-          <span className="type-label-medium-small">{data.statusMessage}</span>
-          <Icon
-            name="check-circle"
-            size={16}
-            className={styles.statusIcon}
-          />
-        </div>
-
         <div className={styles.controls}>
           <div className={styles.controlRow}>
             <div className={styles.controlMeta}>
@@ -94,24 +99,7 @@ export function IntegrationsQuickActions({ data, onViewActivity }: Props) {
             </Button>
           </div>
         </div>
-
-        <div className={styles.footer}>
-          <Button
-            variant="secondary"
-            size="xs"
-            onClick={handleViewActivity}
-          >
-            {data.viewActivityLabel}
-          </Button>
-          <Button
-            variant="primary"
-            size="xs"
-            onClick={() => setContactNotice((prev) => !prev)}
-          >
-            {contactNotice ? "Requested" : data.contactUsLabel}
-          </Button>
-        </div>
-      </Card>
+      </RailCard>
     </section>
   );
 }

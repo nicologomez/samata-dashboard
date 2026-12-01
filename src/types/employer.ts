@@ -1,4 +1,5 @@
 import type { Metric, Period, TrendPoint } from "./common";
+import type { AddEmployeeFormOptions } from "./employerEmployees";
 import type { InboxNotification } from "./employerInbox";
 import type { PortalSearchItem } from "./search";
 
@@ -51,4 +52,5 @@ export type EmployerShellData = Pick<
 > & {
   readonly inboxNotifications: readonly InboxNotification[];
   readonly searchItems: readonly PortalSearchItem[];
+  readonly addEmployeeOptions: AddEmployeeFormOptions;
 };

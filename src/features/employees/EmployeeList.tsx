@@ -1,20 +1,31 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { SelectOption } from "@/types/common";
 import type {
+  EmployeeDirectoryFilter,
   EmployeeRecord,
   EmployeeStatus,
 } from "@/types/employerEmployees";
-import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
-import { Button } from "@/components/ui/Button";
-import type { DropdownOption } from "@/components/ui/DropdownMenu";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Pill, type PillTone } from "@/components/ui/Pill";
-import { SearchInput } from "@/components/ui/SearchInput";
 import {
-  DataTable,
-  type DataTableColumn,
-} from "@/components/patterns/DataTable";
+  ANNUAL_SESSIONS_BOUNDS,
+  createDefaultEmployeeFilter,
+  filterEmployees,
+  isEmployeeFilterActive,
+} from "@/services/employeesService";
+import {
+  useAddedEmployees,
+  useOpenAddEmployee,
+  useShowToast,
+} from "@/components/layout/EmployerInviteContext";
+import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
+import { Button } from "@/components/ui/Button";
+import { IconAction } from "@/components/ui/IconAction";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { Pill, type PillTone } from "@/components/ui/Pill";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
+import { SearchInput } from "@/components/ui/SearchInput";
+import { EmployeeFilterModal } from "./EmployeeFilterModal";
 import styles from "./EmployeeList.module.css";
 
 type ColumnKey =
@@ -25,12 +36,15 @@ type ColumnKey =
   | "status"
   | "renewalDate";
 
+const PAGE_SIZE = 10;
+
 const statusPillMap: Record<
   EmployeeStatus,
   { label: string; tone: PillTone }
 > = {
   active: { label: "Active", tone: "success" },
   pending: { label: "Pending", tone: "info" },
+  paused: { label: "Paused", tone: "warning" },
   "grace-period": { label: "Grace Period", tone: "warning" },
   deactivated: { label: "Deactivated", tone: "plain" },
 };
@@ -122,7 +136,12 @@ function renderEmployeeCell(row: EmployeeRecord, columnKey: ColumnKey) {
     case "status": {
       const config = statusPillMap[row.status];
       return (
-        <Pill variant="display" tone={config.tone} showLeftIcon showRightIcon={false}>
+        <Pill
+          variant="display"
+          tone={config.tone}
+          showLeftIcon
+          showRightIcon={false}
+        >
           {config.label}
         </Pill>
       );
@@ -135,44 +154,161 @@ function renderEmployeeCell(row: EmployeeRecord, columnKey: ColumnKey) {
 type Props = {
   employees: readonly EmployeeRecord[];
   totalEmployees: number;
+  locationOptions?: readonly SelectOption[];
 };
 
-type StatusFilter = "all" | EmployeeStatus;
+/** Directory table organism composing search/filter/selection actions, EmployeeFilterModal, and root DataTable pagination. */
+export function EmployeeList({
+  employees,
+  totalEmployees,
+  locationOptions = [],
+}: Props) {
+  const openAddEmployee = useOpenAddEmployee();
+  const showToast = useShowToast();
+  const addedEmployees = useAddedEmployees();
 
-const statusFilterOptions: readonly DropdownOption<StatusFilter>[] = [
-  { value: "all", label: "All Employees" },
-  { value: "active", label: "Active" },
-  { value: "pending", label: "Pending" },
-  { value: "grace-period", label: "Grace Period" },
-  { value: "deactivated", label: "Deactivated" },
-];
-
-/** Directory table organism composing toolbar actions and the shared DataTable pattern. */
-export function EmployeeList({ employees, totalEmployees }: Props) {
   const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [filterSession, setFilterSession] = useState(0);
+  const [appliedFilter, setAppliedFilter] = useState<EmployeeDirectoryFilter>(
+    createDefaultEmployeeFilter,
+  );
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [statusOverrides, setStatusOverrides] = useState<
+    Readonly<Record<string, EmployeeStatus>>
+  >({});
 
-  const visibleEmployees = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return employees.filter((row) => {
-      if (statusFilter !== "all" && row.status !== statusFilter) return false;
-      if (!q) return true;
-      return (
-        row.name.toLowerCase().includes(q) ||
-        Boolean(row.location?.toLowerCase().includes(q)) ||
-        Boolean(row.employment?.toLowerCase().includes(q))
-      );
+  const allEmployees = useMemo(() => {
+    const merged =
+      addedEmployees.length > 0 ? [...addedEmployees, ...employees] : employees;
+    if (Object.keys(statusOverrides).length === 0) return merged;
+    return merged.map((row) => {
+      const override = statusOverrides[row.id];
+      return override ? { ...row, status: override } : row;
     });
-  }, [employees, query, statusFilter]);
+  }, [addedEmployees, employees, statusOverrides]);
+
+  const mergedLocations = useMemo<readonly SelectOption[]>(() => {
+    const unique = new Map<string, SelectOption>();
+    for (const opt of locationOptions) {
+      unique.set(opt.value.toLowerCase(), opt);
+    }
+    for (const row of allEmployees) {
+      if (row.location) {
+        const key = row.location.trim().toLowerCase();
+        if (!unique.has(key)) {
+          unique.set(key, { value: row.location, label: row.location });
+        }
+      }
+    }
+    return [...unique.values()].sort((a, b) => a.label.localeCompare(b.label));
+  }, [locationOptions, allEmployees]);
+
+  const maxSessions = useMemo(() => {
+    const highest = allEmployees.reduce(
+      (max, row) => Math.max(max, row.annualSessions ?? 0),
+      ANNUAL_SESSIONS_BOUNDS[1],
+    );
+    return Math.max(ANNUAL_SESSIONS_BOUNDS[1], highest);
+  }, [allEmployees]);
+
+  const hasActiveFilter = useMemo(
+    () => isEmployeeFilterActive(appliedFilter, maxSessions),
+    [appliedFilter, maxSessions],
+  );
+
+  const visibleEmployees = useMemo(
+    () => filterEmployees(allEmployees, query, appliedFilter, maxSessions),
+    [allEmployees, query, appliedFilter, maxSessions],
+  );
+
+  const selectedRows = useMemo(
+    () => visibleEmployees.filter((row) => selectedKeys.has(row.id)),
+    [visibleEmployees, selectedKeys],
+  );
+
+  const selectionFlags = useMemo(() => {
+    let hasActive = false;
+    let hasPaused = false;
+    let hasPending = false;
+    let hasGracePeriod = false;
+    let hasDeactivated = false;
+
+    for (const row of selectedRows) {
+      if (row.status === "active") hasActive = true;
+      else if (row.status === "paused") hasPaused = true;
+      else if (row.status === "pending") hasPending = true;
+      else if (row.status === "grace-period") hasGracePeriod = true;
+      else if (row.status === "deactivated") hasDeactivated = true;
+    }
+
+    return {
+      canResendInvite: hasPending,
+      canPauseBenefit: hasActive || hasGracePeriod,
+      canResumeBenefit: hasPaused || hasDeactivated,
+      canDeactivate: hasActive || hasPaused || hasGracePeriod,
+    };
+  }, [selectedRows]);
+
+  function handleOpenFilter() {
+    setFilterSession((s) => s + 1);
+    setFilterOpen(true);
+  }
+
+  function handleApplyFilter(next: EmployeeDirectoryFilter) {
+    setAppliedFilter(next);
+    setFilterOpen(false);
+    setSelectedKeys(new Set());
+    if (isEmployeeFilterActive(next, maxSessions)) {
+      showToast?.({ title: "Filter applied" });
+    }
+  }
+
+  function handleClearFilter() {
+    setAppliedFilter(createDefaultEmployeeFilter());
+    setSelectedKeys(new Set());
+  }
+
+  function applyBulkStatusChange(
+    eligibleStatuses: readonly EmployeeStatus[],
+    nextStatus: EmployeeStatus,
+    toastVerb: string,
+  ) {
+    const targets = selectedRows.filter((row) =>
+      eligibleStatuses.includes(row.status),
+    );
+    if (targets.length === 0) return;
+
+    setStatusOverrides((prev) => {
+      const next = { ...prev };
+      for (const row of targets) {
+        next[row.id] = nextStatus;
+      }
+      return next;
+    });
+    setSelectedKeys(new Set());
+    showToast?.({
+      title: `${toastVerb} (${targets.length} ${targets.length === 1 ? "employee" : "employees"})`,
+    });
+  }
+
+  function handleResendInvite() {
+    const targets = selectedRows.filter((row) => row.status === "pending");
+    if (targets.length === 0) return;
+    setSelectedKeys(new Set());
+    showToast?.({
+      title: `Invite resent to ${targets.length} ${targets.length === 1 ? "employee" : "employees"}.`,
+    });
+  }
 
   const denominator =
-    query.trim() || statusFilter !== "all"
+    query.trim() || hasActiveFilter
       ? visibleEmployees.length
-      : totalEmployees;
-  const footerSummary =
-    visibleEmployees.length === 0
-      ? "No matching employees"
-      : `Showing 1-${visibleEmployees.length} of ${denominator} Employees`;
+      : totalEmployees + addedEmployees.length;
+
+  const selectionCount = selectedRows.length;
 
   return (
     <section
@@ -181,32 +317,125 @@ export function EmployeeList({ employees, totalEmployees }: Props) {
     >
       <div className={styles.toolbar}>
         <h2 id="employee-list-heading" className="type-heading-h5">
-          Employee List
+          {selectionCount > 0 ? `${selectionCount} Selected` : "Employee List"}
         </h2>
 
-        <div className={styles.controls}>
-          <SearchInput
-            label="Search employees"
-            placeholder="Search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className={styles.searchField}
-          />
-          <FilterMenu
-            ariaLabel="Filter employees by status"
-            label={
-              statusFilter === "all"
-                ? "Filter"
-                : statusPillMap[statusFilter].label
-            }
-            options={statusFilterOptions}
-            value={statusFilter}
-            onSelect={setStatusFilter}
-          />
-          <Button variant="primary" size="xs" showLeftIcon leftIcon="plus">
-            Add Employee
-          </Button>
-        </div>
+        {selectionCount > 0 ? (
+          <div className={styles.controls}>
+            {selectionFlags.canResendInvite && (
+              <Button
+                variant="secondary"
+                size="xs"
+                showLeftIcon
+                leftIcon="reverse-right"
+                onClick={handleResendInvite}
+              >
+                Resend Invite
+              </Button>
+            )}
+            {selectionFlags.canPauseBenefit && (
+              <Button
+                variant="secondary"
+                size="xs"
+                showLeftIcon
+                leftIcon="pause-2"
+                onClick={() =>
+                  applyBulkStatusChange(
+                    ["active", "grace-period"],
+                    "paused",
+                    "Benefit paused",
+                  )
+                }
+              >
+                Pause Benefit
+              </Button>
+            )}
+            {selectionFlags.canResumeBenefit && (
+              <Button
+                variant="secondary"
+                size="xs"
+                showLeftIcon
+                leftIcon="arrow-circle-broken-right"
+                onClick={() =>
+                  applyBulkStatusChange(
+                    ["paused", "deactivated"],
+                    "active",
+                    "Benefit resumed",
+                  )
+                }
+              >
+                Resume Benefit
+              </Button>
+            )}
+            {selectionFlags.canDeactivate && (
+              <Button
+                variant="danger"
+                size="xs"
+                showLeftIcon
+                leftIcon="slash-octagon"
+                onClick={() =>
+                  applyBulkStatusChange(
+                    ["active", "paused", "grace-period"],
+                    "deactivated",
+                    "Deactivated",
+                  )
+                }
+              >
+                Deactivate
+              </Button>
+            )}
+            <RoundedRectangleButton
+              icon="close"
+              size="md"
+              state="transparent"
+              aria-label="Clear selected employees"
+              onClick={() => setSelectedKeys(new Set())}
+            />
+          </div>
+        ) : (
+          <div className={styles.controls}>
+            <SearchInput
+              label="Search employees"
+              placeholder="Search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className={styles.searchField}
+            />
+            {hasActiveFilter ? (
+              <Button
+                variant="secondary"
+                size="xs"
+                showLeftIcon={false}
+                showRightIcon
+                rightIcon="close"
+                aria-label={`Clear ${visibleEmployees.length} filtered results`}
+                onClick={handleClearFilter}
+              >
+                {`Clear Filter (${visibleEmployees.length})`}
+              </Button>
+            ) : (
+              <Button
+                variant="secondary"
+                size="xs"
+                showLeftIcon
+                leftIcon="filter-lines"
+                aria-label="Filter employees"
+                onClick={handleOpenFilter}
+              >
+                Filter
+              </Button>
+            )}
+            <Button
+              variant="primary"
+              size="xs"
+              showLeftIcon
+              leftIcon="plus"
+              onClick={openAddEmployee ?? undefined}
+            >
+              Add Employee
+            </Button>
+          </div>
+        )}
       </div>
 
       <DataTable
@@ -217,19 +446,30 @@ export function EmployeeList({ employees, totalEmployees }: Props) {
         getRowLabel={(row) => row.name}
         renderCell={renderEmployeeCell}
         selectable
+        selectedKeys={selectedKeys}
+        onSelectionChange={setSelectedKeys}
         hasRowAction
         renderRowAction={(row) => (
-          <Button
-            variant="basic"
-            state="transparent"
-            size="xl"
-            mode="icon"
-            leftIcon="three-dot"
+          <IconAction
+            icon="three-dot"
+            size="lg"
             aria-label={`More actions for ${row.name}`}
           />
         )}
-        footerSummary={footerSummary}
-        showAllLabel="Show All"
+        pageSize={PAGE_SIZE}
+        totalCount={denominator}
+        entityLabel="Employees"
+        emptySummary="No matching employees"
+      />
+
+      <EmployeeFilterModal
+        key={filterSession}
+        open={filterOpen}
+        appliedFilter={appliedFilter}
+        locationOptions={mergedLocations}
+        maxSessions={maxSessions}
+        onClose={() => setFilterOpen(false)}
+        onApply={handleApplyFilter}
       />
     </section>
   );

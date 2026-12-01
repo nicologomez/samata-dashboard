@@ -40,7 +40,7 @@ The UI is organized into five clear layers so every developer and designer knows
 | :--- | :--- | :--- |
 | **Foundations & Tokens** | Subatomic · src/styles/ | Colors, light/dark semantic aliases, spacing, radii, typography utilities (`.type-*`), gradients, and shadows. |
 | **UI Primitives** | Atoms · src/components/ui/ | 27 domain-blind controls (`Button`, `Modal`, `RoundedRectangleButton`, `InputField`, `Select`, `DropdownMenu`, `Pill`, `Switcher`, `Checkbox`, `Toggle`, `Avatar`, `InitialsAvatar`, etc.). Zero business terms. |
-| **Composite & Patterns** | Molecules · src/components/patterns/ | 12 reusable multi-atom or chart widgets (`DataTable`, `TrendChart`, `BarChart`, `FunnelChart`, `MetricCard`, `MetricStrip`, `MetricWideBlock`, `QuotaCard`, `Sparkline`, `ActionBanner`, `WorkspaceCard`, `AccountDropdown`). |
+| **Composite & Patterns** | Molecules · src/components/patterns/ | 13 reusable multi-atom or chart widgets (`DataTable`, `TrendChart`, `BarChart`, `FunnelChart`, `MetricCard`, `MetricStrip`, `MetricWideBlock`, `QuotaCard`, `RailCard`, `Sparkline`, `ActionBanner`, `WorkspaceCard`, `AccountDropdown`). |
 | **Chrome & Features** | Organisms · layout/ & features/ | Shared app chrome (`PortalShell`, `Sidebar`, `Header`) and domain modules (`AtAGlance`, `CareAccess`, `EmployeeList`, `ManageBillingSection`, `InboxModal`, `GlobalSearchView`, `SupportTicketsSection`, etc.). |
 | **Views & Templates** | Templates · src/views/ & src/app/ | Responsive grid layouts organizing Organisms across desktop, tablet, mobile, and ultrawide screens, mounted by thin async Server Component route pages. |
 
@@ -97,10 +97,10 @@ samata-dashboard/
     │   │   ├── NavButton.tsx, PeriodSelect.tsx, Pill.tsx, ProgressBar.tsx, Radio.tsx, ScrollArea.tsx
     │   │   └── SearchInput.tsx, SectionHeader.tsx, Select.tsx, StatusBadge.tsx, Switcher.tsx, TileButton.tsx, Toggle.tsx
     │   │
-    │   ├── patterns/                        # 12 Composite Patterns (@layer patterns)
+    │   ├── patterns/                        # 13 Composite Patterns (@layer patterns)
     │   │   ├── AccountDropdown.tsx, ActionBanner.tsx, BarChart.tsx, DataTable.tsx, FunnelChart.tsx
-    │   │   ├── MetricCard.tsx, MetricStrip.tsx, MetricWideBlock.tsx, QuotaCard.tsx, Sparkline.tsx
-    │   │   └── TrendChart.tsx, WorkspaceCard.tsx
+    │   │   ├── MetricCard.tsx, MetricStrip.tsx, MetricWideBlock.tsx, QuotaCard.tsx, RailCard.tsx
+    │   │   └── Sparkline.tsx, TrendChart.tsx, WorkspaceCard.tsx
     │   │
     │   └── layout/                          # Universal Chrome + Employer Adapter
     │       ├── PortalShell.tsx, Sidebar.tsx, Header.tsx, PlaceholderPage.tsx
@@ -135,7 +135,7 @@ samata-dashboard/
 
 Run the app and visit **`/samata-design-system`** before building any new component or connecting a new workflow.
 
-- **Single Visual Reference:** Every token, typography utility, gradient, icon (`64` total), UI primitive (`27`), composite pattern (`12`), and page template renders live with interactive states, variants, and toggle controls.
+- **Single Visual Reference:** Every token, typography utility, gradient, icon (`64` total), UI primitive (`27`), composite pattern (`13`), and page template renders live with interactive states, variants, and toggle controls.
 - **Zero Guesswork Reuse:** Instead of inspecting dozens of files to find how `ModalTitle`, `WorkspaceCard`, `AccountDropdown`, `DataTable`, or `TrendChart` behave across sizes and states, engineers can preview each component live alongside its exact source path and usage rule.
 - **Token Synchronization:** Any visual adjustment applied in `src/styles/` or `src/components/` updates both live product routes and `/samata-design-system` simultaneously—there is no separate static styleguide to go stale.
 

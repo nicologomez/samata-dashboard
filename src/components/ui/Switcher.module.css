@@ -76,33 +76,29 @@
     outline-offset: -2px;
   }
 
-  /* Variant: sm (Figma Size=sm — primary gradient active pill, 119px segment width) */
+  /* Variant: sm (Figma Size=sm — active pill renders Primary XS Button, 119px segment width) */
   .track[data-variant="sm"] .segment {
     min-width: 119px;
-    padding: var(--space-md) var(--space-xl);
-    background: var(--bg-primary);
+    height: 28px;
+    padding: var(--space-sm) var(--space-lg);
+    background: transparent;
   }
 
-  .track[data-variant="sm"] .segment:not(:disabled):not([data-selected="true"]):hover {
+  .track[data-variant="sm"] .segment:not(:disabled):hover {
     background: var(--interactive-tertiary-hover);
   }
 
-  .track[data-variant="sm"] .segment[data-selected="true"] {
-    background: linear-gradient(
-      90deg,
-      var(--color-aqua-700) 0%,
-      var(--color-aqua-500) 50%,
-      var(--color-aqua-600) 100%
-    );
-    color: var(--text-on-brand);
-    box-shadow: var(--effect-temp-inner);
-    outline: 2px solid rgba(255, 255, 255, 0.4);
-    outline-offset: -2px;
+  .smActiveButton {
+    min-width: 119px;
+  }
+
+  .track[data-full-width="true"] .smActiveButton {
+    flex: 1 1 0;
+    width: auto;
   }
 
   /* Variant: xs (Figma Size=xs — light aqua-100 active pill, used by Inbox All / Unread) */
   .track[data-variant="xs"] .segment {
-    min-width: 64px;
     padding: var(--space-sm) var(--space-xl);
   }
 

@@ -10,13 +10,18 @@ import { Button } from "./Button";
 import { RoundedRectangleButton } from "./RoundedRectangleButton";
 import styles from "./Modal.module.css";
 
-export type ModalPlacement = "center" | "sidebar-adjacent" | "search-sheet";
-export type ModalSize = "sm" | "md" | "lg" | "full";
+export type ModalPlacement =
+  | "center"
+  | "sidebar-adjacent"
+  | "right-sheet"
+  | "search-sheet";
+export type ModalSize = "sm" | "md" | "lg" | "sheet" | "full";
 export type ModalBackdrop = "dim" | "transparent";
 
 type ModalProps = {
   open: boolean;
   onClose: () => void;
+  closeOnEscape?: boolean;
   labelledBy?: string;
   ariaLabel?: string;
   placement?: ModalPlacement;
@@ -26,10 +31,11 @@ type ModalProps = {
   children: ReactNode;
 };
 
-/** Canonical accessible modal / overlay surface primitive (nodes 1358:27560, 646:2494, 684:10185). */
+/** Canonical accessible modal / overlay surface primitive (nodes 1358:27560, 646:2494, 684:10185, 2087:160484). */
 export function Modal({
   open,
   onClose,
+  closeOnEscape = true,
   labelledBy,
   ariaLabel,
   placement = "center",
@@ -39,7 +45,7 @@ export function Modal({
   children,
 }: ModalProps) {
   useEffect(() => {
-    if (!open) return;
+    if (!open || !closeOnEscape) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -51,7 +57,7 @@ export function Modal({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, onClose]);
+  }, [open, closeOnEscape, onClose]);
 
   if (!open) return null;
 
@@ -141,7 +147,7 @@ export function ModalTitle({
         {showBackButton && onBack && (
           <RoundedRectangleButton
             icon="chevron-left"
-            size="sm"
+            size="md"
             state="transparent"
             aria-label={backAriaLabel}
             onClick={onBack}
@@ -168,7 +174,7 @@ export function ModalTitle({
           <div ref={moreRef} className={styles.moreAnchor}>
             <RoundedRectangleButton
               icon="dots-horizontal"
-              size="sm"
+              size="md"
               state="transparent"
               aria-label={moreAriaLabel}
               aria-expanded={renderMoreMenu ? moreOpen : undefined}
@@ -186,7 +192,7 @@ export function ModalTitle({
         {showCloseButton && onClose && (
           <RoundedRectangleButton
             icon="close"
-            size="sm"
+            size="md"
             state="transparent"
             aria-label={closeAriaLabel}
             onClick={onClose}

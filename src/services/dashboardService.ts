@@ -10,7 +10,7 @@ import type {
 } from "@/types/employer";
 import type { PortalSearchItem } from "@/types/search";
 
-function buildEmployerSearchItems(): PortalSearchItem[] {
+export function buildEmployerSearchItems(): PortalSearchItem[] {
   const employeeItems: PortalSearchItem[] =
     employerEmployeesFixture.employees.map((employee, index) => ({
       id: `search-${employee.id}`,
@@ -117,6 +117,7 @@ export async function getEmployerShellData(): Promise<EmployerShellData> {
     sessionUsage: employerDashboardFixture.sessionUsage,
     inboxNotifications: employerInboxFixture.notifications,
     searchItems: buildEmployerSearchItems(),
+    addEmployeeOptions: employerEmployeesFixture.addEmployeeOptions,
   });
 }
 

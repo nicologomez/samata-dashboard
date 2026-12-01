@@ -2,8 +2,11 @@
 
 @layer patterns {
   .frame {
+    display: flex;
+    flex-direction: column;
     width: 100%;
     min-width: 0;
+    max-height: 100%;
     border: var(--stroke-sm) solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--bg-primary);
@@ -12,15 +15,56 @@
   }
 
   .scrollArea {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
     overflow-x: hidden;
+    overflow-y: hidden;
   }
 
-  .table,
-  .thead,
-  .tbody {
+  .table {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
     min-width: 0;
+  }
+
+  .thead {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tbody {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-200) transparent;
+  }
+
+  .tbody::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .tbody::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .tbody::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--color-gray-200);
+  }
+
+  .frame[data-expanded="true"]:not([data-fill-height="true"]) .tbody {
+    max-height: min(560px, 60dvh);
   }
 
   .headerRow,
@@ -91,10 +135,17 @@
 
   .bodyRow {
     min-height: 60px;
+    transition: background 120ms ease;
   }
 
-  .bodyRow[data-selected="true"] {
+  .bodyRow:hover {
     background: var(--bg-primary-brand);
+  }
+
+  .bodyRow:active,
+  .bodyRow[data-selected="true"],
+  .bodyRow[data-selected="true"]:hover {
+    background: var(--bg-brand-subtle);
   }
 
   .td {
@@ -161,7 +212,9 @@
     display: flex;
     align-items: stretch;
     justify-content: space-between;
+    flex: none;
     min-height: 48px;
+    border-top: var(--stroke-sm) solid var(--border-default);
     background: var(--bg-primary-brand);
   }
 
@@ -202,31 +255,17 @@
   }
 
   .pagerBtn {
-    display: grid;
-    place-items: center;
     width: 48px;
+    height: auto;
     min-height: 48px;
-    border: 0;
+    border-radius: 0;
     border-left: var(--stroke-sm) solid var(--border-default);
-    background: transparent;
-    color: var(--interactive-primary);
-    cursor: pointer;
-    transition:
-      background 120ms ease,
-      color 120ms ease;
-  }
-
-  .pagerBtn:hover {
-    color: var(--interactive-primary-hover);
-  }
-
-  .pagerBtn:active {
-    color: var(--interactive-primary-pressed);
   }
 
   .pagerBtn:focus-visible {
     outline: var(--stroke-xl) solid var(--border-focus);
     outline-offset: -2px;
+    box-shadow: none;
   }
 
   .visuallyHidden {

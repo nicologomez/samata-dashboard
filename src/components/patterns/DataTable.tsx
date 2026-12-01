@@ -3,6 +3,7 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Icon } from "@/components/ui/Icon";
+import { IconAction } from "@/components/ui/IconAction";
 import styles from "./DataTable.module.css";
 
 export type SortDirection = "asc" | "desc";
@@ -50,6 +51,8 @@ type Props<T, K extends string> = {
   getRowLabel?: (row: T) => string;
   renderCell: (row: T, columnKey: K) => ReactNode;
   selectable?: boolean;
+  selectedKeys?: ReadonlySet<string>;
+  onSelectionChange?: (next: Set<string>) => void;
   hasRowAction?: boolean;
   twoRowActions?: boolean;
   actionColumnWidth?: string;
@@ -57,7 +60,14 @@ type Props<T, K extends string> = {
   actionHeaderLabel?: string;
   renderRowAction?: (row: T) => ReactNode;
   renderSecondaryRowAction?: (row: T) => ReactNode;
+  /** Built-in pagination & Show All / Show Less root support. */
+  pageSize?: number;
+  totalCount?: number;
+  entityLabel?: string;
+  emptySummary?: string;
   footerSummary?: string;
+  showAll?: boolean;
+  fillHeight?: boolean;
   showAllLabel?: string;
   onShowAll?: () => void;
   onPrevPage?: () => void;
@@ -65,7 +75,7 @@ type Props<T, K extends string> = {
   className?: string;
 };
 
-/** Domain-blind ARIA Grid table supporting Select-All/Dash, direct chevron sorting, equal cross-browser layout, and mobile-only horizontal scroll. */
+/** Domain-blind ARIA Grid table supporting Select-All/Dash, direct chevron sorting, sticky header, built-in pagination + Show All/Show Less, and fixed footer. */
 export function DataTable<T, K extends string>({
   tableLabel,
   columns,
@@ -74,6 +84,8 @@ export function DataTable<T, K extends string>({
   getRowLabel,
   renderCell,
   selectable = false,
+  selectedKeys: controlledSelectedKeys,
+  onSelectionChange,
   hasRowAction = false,
   twoRowActions = false,
   actionColumnWidth,
@@ -81,15 +93,36 @@ export function DataTable<T, K extends string>({
   actionHeaderLabel = "Actions",
   renderRowAction,
   renderSecondaryRowAction,
+  pageSize,
+  totalCount,
+  entityLabel,
+  emptySummary = "No matching rows",
   footerSummary,
+  showAll = false,
+  fillHeight = false,
   showAllLabel,
   onShowAll,
   onPrevPage,
   onNextPage,
   className = "",
 }: Props<T, K>) {
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set());
+  const [internalSelectedKeys, setInternalSelectedKeys] = useState<Set<string>>(
+    () => new Set(),
+  );
   const [sortState, setSortState] = useState<SortState<K>>(null);
+  const [internalPage, setInternalPage] = useState(0);
+  const [internalShowAll, setInternalShowAll] = useState(false);
+
+  const activeSelectedKeys = controlledSelectedKeys ?? internalSelectedKeys;
+  const isExpanded = pageSize !== undefined ? internalShowAll : showAll;
+
+  function commitSelection(next: Set<string>) {
+    if (onSelectionChange) {
+      onSelectionChange(next);
+    } else {
+      setInternalSelectedKeys(next);
+    }
+  }
 
   const sortedRows = useMemo(() => {
     if (!sortState) return rows;
@@ -101,12 +134,23 @@ export function DataTable<T, K extends string>({
     );
   }, [columns, rows, sortState]);
 
+  const totalPages = pageSize
+    ? Math.max(1, Math.ceil(sortedRows.length / pageSize))
+    : 1;
+  const safePage = pageSize ? Math.min(internalPage, totalPages - 1) : 0;
+
+  const displayedRows = useMemo(() => {
+    if (!pageSize || isExpanded) return sortedRows;
+    const start = safePage * pageSize;
+    return sortedRows.slice(start, start + pageSize);
+  }, [sortedRows, pageSize, isExpanded, safePage]);
+
   const rowKeys = useMemo(
     () => sortedRows.map((row) => getRowKey(row)),
     [sortedRows, getRowKey],
   );
 
-  const selectedCount = rowKeys.filter((k) => selectedKeys.has(k)).length;
+  const selectedCount = rowKeys.filter((k) => activeSelectedKeys.has(k)).length;
   const allChecked = rowKeys.length > 0 && selectedCount === rowKeys.length;
   const someChecked = selectedCount > 0 && selectedCount < rowKeys.length;
 
@@ -126,19 +170,17 @@ export function DataTable<T, K extends string>({
 
   function toggleAll() {
     if (allChecked || someChecked) {
-      setSelectedKeys(new Set());
+      commitSelection(new Set());
       return;
     }
-    setSelectedKeys(new Set(rowKeys));
+    commitSelection(new Set(rowKeys));
   }
 
   function toggleRow(key: string) {
-    setSelectedKeys((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    const next = new Set(activeSelectedKeys);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    commitSelection(next);
   }
 
   function toggleSort(key: K) {
@@ -150,8 +192,70 @@ export function DataTable<T, K extends string>({
     });
   }
 
+  const canBuiltInPaginate =
+    pageSize !== undefined && sortedRows.length > pageSize;
+
+  const resolvedSummary = useMemo(() => {
+    if (footerSummary !== undefined) return footerSummary;
+    if (pageSize === undefined) return undefined;
+    if (sortedRows.length === 0) return emptySummary;
+    const startIdx = isExpanded ? 1 : safePage * pageSize + 1;
+    const endIdx = isExpanded
+      ? sortedRows.length
+      : Math.min(sortedRows.length, (safePage + 1) * pageSize);
+    const denominator = totalCount ?? sortedRows.length;
+    return `Showing ${startIdx}-${endIdx} of ${denominator}${entityLabel ? ` ${entityLabel}` : ""}`;
+  }, [
+    footerSummary,
+    pageSize,
+    sortedRows.length,
+    emptySummary,
+    isExpanded,
+    safePage,
+    totalCount,
+    entityLabel,
+  ]);
+
+  const resolvedShowAllLabel =
+    showAllLabel ??
+    (canBuiltInPaginate || onShowAll
+      ? isExpanded
+        ? "Show Less"
+        : "Show All"
+      : undefined);
+
+  const handleToggleShowAll = canBuiltInPaginate
+    ? () => {
+        setInternalShowAll((prev) => !prev);
+        setInternalPage(0);
+      }
+    : onShowAll;
+
+  const handlePrevPage = pageSize
+    ? () => {
+        setInternalShowAll(false);
+        setInternalPage((p) => Math.max(0, Math.min(p, totalPages - 1) - 1));
+      }
+    : onPrevPage;
+
+  const handleNextPage = pageSize
+    ? () => {
+        setInternalShowAll(false);
+        setInternalPage((p) => Math.min(totalPages - 1, p + 1));
+      }
+    : onNextPage;
+
+  const prevDisabled = pageSize ? isExpanded || safePage <= 0 : false;
+  const nextDisabled = pageSize
+    ? isExpanded || safePage >= totalPages - 1
+    : false;
+
   return (
-    <div className={`${styles.frame} ${className}`}>
+    <div
+      className={`${styles.frame} ${className}`}
+      data-expanded={isExpanded ? "true" : undefined}
+      data-fill-height={fillHeight ? "true" : undefined}
+    >
       <div className={styles.scrollArea}>
         <div
           role="table"
@@ -236,10 +340,10 @@ export function DataTable<T, K extends string>({
           </div>
 
           <div role="rowgroup" className={styles.tbody}>
-            {sortedRows.map((row) => {
+            {displayedRows.map((row) => {
               const key = getRowKey(row);
               const rowLabel = getRowLabel?.(row) ?? key;
-              const isChecked = selectedKeys.has(key);
+              const isChecked = activeSelectedKeys.has(key);
 
               return (
                 <div
@@ -291,38 +395,40 @@ export function DataTable<T, K extends string>({
         </div>
       </div>
 
-      {(footerSummary || onPrevPage || onNextPage) && (
+      {(resolvedSummary || onPrevPage || onNextPage || canBuiltInPaginate) && (
         <div className={styles.footer}>
           <div className={`${styles.footerMeta} type-label-medium-small`}>
-            {footerSummary && <span>{footerSummary}</span>}
-            {showAllLabel && (
+            {resolvedSummary && <span>{resolvedSummary}</span>}
+            {resolvedShowAllLabel && (
               <button
                 type="button"
                 className={`${styles.showAllBtn} type-label-medium-small`}
-                onClick={onShowAll}
+                onClick={handleToggleShowAll}
               >
-                {showAllLabel}
+                {resolvedShowAllLabel}
               </button>
             )}
           </div>
-          <div className={styles.footerPager}>
-            <button
-              type="button"
-              className={styles.pagerBtn}
-              aria-label="Previous page"
-              onClick={onPrevPage}
-            >
-              <Icon name="chevron-left" size={24} />
-            </button>
-            <button
-              type="button"
-              className={styles.pagerBtn}
-              aria-label="Next page"
-              onClick={onNextPage}
-            >
-              <Icon name="chevron-right" size={24} />
-            </button>
-          </div>
+          {(canBuiltInPaginate || onPrevPage || onNextPage) && (
+            <div className={styles.footerPager}>
+              <IconAction
+                icon="chevron-left"
+                size="lg"
+                className={styles.pagerBtn}
+                aria-label="Previous page"
+                disabled={prevDisabled}
+                onClick={handlePrevPage}
+              />
+              <IconAction
+                icon="chevron-right"
+                size="lg"
+                className={styles.pagerBtn}
+                aria-label="Next page"
+                disabled={nextDisabled}
+                onClick={handleNextPage}
+              />
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./Button";
 import { DropdownMenu, type DropdownOption } from "./DropdownMenu";
 import type { IconName } from "./Icon";
+import { IconAction } from "./IconAction";
 import { RoundedRectangleButton } from "./RoundedRectangleButton";
 import styles from "./FilterMenu.module.css";
 
@@ -14,7 +15,7 @@ type Props<T extends string = string> = {
   ariaLabel?: string;
   label?: string;
   mode?: "button" | "icon";
-  triggerShape?: "button" | "rounded-rect";
+  triggerShape?: "button" | "rounded-rect" | "icon-action";
   variant?: "secondary" | "basic";
   triggerState?: "default" | "transparent";
   leftIcon?: IconName;
@@ -85,6 +86,16 @@ export function FilterMenu<T extends string = string>({
           icon={leftIcon}
           size="md"
           state={triggerState ?? "transparent"}
+          aria-label={ariaLabel}
+          aria-expanded={open}
+          aria-haspopup="listbox"
+          aria-controls={listboxId}
+          onClick={handleToggle}
+        />
+      ) : mode === "icon" ? (
+        <IconAction
+          icon={leftIcon}
+          size="md"
           aria-label={ariaLabel}
           aria-expanded={open}
           aria-haspopup="listbox"

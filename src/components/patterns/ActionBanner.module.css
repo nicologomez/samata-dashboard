@@ -50,9 +50,13 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-md);
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--interactive-link);
     text-decoration: none;
     width: fit-content;
+    cursor: pointer;
   }
 
   .cta:hover {

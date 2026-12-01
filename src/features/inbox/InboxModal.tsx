@@ -110,7 +110,7 @@ export function InboxModal({
               : "No notifications yet."}
           </p>
         )}
-        <p className={`${styles.caughtUp} type-paragraph-small`}>
+        <p className={`${styles.caughtUp} type-paragraph-xsmall`}>
           You&apos;re all caught up!
         </p>
       </ScrollArea>

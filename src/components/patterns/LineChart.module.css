@@ -1,0 +1,107 @@
+@layer primitives, patterns;
+
+@layer patterns {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    width: 100%;
+  }
+
+  .canvas {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: var(--space-md);
+    row-gap: var(--space-sm);
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .yColumn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 184px;
+    text-align: right;
+  }
+
+  .yLabel {
+    line-height: 1;
+    color: var(--text-secondary);
+  }
+
+  .plotArea {
+    position: relative;
+    height: 184px;
+    padding: 6px 0;
+  }
+
+  .gridLines {
+    position: absolute;
+    inset: 6px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .gridLine {
+    display: block;
+    width: 100%;
+    height: var(--stroke-sm);
+    background: var(--border-default);
+  }
+
+  .svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .xSpacer {
+    width: 40px;
+  }
+
+  .xAxis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xxs);
+    min-width: 0;
+  }
+
+  .xLabel {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xl);
+    width: 100%;
+  }
+
+  .legendItem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .legendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    flex: none;
+  }
+
+  .legendLabel {
+    color: var(--text-secondary);
+  }
+}

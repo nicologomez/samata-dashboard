@@ -308,6 +308,28 @@
     --button-foreground: var(--interactive-primary-pressed);
   }
 
+  /* Type: Danger subtle pill (destructive table / modal actions) */
+
+  .button[data-appearance="danger"] {
+    --outside-width: 0px;
+    --button-background: var(--color-error-100);
+    --button-foreground: var(--text-primary);
+  }
+
+  .button[data-appearance="danger"]:not(:disabled):is(
+      :hover,
+      [data-state="hover"]
+    ) {
+    --button-background: var(--color-error-200);
+  }
+
+  .button[data-appearance="danger"]:not(:disabled):is(
+      :active,
+      [data-state="pressed"]
+    ) {
+    --button-background: var(--color-error-300);
+  }
+
   /* State: Focus */
 
   .button:focus-visible,

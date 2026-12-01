@@ -373,7 +373,7 @@ export function SupportTicketsSection({ tickets, totalTickets }: Props) {
           selectable={false}
           hasRowAction={false}
           footerSummary={footerSummary}
-          showAllLabel={showAll ? "Show Page" : "Show All"}
+          showAll={showAll}
           onShowAll={() => setShowAll((prev) => !prev)}
           onPrevPage={() => {
             setShowAll(false);

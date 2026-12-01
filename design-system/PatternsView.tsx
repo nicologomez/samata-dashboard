@@ -4,18 +4,25 @@ import { useState } from "react";
 import type { Metric, TrendPoint } from "@/types/common";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
+import { IconAction } from "@/components/ui/IconAction";
 import { Pill } from "@/components/ui/Pill";
 import { Switcher } from "@/components/ui/Switcher";
 import { AccountDropdown } from "@/components/patterns/AccountDropdown";
 import { ActionBanner } from "@/components/patterns/ActionBanner";
 import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
+import { FileDropzone } from "@/components/patterns/FileDropzone";
 import { FunnelChart } from "@/components/patterns/FunnelChart";
+import { LineChart } from "@/components/patterns/LineChart";
 import { MetricCard } from "@/components/patterns/MetricCard";
 import { MetricStrip } from "@/components/patterns/MetricStrip";
 import { MetricWideBlock } from "@/components/patterns/MetricWideBlock";
+import { PieChart } from "@/components/patterns/PieChart";
+import { ProgressUpload } from "@/components/patterns/ProgressUpload";
 import { QuotaCard } from "@/components/patterns/QuotaCard";
+import { RailCard } from "@/components/patterns/RailCard";
 import { Sparkline } from "@/components/patterns/Sparkline";
+import { Toast, ToastViewport } from "@/components/patterns/Toast";
 import { TrendChart } from "@/components/patterns/TrendChart";
 import { WorkspaceCard } from "@/components/patterns/WorkspaceCard";
 import styles from "./DesignSystemHub.module.css";
@@ -99,6 +106,10 @@ type Props = {
 export function PatternsView({ itemId }: Props) {
   const [barRange, setBarRange] = useState<"12m" | "6m">("12m");
   const [showYAxis, setShowYAxis] = useState(true);
+  const [toastPrimaryOn, setToastPrimaryOn] = useState(true);
+  const [toastSecondaryOn, setToastSecondaryOn] = useState(true);
+  const [liveToastOpen, setLiveToastOpen] = useState(false);
+  const [droppedFileName, setDroppedFileName] = useState<string | null>(null);
   const [showXAxis, setShowXAxis] = useState(true);
   const [showGridLines, setShowGridLines] = useState(true);
   const [showBackgroundBars, setShowBackgroundBars] = useState(true);
@@ -120,6 +131,231 @@ export function PatternsView({ itemId }: Props) {
   ];
 
   switch (itemId) {
+    case "m-toast": {
+      const primaryAction = toastPrimaryOn
+        ? { label: "Button", onClick: () => {} }
+        : undefined;
+      const secondaryAction = toastSecondaryOn
+        ? { label: "Button", onClick: () => {} }
+        : undefined;
+
+      return (
+        <div className={styles.stage}>
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">
+              Toast (644:3534) — Compact, Progress &amp; Subtitle Variants
+            </h3>
+            <div className={styles.flexWrap}>
+              <Checkbox
+                size="sm"
+                checked={toastPrimaryOn}
+                onChange={(e) => setToastPrimaryOn(e.target.checked)}
+                label="Primary Button"
+              />
+              <Checkbox
+                size="sm"
+                checked={toastSecondaryOn}
+                onChange={(e) => setToastSecondaryOn(e.target.checked)}
+                label="Secondary Button"
+              />
+              <Button
+                variant="primary"
+                size="xs"
+                onClick={() => setLiveToastOpen(true)}
+              >
+                Preview Lower-Right Toast (4s)
+              </Button>
+            </div>
+          </div>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg} style={{ alignItems: "flex-start" }}>
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  variant=&quot;compact&quot; (Figma with Button)
+                </span>
+                <Toast
+                  variant="compact"
+                  title="Toast Title"
+                  primaryAction={primaryAction}
+                  secondaryAction={secondaryAction}
+                  durationMs={null}
+                  onDismiss={() => {}}
+                />
+              </div>
+
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  variant=&quot;progress&quot; (Figma Type3 — 60% progress)
+                </span>
+                <Toast
+                  variant="progress"
+                  title="Toast Title"
+                  subtitle="Subtitle"
+                  progress={60}
+                  primaryAction={primaryAction}
+                  secondaryAction={secondaryAction}
+                  durationMs={null}
+                  onDismiss={() => {}}
+                />
+              </div>
+
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  variant=&quot;subtitle&quot; (Figma Toast-Subtitle)
+                </span>
+                <Toast
+                  variant="subtitle"
+                  title="Toast Title"
+                  subtitle="Subtitle"
+                  primaryAction={primaryAction}
+                  secondaryAction={secondaryAction}
+                  durationMs={null}
+                  onDismiss={() => {}}
+                />
+              </div>
+            </div>
+          </div>
+
+          {liveToastOpen && (
+            <ToastViewport>
+              <Toast
+                variant="compact"
+                title="Employee added. Invite sent."
+                durationMs={4000}
+                onDismiss={() => setLiveToastOpen(false)}
+              />
+            </ToastViewport>
+          )}
+        </div>
+      );
+    }
+
+    case "m-filedropzone":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            FileDropzone — Drag &amp; Drop Upload Surface
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg} style={{ maxWidth: 560 }}>
+              <FileDropzone
+                accept=".xlsx,.xlsm,.csv"
+                subtitle="XLSX, XLSM, CSV • up to 10 MB"
+                onFileSelect={(file) => setDroppedFileName(file.name)}
+              />
+              {droppedFileName && (
+                <p className="type-paragraph-xsmall">
+                  Selected: <strong>{droppedFileName}</strong>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    case "m-progressupload":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            ProgressUpload (646:3808 &amp; 646:7583) — Uploading &amp; Completed
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg} style={{ maxWidth: 560 }}>
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  status=&quot;uploading&quot; (with rotating loading icon)
+                </span>
+                <ProgressUpload
+                  fileName="TrilumenAI-Employees-2026.xlsx"
+                  status="uploading"
+                  uploadedBytes={60 * 1024}
+                  totalBytes={120 * 1024}
+                  onRemove={() => {}}
+                />
+              </div>
+
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  status=&quot;completed&quot;
+                </span>
+                <ProgressUpload
+                  fileName="TrilumenAI-Employees-2026.xlsx"
+                  status="completed"
+                  onRemove={() => {}}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "m-linechart":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            LineChart (2312:95699) — Color- &amp; Scale-Agnostic Comparison Variant
+          </h3>
+          <div className={styles.canvasLight}>
+            <LineChart
+              ariaLabel="Sample comparison line chart"
+              labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
+              yMax={100}
+              yTicks={[100, 80, 60, 40, 20, 0]}
+              yUnit="%"
+              series={[
+                {
+                  id: "2026",
+                  label: "2026",
+                  color: "var(--color-blue-500)",
+                  values: [35, 42, 52, 50, 65, 66, 67, 68, 70, 83, 84, 89],
+                },
+                {
+                  id: "2025",
+                  label: "2025",
+                  color: "var(--color-blue-200)",
+                  dashed: true,
+                  values: [22, 29, 22, 31, 34, 39, 39, 50, 44, 46, 61, 63],
+                },
+              ]}
+            />
+          </div>
+        </div>
+      );
+
+    case "m-piechart":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            PieChart (2311:94230) — Color-Agnostic Rounded Annular Donut
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.gridCards}>
+              <PieChart
+                value={248}
+                valueLabel="Total Employees"
+                showLegend={false}
+                segments={[
+                  { id: "ft", label: "Full-time", value: 154, color: "var(--color-blue-800)" },
+                  { id: "pt", label: "Part-time", value: 46, color: "var(--color-blue-500)" },
+                  { id: "ct", label: "Contract", value: 32, color: "var(--color-blue-300)" },
+                  { id: "cm", label: "Content Moderator", value: 16, color: "var(--color-blue-100)" },
+                ]}
+              />
+              <PieChart
+                value={183}
+                valueLabel="Active Employees"
+                segments={[
+                  { id: "ft", label: "Full-time", value: 128, displayValue: "128 (70%)", color: "var(--color-success-800)" },
+                  { id: "pt", label: "Part-time", value: 33, displayValue: "33 (18%)", color: "var(--color-success-500)" },
+                  { id: "ct", label: "Contract", value: 18, displayValue: "18 (10%)", color: "var(--color-success-300)" },
+                  { id: "cm", label: "Content Moderator", value: 4, displayValue: "4 (2%)", color: "var(--color-success-100)" },
+                ]}
+              />
+            </div>
+          </div>
+        </div>
+      );
+
     case "m-barchart": {
       const visibleBars = barRange === "6m" ? demoBars.slice(-6) : demoBars;
       return (
@@ -317,12 +553,9 @@ export function PatternsView({ itemId }: Props) {
               );
             }}
             renderRowAction={(row) => (
-              <Button
-                variant="basic"
-                state="transparent"
-                size="sm"
-                mode="icon"
-                leftIcon={twoTableActions ? "download-01" : "three-dot"}
+              <IconAction
+                icon={twoTableActions ? "download-01" : "three-dot"}
+                size="md"
                 aria-label={
                   twoTableActions
                     ? `Download ${row.name}`
@@ -331,12 +564,9 @@ export function PatternsView({ itemId }: Props) {
               />
             )}
             renderSecondaryRowAction={(row) => (
-              <Button
-                variant="basic"
-                state="transparent"
-                size="sm"
-                mode="icon"
-                leftIcon="three-dot"
+              <IconAction
+                icon="three-dot"
+                size="md"
                 aria-label={`More actions for ${row.name}`}
               />
             )}
@@ -497,6 +727,57 @@ export function PatternsView({ itemId }: Props) {
                 />
                 <span className="type-paragraph-xsmall">neutral</span>
               </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "m-railcard":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            RailCard — Pure Card Block Molecule (Overview, Actions &amp; Status Variants)
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.gridCards}>
+              <RailCard
+                variant="overview"
+                subtitle="Enterprise Benefit Agreement"
+                rows={[
+                  { label: "Contract type", value: "Usage-based" },
+                  { label: "Billing Cycle", value: "March 2026" },
+                  { label: "Due Date", value: "Mar 31, 2026" },
+                ]}
+                actions={[
+                  { id: "secondary", label: "View Benefits", variant: "secondary", onClick: () => {} },
+                  { id: "primary", label: "Contact Us", variant: "primary", onClick: () => {} },
+                ]}
+              />
+              <RailCard
+                variant="actions"
+                statusBanner={{
+                  message: "All systems operational",
+                  icon: "check-circle",
+                  tone: "success",
+                }}
+                actions={[
+                  { id: "activity", label: "View Activity", variant: "secondary", onClick: () => {} },
+                  { id: "contact", label: "Contact Us", variant: "primary", onClick: () => {} },
+                ]}
+              >
+                <p className="type-paragraph-small" style={{ color: "var(--text-secondary)" }}>
+                  Custom toggle &amp; connection controls slot cleanly here; SectionHeader sits in the
+                  Organism wrapper above.
+                </p>
+              </RailCard>
+              <RailCard
+                variant="status"
+                rows={[
+                  { label: "Booking & scheduling", value: "Operational", dotTone: "success" },
+                  { label: "HRIS sync (BambooHR)", value: "Minor delays", dotTone: "warning" },
+                ]}
+                footerNote="Last checked 4 min ago"
+              />
             </div>
           </div>
         </div>

@@ -1,0 +1,82 @@
+@layer primitives {
+  .action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--ia-fg, var(--interactive-primary));
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .sm {
+    width: 20px;
+    height: 20px;
+  }
+
+  .md {
+    width: 24px;
+    height: 24px;
+  }
+
+  .lg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .icon {
+    display: block;
+    flex: none;
+    color: inherit;
+  }
+
+  .action:not(:disabled):not([data-static="true"]):hover,
+  .action:not(:disabled)[data-state="hover"] {
+    --ia-fg: var(--interactive-primary-hover);
+    background: transparent;
+  }
+
+  .action:not(:disabled):not([data-static="true"]):active,
+  .action:not(:disabled)[data-state="pressed"] {
+    --ia-fg: var(--interactive-primary-pressed);
+    background: transparent;
+  }
+
+  .action:focus-visible,
+  .action:not(:disabled)[data-state="focus"] {
+    outline: none;
+    box-shadow: var(--effect-shadow-focus);
+  }
+
+  .action:disabled,
+  .action[data-state="disabled"],
+  .action[aria-disabled="true"] {
+    --ia-fg: var(--icon-disabled);
+    background: transparent;
+    cursor: not-allowed;
+    transition: none;
+  }
+
+  /* When rendered decoratively inside an outer clickable row, inherit row hover/active feedback */
+  .decorative {
+    pointer-events: none;
+  }
+
+  :global(button:hover) .decorative,
+  :global(a:hover) .decorative {
+    --ia-fg: var(--interactive-primary-hover);
+  }
+
+  :global(button:active) .decorative,
+  :global(a:active) .decorative {
+    --ia-fg: var(--interactive-primary-pressed);
+  }
+}

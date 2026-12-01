@@ -1,28 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import type { Period, SelectOption } from "@/types/common";
-import type { BenefitHealthPeriodData } from "@/types/employerAnalytics";
-import { Icon } from "@/components/ui/Icon";
+import type {
+  BenefitHealthMetricId,
+  BenefitHealthPeriodData,
+  BenefitMetricDetailData,
+} from "@/types/employerAnalytics";
 import { PeriodSelect } from "@/components/ui/PeriodSelect";
 import { Pill } from "@/components/ui/Pill";
+import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Select } from "@/components/ui/Select";
 import { FunnelChart } from "@/components/patterns/FunnelChart";
 import { Sparkline } from "@/components/patterns/Sparkline";
+import { BenefitMetricModal } from "./BenefitMetricModal";
 import styles from "./BenefitHealth.module.css";
 
 type Props = {
   dateRanges: readonly SelectOption[];
   byPeriod: Record<Period, BenefitHealthPeriodData>;
+  details: Record<BenefitHealthMetricId, BenefitMetricDetailData>;
 };
 
-/** Benefit conversion funnel and 5-row metric breakdown table. */
-export function BenefitHealth({ dateRanges, byPeriod }: Props) {
+/** Benefit conversion funnel and 5-row metric breakdown table with unified detail sheets. */
+export function BenefitHealth({ dateRanges, byPeriod, details }: Props) {
   const [period, setPeriod] = useState<Period>("monthly");
   const [dateRange, setDateRange] = useState(dateRanges[0]?.value ?? "jan-jul");
+  const [activeMetricId, setActiveMetricId] =
+    useState<BenefitHealthMetricId | null>(null);
   const current = byPeriod[period];
+  const activeDetail = activeMetricId ? details[activeMetricId] : null;
 
   return (
     <section aria-labelledby="benefit-health-heading" className={styles.section}>
@@ -111,17 +119,24 @@ export function BenefitHealth({ dateRanges, byPeriod }: Props) {
                 />
               </div>
 
-              <Link
-                href={row.href ?? "/analytics"}
-                className={styles.rowLink}
+              <RoundedRectangleButton
+                icon="chevron-right"
+                size="md"
+                state="transparent"
                 aria-label={`Inspect ${row.label}`}
-              >
-                <Icon name="chevron-right" size={18} />
-              </Link>
+                onClick={() =>
+                  setActiveMetricId(row.id as BenefitHealthMetricId)
+                }
+              />
             </div>
           ))}
         </div>
       </div>
+
+      <BenefitMetricModal
+        detail={activeDetail}
+        onClose={() => setActiveMetricId(null)}
+      />
     </section>
   );
 }

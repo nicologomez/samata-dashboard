@@ -4,9 +4,11 @@ import { useState } from "react";
 import type { Period } from "@/types/common";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
+import { Calendar } from "@/components/ui/Calendar";
 import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
+import { FILE_ICON_TYPES, FileIcons } from "@/components/ui/FileIcons";
 import { FilterMenu } from "@/components/ui/FilterMenu";
 import {
   InputField,
@@ -14,6 +16,7 @@ import {
   TextField,
 } from "@/components/ui/FormControls";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
+import { IconAction } from "@/components/ui/IconAction";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { ModalAction, ModalTitle } from "@/components/ui/Modal";
 import { NavButton } from "@/components/ui/NavButton";
@@ -21,6 +24,7 @@ import { PeriodSelect } from "@/components/ui/PeriodSelect";
 import { Pill } from "@/components/ui/Pill";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Radio } from "@/components/ui/Radio";
+import { RangeSlider } from "@/components/ui/RangeSlider";
 import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { ScrollArea, ScrollBar } from "@/components/ui/ScrollArea";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -30,6 +34,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Switcher } from "@/components/ui/Switcher";
 import { TabButton } from "@/components/ui/TabButton";
 import { TileButton } from "@/components/ui/TileButton";
+import { TileButtonVertical } from "@/components/ui/TileButtonVertical";
 import { Toggle } from "@/components/ui/Toggle";
 import styles from "./DesignSystemHub.module.css";
 
@@ -40,6 +45,9 @@ type Props = {
 /** Renders complete interactive specimens and property contracts for each single UI Primitive (Atom). */
 export function PrimitivesView({ itemId }: Props) {
   const [checkLive, setCheckLive] = useState(true);
+  const [calendarDate, setCalendarDate] = useState<Date | null>(
+    () => new Date(2026, 5, 24),
+  );
   const [radioLive, setRadioLive] = useState<"option-a" | "option-b">(
     "option-a",
   );
@@ -64,6 +72,7 @@ export function PrimitivesView({ itemId }: Props) {
   const [switcherPills, setSwitcherPills] = useState<
     "all" | "pending" | "active" | "grace" | "off"
   >("all");
+  const [rangeVal, setRangeVal] = useState<[number, number]>([0, 6]);
   const [tabsReg, setTabsReg] = useState("overview");
   const [tabsSm, setTabsSm] = useState("tab-1");
   const [selectVal, setSelectVal] = useState("all");
@@ -238,14 +247,6 @@ export function PrimitivesView({ itemId }: Props) {
                 Add Employee
               </Button>
               <Button
-                variant="basic"
-                state="transparent"
-                size="xl"
-                mode="icon"
-                leftIcon="three-dot"
-                aria-label="Table action icon"
-              />
-              <Button
                 variant="secondary"
                 size="sm"
                 mode="icon"
@@ -258,6 +259,11 @@ export function PrimitivesView({ itemId }: Props) {
                 mode="icon"
                 leftIcon="plus"
                 aria-label="Icon button md"
+              />
+              <IconAction
+                icon="three-dot"
+                size="lg"
+                aria-label="Table action icon via IconAction"
               />
             </div>
           </div>
@@ -286,6 +292,118 @@ export function PrimitivesView({ itemId }: Props) {
                 Transparent Basic
               </Button>
             </div>
+          </div>
+        </div>
+      );
+
+    case "p-icon-action":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            IconAction — Sizes (lg / md / sm) &amp; Foreground Ink States
+          </h3>
+          <div className={styles.canvasMuted}>
+            {(
+              [
+                { size: "lg", spec: "lg · 24px icon (28px hit target)" },
+                { size: "md", spec: "md · 20px icon (24px hit target)" },
+                { size: "sm", spec: "sm · 16px icon (20px hit target)" },
+              ] as const
+            ).map((row) => (
+              <div key={row.size} className={styles.stackMd}>
+                <span className="type-label-medium-small">{row.spec}</span>
+                <div className={styles.flexWrap}>
+                  {(
+                    [
+                      { state: "default", label: "Default (--interactive-primary)" },
+                      { state: "hover", label: "Hover (--interactive-primary-hover)" },
+                      { state: "pressed", label: "Pressed (--interactive-primary-pressed)" },
+                      { state: "focus", label: "Focus (--effect-shadow-focus)" },
+                      { state: "disabled", label: "Disabled (--icon-disabled)" },
+                    ] as const
+                  ).map((st) => (
+                    <div key={`${row.size}-${st.state}`} className={styles.stackMd}>
+                      <IconAction
+                        icon="three-dot"
+                        size={row.size}
+                        state={st.state}
+                        staticState
+                        aria-label={`${row.size} ${st.state}`}
+                      />
+                      <code className="type-paragraph-xsmall">{st.label}</code>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Interactive Production Glyphs (Zero Background Highlight)
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              {(
+                [
+                  { icon: "three-dot", size: "lg", label: "Row menu (lg)" },
+                  { icon: "edit-02", size: "md", label: "Edit row (md)" },
+                  { icon: "trash-03", size: "md", label: "Remove row (md)" },
+                  { icon: "download-01", size: "md", label: "Download row (md)" },
+                  { icon: "chevron-left", size: "lg", label: "Pager prev (lg)" },
+                  { icon: "chevron-right", size: "lg", label: "Pager next (lg)" },
+                  { icon: "settings-04", size: "md", label: "Search filter (md)" },
+                  { icon: "filter-lines", size: "md", label: "Compact filter (md)" },
+                  { icon: "eye", size: "md", label: "Password reveal (md)" },
+                  { icon: "three-dot", size: "sm", label: "Card overflow (sm)" },
+                ] as const
+              ).map((item, idx) => (
+                <div key={`${item.icon}-${idx}`} className={styles.stackMd}>
+                  <IconAction
+                    icon={item.icon}
+                    size={item.size}
+                    aria-label={item.label}
+                  />
+                  <code className="type-paragraph-xsmall">{item.label}</code>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Icon Trigger Decision Matrix (IconAction vs. RoundedRectangleButton vs. Button)
+          </h3>
+          <div className={styles.gridCards}>
+            <article className={styles.archCard}>
+              <Pill variant="hash">IconAction</Pill>
+              <p className="type-paragraph-small">
+                Borderless, background-free ink triggers transitioning only icon
+                color across <code>--interactive-primary</code> &rarr;{" "}
+                <code>--interactive-primary-hover</code> &rarr;{" "}
+                <code>--interactive-primary-pressed</code>. Use in table action
+                columns, <code>DataTable</code> footer chevrons, card overflow
+                menus, inline search/input icons, and compact filter triggers.
+              </p>
+            </article>
+            <article className={styles.archCard}>
+              <Pill variant="hash">RoundedRectangleButton</Pill>
+              <p className="type-paragraph-small">
+                Standalone chrome &amp; surface triggers with{" "}
+                <code>--interactive-tertiary</code> /{" "}
+                <code>--interactive-tertiary-hover</code> rounded-rect fills.
+                Use for TopNavBar profile menu, Modal back/more/close, Sidebar
+                close, Calendar arrows, Toast/Task/Selection dismiss, and
+                <code>BenefitHealth</code> row chevrons.
+              </p>
+            </article>
+            <article className={styles.archCard}>
+              <Pill variant="hash">Button (mode=&quot;icon&quot;)</Pill>
+              <p className="type-paragraph-small">
+                Pill/square CTA containers with full <code>primary</code> /{" "}
+                <code>secondary</code> / <code>danger</code> button fills and
+                sizes (<code>xs</code>–<code>xl</code>). Use for prominent
+                standalone action CTAs.
+              </p>
+            </article>
           </div>
         </div>
       );
@@ -417,10 +535,11 @@ export function PrimitivesView({ itemId }: Props) {
               />
             </div>
             <p className="type-paragraph-small" style={{ color: "var(--text-secondary)" }}>
-              Standalone chrome/dismiss triggers use <code>RoundedRectangleButton</code>;
-              table rows, card shelves (e.g. Employee Roster Sync), and inline
-              <code>PeriodSelect</code> chevrons use plain <code>--interactive-primary</code>{" "}
-              ink buttons (<code>Button variant=&quot;basic&quot; state=&quot;transparent&quot; mode=&quot;icon&quot;</code>).
+              Standalone chrome/dismiss triggers and boxed drill-down rows use{" "}
+              <code>RoundedRectangleButton</code>; table action columns, card
+              overflow triggers, footer pager chevrons, and inline field icons
+              use <code>IconAction</code> (background-free{" "}
+              <code>--interactive-primary</code> ink ramp).
             </p>
           </div>
         </div>
@@ -466,6 +585,37 @@ export function PrimitivesView({ itemId }: Props) {
                 MetricWideBlock.
               </p>
             </Card>
+          </div>
+        </div>
+      );
+
+    case "p-calendar":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Calendar Module (2107:37507) — Month Navigation &amp; Single-Date Selection
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap} style={{ alignItems: "flex-start" }}>
+              <Calendar
+                value={calendarDate}
+                onSelect={setCalendarDate}
+                today={new Date(2026, 5, 14)}
+                ariaLabel="Sample date picker calendar"
+              />
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">Selected Date</span>
+                <span className="type-paragraph-small">
+                  {calendarDate
+                    ? calendarDate.toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })
+                    : "None"}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       );
@@ -615,6 +765,32 @@ export function PrimitivesView({ itemId }: Props) {
                     "Portuguese (BR)",
                   ]}
                 />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-fileicons":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            FileIcons (1639:17085) — 10 File Formats (sm 36px &amp; lg 50px)
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg}>
+              <div className={styles.flexWrap}>
+                {FILE_ICON_TYPES.map((type) => (
+                  <div key={type} className={styles.iconTile}>
+                    <FileIcons type={type} size="sm" />
+                    <code className="type-paragraph-xsmall">{type}</code>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.flexWrap}>
+                <FileIcons type="xlsx" size="lg" />
+                <FileIcons type="csv" size="lg" />
+                <FileIcons type="pdf" size="lg" />
               </div>
             </div>
           </div>
@@ -857,6 +1033,9 @@ export function PrimitivesView({ itemId }: Props) {
               <Pill variant="display" tone="plain" showLeftIcon={pillLeft} showText={pillText} showRightIcon={pillRight}>
                 Plain
               </Pill>
+              <Pill variant="display" tone="transparent" showLeftIcon={pillLeft} showText={pillText} showRightIcon={pillRight}>
+                Transparent
+              </Pill>
               <Pill variant="display" tone="success" showLeftIcon={pillLeft} showText={pillText} showRightIcon={pillRight}>
                 Active
               </Pill>
@@ -914,6 +1093,25 @@ export function PrimitivesView({ itemId }: Props) {
             <ProgressBar variant="circles" label="35% circles progress" value={35} />
             <ProgressBar variant="circles" label="71% circles progress (142/200)" value={142} max={200} />
             <ProgressBar variant="circles" label="100% circles progress" value={100} />
+          </div>
+        </div>
+      );
+
+    case "p-rangeslider":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            RangeSlider (2345:197570) — Dual-Thumb Range Track &amp; Figures
+          </h3>
+          <div className={styles.canvasLight} style={{ maxWidth: 520 }}>
+            <RangeSlider
+              min={0}
+              max={18}
+              step={1}
+              value={rangeVal}
+              ariaLabel="Annual Sessions"
+              onChange={setRangeVal}
+            />
           </div>
         </div>
       );
@@ -1386,6 +1584,53 @@ export function PrimitivesView({ itemId }: Props) {
                 showSubtitle={tileSub}
                 title={`State: ${st}`}
                 description="Tile Horizontal subtitle"
+                state={st}
+                onClick={() => {}}
+              />
+            ))}
+          </div>
+        </div>
+      );
+
+    case "p-tilebutton-vertical":
+      return (
+        <div className={styles.stage}>
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">
+              TileButtonVertical (1580:44562)
+            </h3>
+            <div className={styles.flexWrap}>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={tileIcon}
+                  onChange={(e) => setTileIcon(e.target.checked)}
+                  label="Toggle icon"
+                />
+                <span className="type-paragraph-xsmall">showIcon</span>
+              </label>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={tileSub}
+                  onChange={(e) => setTileSub(e.target.checked)}
+                  label="Toggle subtitle"
+                />
+                <span className="type-paragraph-xsmall">showSubtitle</span>
+              </label>
+            </div>
+          </div>
+          <div className={styles.gridCards}>
+            {(
+              ["default", "hover", "focused", "pressed", "disabled"] as const
+            ).map((st) => (
+              <TileButtonVertical
+                key={st}
+                icon="circle-hollow"
+                showIcon={tileIcon}
+                showSubtitle={tileSub}
+                title={`State: ${st}`}
+                subtitle="Subtitle"
                 state={st}
                 onClick={() => {}}
               />

@@ -28,6 +28,7 @@ export function EmployerEmployeesView({ data }: Props) {
         <EmployeeList
           employees={data.employees}
           totalEmployees={data.totalEmployees}
+          locationOptions={data.addEmployeeOptions.locations}
         />
       </div>
     </div>
