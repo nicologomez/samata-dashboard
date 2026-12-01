@@ -17,7 +17,8 @@
   gap: var(--space-4xl);
 }
 
-.splitRow:first-child {
+.splitRow:first-child,
+.activitySplitRow {
   align-items: stretch;
 }
 
@@ -30,6 +31,18 @@
 
 .rail {
   min-width: 0;
+}
+
+@media (min-width: 1281px) {
+  .latestRail {
+    position: relative;
+    height: 100%;
+  }
+
+  .latestRail > section {
+    position: absolute;
+    inset: 0;
+  }
 }
 
 @media (min-width: 1921px) {

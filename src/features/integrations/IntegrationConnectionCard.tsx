@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { IconAction } from "@/components/ui/IconAction";
 import { Pill } from "@/components/ui/Pill";
+import { useOptionalActivityLog } from "./ActivityLogContext";
 import styles from "./IntegrationConnectionCard.module.css";
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
 /** Layered status card reused across Employee Roster Sync and Access & Security. */
 export function IntegrationConnectionCard({ data, onViewLogs }: Props) {
   const [actionBusy, setActionBusy] = useState(false);
+  const activityLog = useOptionalActivityLog();
 
   function handlePrimaryAction() {
     setActionBusy(true);
@@ -23,6 +25,9 @@ export function IntegrationConnectionCard({ data, onViewLogs }: Props) {
   }
 
   function handleViewLogs() {
+    if (data.streamFilter && activityLog) {
+      activityLog.setActiveFilter(data.streamFilter);
+    }
     if (onViewLogs) {
       onViewLogs();
       return;
@@ -73,7 +78,7 @@ export function IntegrationConnectionCard({ data, onViewLogs }: Props) {
 
             <IconAction
               icon="three-dot"
-              size="sm"
+              size="md"
               aria-label={`${data.providerName} options`}
               className={styles.menuButton}
             />

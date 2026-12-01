@@ -4,14 +4,17 @@ import { useMemo, useState } from "react";
 import type { SelectOption } from "@/types/common";
 import type {
   EmployeeDirectoryFilter,
+  EmployeeProfileDetails,
   EmployeeRecord,
   EmployeeStatus,
+  EmployeeTimelineEvent,
 } from "@/types/employerEmployees";
 import {
   ANNUAL_SESSIONS_BOUNDS,
   createDefaultEmployeeFilter,
   filterEmployees,
   isEmployeeFilterActive,
+  resolveEmployeeProfile,
 } from "@/services/employeesService";
 import {
   useAddedEmployees,
@@ -19,6 +22,7 @@ import {
   useShowToast,
 } from "@/components/layout/EmployerInviteContext";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { IconAction } from "@/components/ui/IconAction";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
@@ -26,6 +30,7 @@ import { Pill, type PillTone } from "@/components/ui/Pill";
 import { RoundedRectangleButton } from "@/components/ui/RoundedRectangleButton";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { EmployeeFilterModal } from "./EmployeeFilterModal";
+import { EmployeeProfileModal } from "./EmployeeProfileModal";
 import styles from "./EmployeeList.module.css";
 
 type ColumnKey =
@@ -111,7 +116,11 @@ function renderEmployeeCell(row: EmployeeRecord, columnKey: ColumnKey) {
     case "employee":
       return (
         <div className={styles.memberCell}>
-          <InitialsAvatar name={row.name} size="sm" />
+          {row.avatarSrc ? (
+            <Avatar src={row.avatarSrc} name={row.name} size="sm" />
+          ) : (
+            <InitialsAvatar name={row.name} size="sm" />
+          )}
           <div className={styles.memberMeta}>
             <strong className={`${styles.memberName} type-label-medium-medium`}>
               {row.name}
@@ -153,13 +162,23 @@ function renderEmployeeCell(row: EmployeeRecord, columnKey: ColumnKey) {
 
 type Props = {
   employees: readonly EmployeeRecord[];
+  profilesById?: Readonly<Record<string, EmployeeProfileDetails>>;
   totalEmployees: number;
   locationOptions?: readonly SelectOption[];
 };
 
-/** Directory table organism composing search/filter/selection actions, EmployeeFilterModal, and root DataTable pagination. */
+const TIMELINE_NOW_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+/** Directory table organism composing search/filter/selection actions, EmployeeFilterModal, EmployeeProfileModal, and root DataTable pagination. */
 export function EmployeeList({
   employees,
+  profilesById,
   totalEmployees,
   locationOptions = [],
 }: Props) {
@@ -179,16 +198,39 @@ export function EmployeeList({
   const [statusOverrides, setStatusOverrides] = useState<
     Readonly<Record<string, EmployeeStatus>>
   >({});
+  const [allocationOverrides, setAllocationOverrides] = useState<
+    Readonly<Record<string, number>>
+  >({});
+  const [autoRenewOverrides, setAutoRenewOverrides] = useState<
+    Readonly<Record<string, boolean>>
+  >({});
+  const [extraTimelineById, setExtraTimelineById] = useState<
+    Readonly<Record<string, readonly EmployeeTimelineEvent[]>>
+  >({});
+  const [activeProfileEmployeeId, setActiveProfileEmployeeId] = useState<
+    string | null
+  >(null);
 
   const allEmployees = useMemo(() => {
     const merged =
       addedEmployees.length > 0 ? [...addedEmployees, ...employees] : employees;
-    if (Object.keys(statusOverrides).length === 0) return merged;
+    if (
+      Object.keys(statusOverrides).length === 0 &&
+      Object.keys(allocationOverrides).length === 0
+    ) {
+      return merged;
+    }
     return merged.map((row) => {
-      const override = statusOverrides[row.id];
-      return override ? { ...row, status: override } : row;
+      const nextStatus = statusOverrides[row.id];
+      const nextSessions = allocationOverrides[row.id];
+      if (nextStatus === undefined && nextSessions === undefined) return row;
+      return {
+        ...row,
+        status: nextStatus ?? row.status,
+        annualSessions: nextSessions ?? row.annualSessions,
+      };
     });
-  }, [addedEmployees, employees, statusOverrides]);
+  }, [addedEmployees, employees, statusOverrides, allocationOverrides]);
 
   const mergedLocations = useMemo<readonly SelectOption[]>(() => {
     const unique = new Map<string, SelectOption>();
@@ -302,6 +344,122 @@ export function EmployeeList({
       title: `Invite resent to ${targets.length} ${targets.length === 1 ? "employee" : "employees"}.`,
     });
   }
+
+  function appendTimelineEvent(
+    employeeId: string,
+    title: string,
+    description: string,
+    tone: EmployeeTimelineEvent["tone"],
+  ) {
+    const entry: EmployeeTimelineEvent = {
+      id: `${employeeId}-evt-${Date.now()}`,
+      timestamp: TIMELINE_NOW_FORMATTER.format(new Date()),
+      title,
+      description,
+      tone,
+    };
+    setExtraTimelineById((prev) => ({
+      ...prev,
+      [employeeId]: [...(prev[employeeId] ?? []), entry],
+    }));
+  }
+
+  function handleProfileStatusChange(
+    employee: EmployeeRecord,
+    nextStatus: EmployeeStatus,
+  ) {
+    setStatusOverrides((prev) => ({ ...prev, [employee.id]: nextStatus }));
+    if (nextStatus === "paused") {
+      appendTimelineEvent(
+        employee.id,
+        "Benefit Paused",
+        `Benefit access for ${employee.name} was paused by HR administration.`,
+        "warning",
+      );
+      showToast?.({ title: `Benefit paused for ${employee.name}` });
+    } else if (nextStatus === "deactivated") {
+      appendTimelineEvent(
+        employee.id,
+        "Benefit Deactivated",
+        `Benefit access for ${employee.name} was deactivated.`,
+        "warning",
+      );
+      showToast?.({ title: `Deactivated ${employee.name}` });
+    } else {
+      appendTimelineEvent(
+        employee.id,
+        "Benefit Resumed",
+        `Benefit access for ${employee.name} was restored to Active.`,
+        "success",
+      );
+      showToast?.({ title: `Benefit resumed for ${employee.name}` });
+    }
+  }
+
+  function handleProfileAdjustAllocation(
+    employee: EmployeeRecord,
+    nextSessions: number,
+  ) {
+    setAllocationOverrides((prev) => ({
+      ...prev,
+      [employee.id]: nextSessions,
+    }));
+    appendTimelineEvent(
+      employee.id,
+      "Allocation Updated",
+      `Covered annual sessions updated to ${nextSessions} sessions.`,
+      "success",
+    );
+    showToast?.({
+      title: `Updated annual allocation to ${nextSessions} sessions`,
+    });
+  }
+
+  function handleProfileToggleAutoRenew(
+    employee: EmployeeRecord,
+    nextAutoRenew: boolean,
+  ) {
+    setAutoRenewOverrides((prev) => ({
+      ...prev,
+      [employee.id]: nextAutoRenew,
+    }));
+    appendTimelineEvent(
+      employee.id,
+      nextAutoRenew ? "Auto-Renew Enabled" : "Auto-Renew Disabled",
+      nextAutoRenew
+        ? "Annual renewal will occur automatically on the renewal date."
+        : "Automatic annual renewal was turned off by HR administration.",
+      "info",
+    );
+    showToast?.({
+      title: `Auto-renew ${nextAutoRenew ? "enabled" : "disabled"} for ${employee.name}`,
+    });
+  }
+
+  const activeProfileEmployee = useMemo(
+    () =>
+      activeProfileEmployeeId
+        ? allEmployees.find((row) => row.id === activeProfileEmployeeId) ?? null
+        : null,
+    [allEmployees, activeProfileEmployeeId],
+  );
+
+  const activeProfileDetails = useMemo(() => {
+    if (!activeProfileEmployee) return null;
+    const base = resolveEmployeeProfile(activeProfileEmployee, profilesById);
+    const autoRenewOverride = autoRenewOverrides[activeProfileEmployee.id];
+    const extraTimeline = extraTimelineById[activeProfileEmployee.id];
+    return {
+      ...base,
+      autoRenew: autoRenewOverride ?? base.autoRenew,
+      timeline: extraTimeline ? [...base.timeline, ...extraTimeline] : base.timeline,
+    };
+  }, [
+    activeProfileEmployee,
+    profilesById,
+    autoRenewOverrides,
+    extraTimelineById,
+  ]);
 
   const denominator =
     query.trim() || hasActiveFilter
@@ -445,6 +603,7 @@ export function EmployeeList({
         getRowKey={(row) => row.id}
         getRowLabel={(row) => row.name}
         renderCell={renderEmployeeCell}
+        onRowClick={(row) => setActiveProfileEmployeeId(row.id)}
         selectable
         selectedKeys={selectedKeys}
         onSelectionChange={setSelectedKeys}
@@ -453,13 +612,23 @@ export function EmployeeList({
           <IconAction
             icon="three-dot"
             size="lg"
-            aria-label={`More actions for ${row.name}`}
+            aria-label={`View profile for ${row.name}`}
+            onClick={() => setActiveProfileEmployeeId(row.id)}
           />
         )}
         pageSize={PAGE_SIZE}
         totalCount={denominator}
         entityLabel="Employees"
         emptySummary="No matching employees"
+      />
+
+      <EmployeeProfileModal
+        employee={activeProfileEmployee}
+        profile={activeProfileDetails}
+        onClose={() => setActiveProfileEmployeeId(null)}
+        onChangeStatus={handleProfileStatusChange}
+        onAdjustAllocation={handleProfileAdjustAllocation}
+        onToggleAutoRenew={handleProfileToggleAutoRenew}
       />
 
       <EmployeeFilterModal

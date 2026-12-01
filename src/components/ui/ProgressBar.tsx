@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./ProgressBar.module.css";
 
 export type ProgressBarVariant = "bar" | "circles";
+export type ProgressBarTrackTone = "default" | "muted";
 
 const CIRCLE_STEP_PX = 10.5;
 const MIN_GAP_PX = 2.5;
@@ -13,6 +14,7 @@ type ProgressBarProps = {
   value: number;
   max?: number;
   variant?: ProgressBarVariant;
+  trackTone?: ProgressBarTrackTone;
   steps?: number;
   className?: string;
 };
@@ -23,6 +25,7 @@ export function ProgressBar({
   value,
   max = 100,
   variant = "bar",
+  trackTone = "default",
   steps,
   className = "",
 }: ProgressBarProps) {
@@ -86,6 +89,7 @@ export function ProgressBar({
   return (
     <progress
       className={`${styles.progress} ${className}`}
+      data-track-tone={trackTone === "muted" ? "muted" : undefined}
       aria-label={label}
       value={clamped}
       max={safeMax}

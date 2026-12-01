@@ -102,6 +102,10 @@
   --stroke-m: 1.25px;
   --stroke-l: 1.5px;
   --stroke-xl: 2px;
+  --stroke-2xl: 4px;
+  --stroke-3xl: 6px;
+  --stroke-4xl: 8px;
+  --stroke-5xl: 12px;
   --space-0px: 0px;
   --space-2px: 2px;
   --space-4px: 4px;

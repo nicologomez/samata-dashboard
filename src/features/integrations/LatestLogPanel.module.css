@@ -3,11 +3,15 @@
   flex-direction: column;
   gap: var(--space-lg);
   min-width: 0;
+  height: 100%;
+  min-height: 0;
 }
 
 .card {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
   border-color: var(--border-subtle);
 }
@@ -17,6 +21,7 @@
   flex-direction: column;
   gap: var(--space-xl);
   padding: var(--space-3xl);
+  flex: none;
 }
 
 .panelTitle {
@@ -55,16 +60,21 @@
   gap: var(--space-sm);
 }
 
-.successIcon {
-  color: var(--icon-success);
+.statusIcon {
   flex-shrink: 0;
   margin-top: var(--space-xxs);
 }
 
-.warningIcon {
+.statusBox[data-tone="success"] .statusIcon {
+  color: var(--icon-success);
+}
+
+.statusBox[data-tone="warning"] .statusIcon {
   color: var(--icon-warning);
-  flex-shrink: 0;
-  margin-top: var(--space-xxs);
+}
+
+.statusBox[data-tone="error"] .statusIcon {
+  color: var(--icon-error);
 }
 
 .statusText {
@@ -77,6 +87,8 @@
 .detailsDock {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   border-top: var(--stroke-sm) solid var(--border-default);
   background: var(--bg-primary);
 }
@@ -88,6 +100,7 @@
   padding: var(--space-lg) var(--space-3xl);
   background: var(--bg-primary-brand);
   border-bottom: var(--stroke-sm) solid var(--border-default);
+  flex: none;
 }
 
 .detailsCol {
@@ -97,9 +110,25 @@
 .deltaList {
   display: flex;
   flex-direction: column;
-  max-height: 215px;
+  flex: 1 1 0;
+  min-height: 0;
   overflow-y: auto;
   padding: var(--space-lg) var(--space-3xl);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-200) transparent;
+}
+
+.deltaList::-webkit-scrollbar {
+  width: 5px;
+}
+
+.deltaList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.deltaList::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
 }
 
 .deltaRow {
@@ -136,4 +165,11 @@
 .emptyDeltas {
   padding-block: var(--space-xl);
   color: var(--text-secondary);
+}
+
+@media (max-width: 1280px) {
+  .deltaList {
+    flex: 0 0 auto;
+    max-height: 220px;
+  }
 }

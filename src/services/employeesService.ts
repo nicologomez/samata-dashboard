@@ -2,7 +2,10 @@ import { employerEmployeesFixture } from "@/data/employerEmployees";
 import type {
   AddEmployeeFormOptions,
   EmployeeDirectoryFilter,
+  EmployeeProfileDetails,
   EmployeeRecord,
+  EmployeeStatus,
+  EmployeeTimelineEvent,
   EmployerEmployeesData,
 } from "@/types/employerEmployees";
 
@@ -177,4 +180,139 @@ export async function getEmployerEmployees(): Promise<EmployerEmployeesData> {
 /** Form dropdown options for AddEmployeeDialog (employment types, locations, benefit access). */
 export async function getAddEmployeeOptions(): Promise<AddEmployeeFormOptions> {
   return structuredClone(employerEmployeesFixture.addEmployeeOptions);
+}
+
+const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "2-digit",
+  year: "numeric",
+});
+
+const STATUS_NOTE_BY_STATUS: Record<EmployeeStatus, string> = {
+  active: "Eligible for care use",
+  pending: "Awaiting activation",
+  paused: "Access temporarily suspended",
+  "grace-period": "Coverage ending soon",
+  deactivated: "Access revoked by HR",
+};
+
+/** Derives a human-readable Benefit Start Date (explicit or 1 year prior to renewal). */
+export function resolveEmployeeStartDate(employee: EmployeeRecord): string | undefined {
+  if (employee.benefitStartDate) return employee.benefitStartDate;
+  if (!employee.renewalDate) return undefined;
+  const parsed = Date.parse(employee.renewalDate);
+  if (Number.isNaN(parsed)) return undefined;
+  const start = new Date(parsed);
+  start.setFullYear(start.getFullYear() - 1);
+  return DATE_FORMATTER.format(start);
+}
+
+/** Deterministic Employee Profile contract resolver backed by seeded profiles + algorithmic fallbacks for all directory records. */
+export function resolveEmployeeProfile(
+  employee: EmployeeRecord,
+  profilesById: Readonly<Record<string, EmployeeProfileDetails>> = employerEmployeesFixture.profilesById,
+): EmployeeProfileDetails {
+  const seeded = profilesById[employee.id];
+  const derivedStart = resolveEmployeeStartDate(employee);
+  const defaultStatusNote =
+    derivedStart && employee.status === "active"
+      ? `Since ${derivedStart}`
+      : STATUS_NOTE_BY_STATUS[employee.status];
+
+  if (seeded) {
+    return {
+      ...seeded,
+      avatarSrc: employee.avatarSrc ?? seeded.avatarSrc,
+      statusNote:
+        employee.status === "active"
+          ? derivedStart
+            ? `Since ${derivedStart}`
+            : seeded.statusNote
+          : STATUS_NOTE_BY_STATUS[employee.status],
+    };
+  }
+
+  const firstName = employee.name.trim().split(/\s+/)[0] || employee.name;
+  const missingFields: string[] = [];
+  if (!employee.employment) missingFields.push("employment type");
+  if (!employee.location) missingFields.push("location");
+
+  const timeline: EmployeeTimelineEvent[] = [
+    {
+      id: `${employee.id}-added`,
+      timestamp: derivedStart ? `${derivedStart}, 09:00 AM` : "Recently added",
+      title: "Profile Added",
+      description: `${firstName} was added to the ${employerEmployeesFixture.companyName} benefit roster.`,
+      tone: "success",
+    },
+  ];
+
+  if (missingFields.length > 0) {
+    timeline.push({
+      id: `${employee.id}-missing`,
+      timestamp: "Action Required",
+      title: `${!employee.employment ? "Employment Type" : "Location"} Missing`,
+      description: `Missing ${missingFields.join(" and ")} needs HR confirmation to finalize benefit eligibility.`,
+      tone: "warning",
+    });
+  }
+
+  if (employee.status === "pending") {
+    timeline.push({
+      id: `${employee.id}-pending`,
+      timestamp: "Awaiting Onboarding",
+      title: "Activation Pending",
+      description: `${firstName} has been invited and is pending benefit activation.`,
+      tone: "info",
+    });
+  } else {
+    timeline.push({
+      id: `${employee.id}-activated`,
+      timestamp: derivedStart ? `${derivedStart}, 09:15 AM` : "Activated",
+      title: "Benefit Activated",
+      description: `${firstName} received benefit access${
+        employee.annualSessions !== undefined
+          ? ` with ${employee.annualSessions} annual sessions.`
+          : "."
+      }`,
+      tone: "success",
+    });
+  }
+
+  if (employee.status === "paused") {
+    timeline.push({
+      id: `${employee.id}-paused`,
+      timestamp: "Current Status",
+      title: "Benefit Paused",
+      description: `Access was temporarily paused by workspace HR administration.`,
+      tone: "warning",
+    });
+  } else if (employee.status === "deactivated") {
+    timeline.push({
+      id: `${employee.id}-deactivated`,
+      timestamp: "Current Status",
+      title: "Benefit Deactivated",
+      description: `Benefit eligibility was deactivated for this directory record.`,
+      tone: "warning",
+    });
+  } else if (employee.renewalDate && employee.status === "active") {
+    timeline.push({
+      id: `${employee.id}-renewal`,
+      timestamp: `${employee.renewalDate}, 12:00 AM`,
+      title: "Renewal Scheduled",
+      description: `Benefit access is scheduled to renew with ${employee.annualSessions ?? 0} annual sessions.`,
+      tone: "info",
+    });
+  }
+
+  return {
+    employeeId: employee.id,
+    avatarSrc: employee.avatarSrc,
+    about: `${employee.name} is part of ${employerEmployeesFixture.companyName}${
+      employee.location ? ` in ${employee.location}` : ""
+    }${employee.employment ? ` (${employee.employment})` : ""}.`,
+    statusNote: defaultStatusNote,
+    autoRenew: employee.status === "active",
+    timeline,
+  };
 }

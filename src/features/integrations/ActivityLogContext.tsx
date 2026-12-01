@@ -11,13 +11,20 @@ import type {
   ActivityLogFilter,
   IntegrationLogEntry,
 } from "@/types/employerIntegrations";
+import {
+  getActivityLogById,
+  getActivityLogsByCategory,
+  getLatestActivityLog,
+} from "@/services/integrationsService";
 
 type ActivityLogContextValue = {
   activeFilter: ActivityLogFilter;
   filteredLogs: readonly IntegrationLogEntry[];
-  selectedLog: IntegrationLogEntry;
+  latestLog: IntegrationLogEntry | null;
+  inspectedLog: IntegrationLogEntry | null;
   setActiveFilter: (filter: ActivityLogFilter) => void;
-  setSelectedLogId: (logId: string) => void;
+  openLogDetails: (logId: string) => void;
+  closeLogDetails: () => void;
 };
 
 const ActivityLogContext = createContext<ActivityLogContextValue | null>(null);
@@ -29,41 +36,35 @@ export function ActivityLogProvider({
   logs: readonly IntegrationLogEntry[];
   children: ReactNode;
 }) {
-  const [activeFilter, setActiveFilterState] =
-    useState<ActivityLogFilter>("hris");
-  const [selectedLogId, setSelectedLogId] = useState<string>(
-    logs[0]?.id ?? "",
-  );
+  const [activeFilter, setActiveFilter] = useState<ActivityLogFilter>("hris");
+  const [inspectedLogId, setInspectedLogId] = useState<string | null>(null);
 
   const filteredLogs = useMemo(
-    () => logs.filter((entry) => entry.category === activeFilter),
+    () => getActivityLogsByCategory(logs, activeFilter),
     [logs, activeFilter],
   );
 
-  const selectedLog = useMemo(() => {
-    const directMatch = logs.find((entry) => entry.id === selectedLogId);
-    if (directMatch && directMatch.category === activeFilter) {
-      return directMatch;
-    }
-    return filteredLogs[0] ?? logs[0];
-  }, [logs, filteredLogs, selectedLogId, activeFilter]);
+  /** Latest Log right rail stays pinned to the latest HRIS Sync event and never mutates on row clicks. */
+  const latestLog = useMemo(
+    () => getLatestActivityLog(logs, "hris"),
+    [logs],
+  );
 
-  function setActiveFilter(nextFilter: ActivityLogFilter) {
-    setActiveFilterState(nextFilter);
-    const firstInCategory = logs.find((entry) => entry.category === nextFilter);
-    if (firstInCategory) {
-      setSelectedLogId(firstInCategory.id);
-    }
-  }
+  const inspectedLog = useMemo(
+    () => getActivityLogById(logs, inspectedLogId),
+    [logs, inspectedLogId],
+  );
 
   return (
     <ActivityLogContext.Provider
       value={{
         activeFilter,
         filteredLogs,
-        selectedLog,
+        latestLog,
+        inspectedLog,
         setActiveFilter,
-        setSelectedLogId,
+        openLogDetails: (logId) => setInspectedLogId(logId),
+        closeLogDetails: () => setInspectedLogId(null),
       }}
     >
       {children}
@@ -77,4 +78,8 @@ export function useActivityLog(): ActivityLogContextValue {
     throw new Error("useActivityLog must be used inside ActivityLogProvider");
   }
   return ctx;
+}
+
+export function useOptionalActivityLog(): ActivityLogContextValue | null {
+  return useContext(ActivityLogContext);
 }

@@ -1,11 +1,17 @@
 .section {
+  --activity-header-height: 38px;
+  --activity-row-height: 54px;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   min-width: 0;
+  height: 100%;
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-color: var(--border-subtle);
 }
@@ -16,6 +22,7 @@
   justify-content: space-between;
   gap: var(--space-md);
   padding: var(--space-2xl) var(--space-4xl);
+  flex: none;
 }
 
 .filters {
@@ -28,6 +35,35 @@
 .tableScroll {
   width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-200) transparent;
+}
+
+.tableScroll::-webkit-scrollbar,
+.tbodyScroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.tableScroll::-webkit-scrollbar-track,
+.tbodyScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tableScroll::-webkit-scrollbar-thumb,
+.tbodyScroll::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+}
+
+.tbodyScroll {
+  width: 100%;
+  height: calc(5.5 * var(--activity-row-height));
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-200) transparent;
 }
 
 .table {
@@ -50,6 +86,7 @@
 }
 
 .headerRow {
+  height: var(--activity-header-height);
   background: var(--bg-primary-brand);
   border-top: var(--stroke-sm) solid var(--border-subtle);
   border-bottom: var(--stroke-sm) solid var(--border-subtle);
@@ -72,7 +109,7 @@
 }
 
 .bodyRow {
-  min-height: 54px;
+  height: var(--activity-row-height);
   border-bottom: var(--stroke-sm) solid var(--border-subtle);
   cursor: pointer;
   transition: background-color 120ms ease;
@@ -84,10 +121,6 @@
 
 .bodyRow:hover {
   background: var(--bg-primary-brand);
-}
-
-.bodyRow[data-selected="true"] {
-  background: var(--color-gray-50);
 }
 
 .td {

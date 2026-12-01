@@ -1,39 +1,36 @@
 "use client";
 
-import type {
-  ActivityLogFilter,
-  IntegrationLogEntry,
-} from "@/types/employerIntegrations";
+import type { IntegrationLogEntry } from "@/types/employerIntegrations";
+import {
+  ACTIVITY_LOG_FILTERS,
+  getActivityLogsByCategory,
+} from "@/services/integrationsService";
 import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { IconAction } from "@/components/ui/IconAction";
 import { Pill } from "@/components/ui/Pill";
 import { useActivityLog } from "./ActivityLogContext";
+import { SyncLogDetailsModal } from "./SyncLogDetailsModal";
 import styles from "./ActivityLogSection.module.css";
-
-const filters: readonly { id: ActivityLogFilter; label: string }[] = [
-  { id: "hris", label: "HRIS Sync" },
-  { id: "sso", label: "SSO Activity" },
-  { id: "api", label: "API Events" },
-];
 
 type Props = {
   logs?: readonly IntegrationLogEntry[];
 };
 
-/** Filterable integration activity log table linked to Latest Log detail preview. */
+/** Filterable 5.5-row scrollable integration activity log table with Sync Log Details modal. */
 export function ActivityLogSection({ logs: propLogs }: Props) {
   const {
     activeFilter,
     filteredLogs,
-    selectedLog,
+    inspectedLog,
     setActiveFilter,
-    setSelectedLogId,
+    openLogDetails,
+    closeLogDetails,
   } = useActivityLog();
 
   const rows = propLogs
-    ? propLogs.filter((entry) => entry.category === activeFilter)
+    ? getActivityLogsByCategory(propLogs, activeFilter)
     : filteredLogs;
 
   return (
@@ -51,7 +48,7 @@ export function ActivityLogSection({ logs: propLogs }: Props) {
       <Card surface="default" padding="none" elevation="xs" className={styles.card}>
         <div className={styles.toolbar}>
           <div className={styles.filters} role="group" aria-label="Log stream">
-            {filters.map((filter) => (
+            {ACTIVITY_LOG_FILTERS.map((filter) => (
               <Button
                 key={filter.id}
                 variant="pills"
@@ -67,7 +64,7 @@ export function ActivityLogSection({ logs: propLogs }: Props) {
 
           <IconAction
             icon="three-dot"
-            size="sm"
+            size="md"
             aria-label="Activity log actions"
           />
         </div>
@@ -116,16 +113,14 @@ export function ActivityLogSection({ logs: propLogs }: Props) {
               />
             </div>
 
-            <div className={styles.tbody} role="rowgroup">
-              {rows.map((row) => {
-                const isSelected = row.id === selectedLog?.id;
-                return (
+            <div className={styles.tbodyScroll}>
+              <div className={styles.tbody} role="rowgroup">
+                {rows.map((row) => (
                   <div
                     key={row.id}
                     role="row"
-                    data-selected={isSelected ? "true" : "false"}
                     className={styles.bodyRow}
-                    onClick={() => setSelectedLogId(row.id)}
+                    onClick={() => openLogDetails(row.id)}
                   >
                     <div
                       className={`${styles.td} type-paragraph-small`}
@@ -163,21 +158,23 @@ export function ActivityLogSection({ logs: propLogs }: Props) {
                     <div className={styles.actionCell} role="cell">
                       <IconAction
                         icon="chevron-right"
-                        size="sm"
+                        size="md"
                         aria-label={`Inspect ${row.dateLabel} ${row.timeLabel} log`}
                         onClick={(event) => {
                           event.stopPropagation();
-                          setSelectedLogId(row.id);
+                          openLogDetails(row.id);
                         }}
                       />
                     </div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </Card>
+
+      <SyncLogDetailsModal log={inspectedLog} onClose={closeLogDetails} />
     </section>
   );
 }

@@ -114,9 +114,94 @@
   color: var(--icon-success);
 }
 
+.customApiWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  width: 100%;
+  min-width: 0;
+}
+
+.customApiHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xl);
+  flex-wrap: wrap;
+}
+
+.customApiTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.customApiHeading {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.customApiSubtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.apiKeyCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: var(--space-3xl);
+  border-radius: var(--radius-2xl);
+  border-color: var(--border-subtle);
+}
+
+.apiKeyLabel {
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.apiKeyRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  width: 100%;
+}
+
+.apiKeyFieldWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.apiKeyFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  width: 100%;
+}
+
+.apiKeyCreated {
+  color: var(--text-tertiary);
+}
+
+.customResourcesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+  width: 100%;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .customResourcesGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

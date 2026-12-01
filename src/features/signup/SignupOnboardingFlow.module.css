@@ -1,0 +1,291 @@
+.workspace {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: var(--space-1440px);
+  margin-inline: auto;
+  padding: 0 var(--space-5xl);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.heroSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xl) 0 76px;
+  min-height: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stage[data-expanded="true"] .heroSection {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+  pointer-events: none;
+}
+
+.heroMain {
+  width: 100%;
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5xl);
+}
+
+.heroHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  text-align: center;
+  max-width: var(--space-768px);
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--color-gray-950);
+}
+
+.heroAccent {
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-aqua-900);
+}
+
+.heroSubtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.pathGrid {
+  width: 100%;
+  max-width: 1216px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3xl);
+  align-items: stretch;
+}
+
+.scrollArea {
+  margin-top: 0;
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.pendingNotice {
+  margin: 0;
+  padding: var(--space-sm) var(--space-2xl);
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  border: var(--stroke-sm) solid var(--border-hover);
+  color: var(--text-brand-dark);
+  box-shadow: var(--effect-shadows-shadow-xs);
+}
+
+.scrollCue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  border: 0;
+  background: transparent;
+  color: var(--color-aqua-950);
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.scrollCue:focus-visible {
+  outline: none;
+  box-shadow: var(--effect-focus-ring);
+}
+
+.scrollCueIcon {
+  color: var(--icon-primary);
+}
+
+/* Viewport-stretched rounded-4xl onboarding drawer with clean 300ms slide-up */
+.sheet {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-5xl);
+  bottom: var(--space-4xl);
+  left: var(--space-5xl);
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: var(--radius-4xl);
+  outline: var(--stroke-5xl) solid var(--white-50);
+  outline-offset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--bg-primary) 0%,
+    var(--color-aqua-50) 100%
+  );
+  box-shadow: var(--effect-shadows-shadow-3xl);
+  overflow-x: hidden;
+  overflow-y: auto;
+  will-change: transform;
+  transform: translate3d(0, calc(100% - 28px), 0);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stage[data-expanded="true"] .sheet {
+  transform: translate3d(0, 0, 0);
+}
+
+.sheetHandleArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
+  z-index: 3;
+  display: flex;
+}
+
+.sheetHandleButton {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--space-2xl);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+}
+
+.sheetHandleButton:focus-visible {
+  outline: none;
+  box-shadow: var(--effect-focus-ring);
+}
+
+.sheetHandle {
+  display: block;
+  width: 130px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+}
+
+.sheetBody {
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-5xl);
+  padding: var(--space-4xl) var(--space-5xl);
+  opacity: 0;
+  transition: opacity 220ms ease-out 60ms;
+}
+
+.stage[data-expanded="true"] .sheetBody {
+  opacity: 1;
+}
+
+.mainPane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1280px) {
+  .stage {
+    padding: 0 var(--space-4xl);
+  }
+
+  .pathGrid {
+    gap: var(--space-2xl);
+  }
+
+  .sheet {
+    right: var(--space-4xl);
+    left: var(--space-4xl);
+  }
+
+  .sheetBody {
+    gap: var(--space-4xl);
+    padding: var(--space-3xl) var(--space-4xl);
+  }
+}
+
+@media (max-width: 1024px) {
+  .pathGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sheetBody {
+    flex-direction: column;
+    gap: var(--space-3xl);
+  }
+}
+
+@media (max-width: 600px) {
+  .workspace {
+    overflow-y: auto;
+  }
+
+  .stage {
+    padding: 0 var(--space-2xl);
+  }
+
+  .heroSection {
+    padding: var(--space-2xl) 0 80px;
+  }
+
+  .heroMain {
+    gap: var(--space-3xl);
+  }
+
+  .pathGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .sheet {
+    position: fixed;
+    top: 72px;
+    right: var(--space-2xl);
+    left: var(--space-2xl);
+    bottom: var(--space-2xl);
+    border-radius: var(--radius-3xl);
+    outline-width: var(--stroke-4xl);
+  }
+
+  .sheetBody {
+    padding: var(--space-3xl) var(--space-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSection,
+  .sheet,
+  .sheetBody {
+    transition: none;
+  }
+}

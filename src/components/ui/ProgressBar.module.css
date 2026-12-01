@@ -17,6 +17,14 @@
     border-radius: var(--radius-full);
   }
 
+  .progress[data-track-tone="muted"] {
+    background: var(--color-gray-200);
+  }
+
+  .progress[data-track-tone="muted"]::-webkit-progress-bar {
+    background: var(--color-gray-200);
+  }
+
   .progress::-webkit-progress-value {
     border: 0;
     background: var(--gradient-blue-600-500-600);

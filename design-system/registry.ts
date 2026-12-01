@@ -103,9 +103,9 @@ export const tabSpecs: readonly TabSpec[] = [
         path: "src/styles/tokens.css",
         scope: "Universal (All Portals)",
         summary:
-          "Fixed pixel stops, semantic padding/gap scale (--space-none to --space-12xl), border radii, and stroke widths.",
+          "Fixed pixel stops, semantic padding/gap scale (--space-none to --space-12xl), border radii (--radius-none to --radius-full), and stroke widths (--stroke-xs 0.5px through --stroke-5xl 12px).",
         whenToUse:
-          "Bind all layout gaps, paddings, corners, and divider thicknesses to these tokens.",
+          "Bind all layout gaps, paddings, corners, and inner/outer stroke weights to these tokens.",
       },
       {
         id: "f-effects",
@@ -125,7 +125,7 @@ export const tabSpecs: readonly TabSpec[] = [
         path: "src/components/ui/Icon.tsx + public/icons/",
         scope: "Universal (All Portals)",
         summary:
-          "All 69 registered SVGs (mask-rendered + two-tone graphic & moving/animated loading icons) scaling cleanly from 8px to 46px.",
+          "All 88 registered SVGs (mask-rendered + two-tone graphic & moving/animated loading icons) scaling cleanly from 8px to 64px.",
         whenToUse:
           "Reuse registered icons or register an existing SVG from public/icons/ before exporting new assets.",
       },
@@ -398,6 +398,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Use in compact 3-up Quick Actions grids inside drawers and detail sheets such as Total Employees.",
       },
       {
+        id: "p-tilebuttonsbig",
+        label: "TileButtonsBig",
+        atomic: "Atom",
+        path: "src/components/ui/TileButtonsBig.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Figma large 64px-illustrated role/choice tile (node 1834:137100) supporting vector artwork, icon or custom media slot, Heading/H6 title, Paragraph/Medium subtitle, and Default/Hover/Focused/Pressed/Disabled states.",
+        whenToUse: "Use for primary path or persona selection grids such as Create Account path cards.",
+      },
+      {
         id: "p-toggle",
         label: "Toggle",
         atomic: "Atom",
@@ -448,6 +457,15 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Adaptable vertical gradient BarChart with optional background track bars, auto or custom Y-axis ticks & formatters, configurable X/Y axis and gridline toggles, size/gap presets, and responsive column count.",
         whenToUse: "Single source of truth for all column charts across SpendTrendSection (/billing) and SessionUtilization (/analytics).",
+      },
+      {
+        id: "m-compliancebanner",
+        label: "ComplianceBanner",
+        atomic: "Molecule",
+        path: "src/components/patterns/ComplianceBanner.tsx",
+        scope: "Universal (All Portals)",
+        summary: "HIPAA & privacy assurance banner card with --bg-info surface, lock icon header, customizable copy per view (Aggregated Dashboard vs. Employee Profile), hipaa-clover illustration, and ActionBanner-style Learn More -> link to /privacy-safeguards.",
+        whenToUse: "Render at the bottom of BenefitMetricModal, EmployeeProfileModal, or any portal detail sheet/screen displaying restricted employer/clinical boundaries.",
       },
       {
         id: "m-datatable",
@@ -620,12 +638,12 @@ export const tabSpecs: readonly TabSpec[] = [
       },
       {
         id: "o-employeelist",
-        label: "EmployeeList",
-        atomic: "Organism",
-        path: "src/features/employees/EmployeeList.tsx",
+        label: "EmployeeList & EmployeeProfileModal",
+        atomic: "Organisms",
+        path: "src/features/employees/EmployeeList.tsx + EmployeeProfileModal.tsx",
         scope: "Employer-Exclusive",
-        summary: "Toolbar (SearchInput + Filter + Add Employee) driving DataTable with Avatar cells, italic fallbacks, and Pill status map.",
-        whenToUse: "Primary directory table for /employees.",
+        summary: "Interactive employee directory table (Search, RangeSlider/Calendar filter, contextual batch actions, clickable rows) paired with EmployeeProfileModal right-sheet (identity card, KPI cards, Benefit Timeline, Quick Actions, and ComplianceBanner).",
+        whenToUse: "Primary employee directory and per-employee administrative profile drawer for /employees.",
       },
       {
         id: "o-homewidgets",
@@ -693,6 +711,17 @@ export const tabSpecs: readonly TabSpec[] = [
           "Powers /login for all portal roles (employer, employee, therapist, group_practice_manager, admin) with server-resolved routing.",
       },
       {
+        id: "o-signup",
+        label: "Universal Signup (Onboarding Flow)",
+        atomic: "Organism",
+        path: "src/features/signup/*",
+        scope: "Universal (All Portals)",
+        summary:
+          "SignupNav, SignupOnboardingFlow (4-card TileButtonsBig path chooser + sliding onboarding drawer), OnboardingSidebar (6-step rail), and EmployerCompanyStep (Step 1 of 6).",
+        whenToUse:
+          "Powers /signup across employer, employee, therapist, and group practice onboarding journeys.",
+      },
+      {
         id: "o-inbox",
         label: "Inbox Suite (InboxFeed)",
         atomic: "Organism",
@@ -710,11 +739,11 @@ export const tabSpecs: readonly TabSpec[] = [
     items: [
       {
         id: "t-built",
-        label: "Built Views (/login + Employer)",
+        label: "Built Views (/login, /signup + Employer)",
         atomic: "Templates",
         path: "src/views/auth/* + src/views/employer/*",
         scope: "Universal (All Portals)",
-        summary: "Universal /login template (LoginView) plus all 8 Employer views shipped: Dashboard, Analytics, Employees, Integrations, Billing, Support, Settings, and Inbox owning outer grids and >=1921px centering.",
+        summary: "Universal /login (LoginView) and /signup (SignupView) templates plus all 8 Employer views shipped: Dashboard, Analytics, Employees, Integrations, Billing, Support, Settings, and Inbox owning outer grids and >=1921px centering.",
         whenToUse: "Keep grid spans and responsive media queries here — never inside feature modules.",
       },
       {
@@ -996,6 +1025,10 @@ export const strokeTokens = [
   { token: "--stroke-m", px: "1.25px" },
   { token: "--stroke-l", px: "1.5px" },
   { token: "--stroke-xl", px: "2px" },
+  { token: "--stroke-2xl", px: "4px" },
+  { token: "--stroke-3xl", px: "6px" },
+  { token: "--stroke-4xl", px: "8px" },
+  { token: "--stroke-5xl", px: "12px" },
 ] as const;
 
 export const gradientTokens = [

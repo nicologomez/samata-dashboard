@@ -40,7 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local study & architecture guides
-README-ARCHITECTURE.md
-README-CODE-FLUENCY.md
-tutorials/
+# local guides
+local-guides/

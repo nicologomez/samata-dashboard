@@ -122,26 +122,31 @@ export const employerEmployeesFixture: EmployerEmployeesData = {
       id: "emp-kiley",
       name: "Kiley Nicholson",
       email: "kiley@trilumenai.com",
+      avatarSrc: "/images/settings/avatar-aisha.png",
       employment: "Full-time",
       annualSessions: 12,
       location: "Austin, TX",
       status: "active",
+      benefitStartDate: "Dec 12, 2025",
       renewalDate: "Dec 12, 2026",
     },
     {
       id: "emp-jayson",
       name: "Jayson Runolfsson",
       email: "jayson@trilumenai.com",
-      employment: "Contract",
-      annualSessions: 3,
+      avatarSrc: "/images/settings/avatar-lucas.png",
+      employment: "Full-time",
+      annualSessions: 12,
       location: "Chicago, IL",
       status: "active",
+      benefitStartDate: "Jan 21, 2026",
       renewalDate: "Jan 21, 2027",
     },
     {
       id: "emp-antonietta",
       name: "Antonietta Quitzon",
       email: "antonietta@trilumenai.com",
+      avatarSrc: "/images/settings/avatar-priya.png",
       location: "Atlanta, GA",
       status: "pending",
     },
@@ -386,6 +391,134 @@ export const employerEmployeesFixture: EmployerEmployeesData = {
         { id: "map-3", sourceColumn: "email_col", targetField: "email" },
         { id: "map-4", sourceColumn: "employ_col", targetField: "employment" },
         { id: "map-5", sourceColumn: "work_col", targetField: "location" },
+      ],
+    },
+  },
+  profilesById: {
+    "emp-kiley": {
+      employeeId: "emp-kiley",
+      avatarSrc: "/images/settings/avatar-aisha.png",
+      about:
+        "I’m Kiley Nicholson, Product Operations Lead at TrilumenAI in Austin. Outside of cross-functional planning sprints, I love morning trail runs around Lady Bird Lake and mentoring early-career PMs.",
+      statusNote: "Since Dec 12, 2025",
+      autoRenew: true,
+      timeline: [
+        {
+          id: "kiley-tl-1",
+          timestamp: "Dec 10, 2025, 08:30 AM",
+          title: "Profile Added",
+          description:
+            "Kiley was added to the benefit roster through BambooHR auto-sync.",
+          tone: "success",
+        },
+        {
+          id: "kiley-tl-2",
+          timestamp: "Dec 12, 2025, 09:05 AM",
+          title: "Benefit Activated",
+          description:
+            "Kiley accepted onboarding and received active benefit access with 12 annual sessions.",
+          tone: "success",
+        },
+        {
+          id: "kiley-tl-3",
+          timestamp: "Feb 04, 2026, 02:15 PM",
+          title: "Auto-Renew Policy Enabled",
+          description:
+            "Full-time benefit tier confirmed for continuous annual renewal unless updated by HR.",
+          tone: "success",
+        },
+        {
+          id: "kiley-tl-4",
+          timestamp: "Dec 12, 2026, 12:00 AM",
+          title: "Renewal Scheduled",
+          description:
+            "Benefit access is scheduled to renew with 12 annual sessions.",
+          tone: "info",
+        },
+      ],
+    },
+    "emp-jayson": {
+      employeeId: "emp-jayson",
+      avatarSrc: "/images/settings/avatar-lucas.png",
+      about:
+        "I’m Jayson Runolfsson, working full-time at TrilumenAI Corp. When I’m not solving technical challenges, you’ll usually find me hiking trails or experimenting with new recipes in the kitchen.",
+      statusNote: "Since Jan 21, 2026",
+      autoRenew: true,
+      timeline: [
+        {
+          id: "jayson-tl-1",
+          timestamp: "Oct 21, 2025, 09:14 AM",
+          title: "Profile Added",
+          description:
+            "Jayson was added to the benefit roster through HRIS sync.",
+          tone: "success",
+        },
+        {
+          id: "jayson-tl-2",
+          timestamp: "Oct 21, 2025, 09:16 AM",
+          title: "Location Missing",
+          description:
+            "Employee location was missing, so benefit setup needed HR review.",
+          tone: "warning",
+        },
+        {
+          id: "jayson-tl-3",
+          timestamp: "Oct 21, 2025, 10:02 AM",
+          title: "Details Completed",
+          description:
+            "Chicago, IL was added and Jayson was confirmed as a full-time employee.",
+          tone: "success",
+        },
+        {
+          id: "jayson-tl-4",
+          timestamp: "Oct 21, 2025, 10:04 AM",
+          title: "Benefit Activated",
+          description:
+            "Jayson received active benefit access with 12 annual sessions.",
+          tone: "success",
+        },
+        {
+          id: "jayson-tl-5",
+          timestamp: "Jan 21, 2027, 12:00 AM",
+          title: "Renewal Scheduled",
+          description:
+            "Benefit access is scheduled to renew with 12 annual sessions.",
+          tone: "info",
+        },
+      ],
+    },
+    "emp-antonietta": {
+      employeeId: "emp-antonietta",
+      avatarSrc: "/images/settings/avatar-priya.png",
+      about:
+        "I’m Antonietta Quitzon joining TrilumenAI’s Atlanta regional operations team. Excited to get settled in with everyone and collaborate across customer programs.",
+      statusNote: "Pending benefit setup",
+      autoRenew: false,
+      timeline: [
+        {
+          id: "antonietta-tl-1",
+          timestamp: "Feb 26, 2026, 11:18 AM",
+          title: "Profile Added",
+          description:
+            "Antonietta was imported from the quarterly onboarding roster upload.",
+          tone: "success",
+        },
+        {
+          id: "antonietta-tl-2",
+          timestamp: "Feb 26, 2026, 11:20 AM",
+          title: "Employment Type Missing",
+          description:
+            "Employment type is required before annual session allocation can be assigned.",
+          tone: "warning",
+        },
+        {
+          id: "antonietta-tl-3",
+          timestamp: "Feb 26, 2026, 11:25 AM",
+          title: "Activation Pending",
+          description:
+            "Onboarding invitation is queued once HR completes missing eligibility details.",
+          tone: "info",
+        },
       ],
     },
   },

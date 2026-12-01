@@ -138,6 +138,10 @@
     transition: background 120ms ease;
   }
 
+  .bodyRow[data-clickable="true"] {
+    cursor: pointer;
+  }
+
   .bodyRow:hover {
     background: var(--bg-primary-brand);
   }

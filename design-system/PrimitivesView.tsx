@@ -35,6 +35,7 @@ import { Switcher } from "@/components/ui/Switcher";
 import { TabButton } from "@/components/ui/TabButton";
 import { TileButton } from "@/components/ui/TileButton";
 import { TileButtonVertical } from "@/components/ui/TileButtonVertical";
+import { TileButtonsBig } from "@/components/ui/TileButtonsBig";
 import { Toggle } from "@/components/ui/Toggle";
 import styles from "./DesignSystemHub.module.css";
 
@@ -1631,6 +1632,51 @@ export function PrimitivesView({ itemId }: Props) {
                 showSubtitle={tileSub}
                 title={`State: ${st}`}
                 subtitle="Subtitle"
+                state={st}
+                onClick={() => {}}
+              />
+            ))}
+          </div>
+        </div>
+      );
+
+    case "p-tilebuttonsbig":
+      return (
+        <div className={styles.stage}>
+          <div className={styles.docHeaderTop}>
+            <h3 className="type-heading-h6">TileButtonsBig (1834:137100)</h3>
+            <div className={styles.flexWrap}>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={tileIcon}
+                  onChange={(e) => setTileIcon(e.target.checked)}
+                  label="Toggle icon"
+                />
+                <span className="type-paragraph-xsmall">showIcon</span>
+              </label>
+              <label className={styles.toggleRow}>
+                <Checkbox
+                  size="sm"
+                  checked={tileSub}
+                  onChange={(e) => setTileSub(e.target.checked)}
+                  label="Toggle subtitle"
+                />
+                <span className="type-paragraph-xsmall">showSubtitle</span>
+              </label>
+            </div>
+          </div>
+          <div className={styles.gridCards}>
+            {(
+              ["default", "hover", "focused", "pressed", "disabled"] as const
+            ).map((st) => (
+              <TileButtonsBig
+                key={st}
+                artworkSrc="/icons/Flower-2.svg"
+                showIcon={tileIcon}
+                showSubtitle={tileSub}
+                title={`State: ${st}`}
+                subtitle="Offer mental health care your team can easily use."
                 state={st}
                 onClick={() => {}}
               />

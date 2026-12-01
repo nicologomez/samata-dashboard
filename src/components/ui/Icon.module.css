@@ -51,6 +51,9 @@
   .icon[data-size="46"] {
     --icon-size: 46px;
   }
+  .icon[data-size="64"] {
+    --icon-size: 64px;
+  }
 
   .icon[data-icon="home"] {
     mask-image: url("/icons/home.svg");
@@ -65,8 +68,8 @@
     -webkit-mask-image: url("/icons/inbox.svg");
   }
   .icon[data-icon="employees"] {
-    mask-image: url("/icons/employees.svg");
-    -webkit-mask-image: url("/icons/employees.svg");
+    mask-image: url("/icons/users-02.svg");
+    -webkit-mask-image: url("/icons/users-02.svg");
   }
   .icon[data-icon="face-content"] {
     mask-image: url("/icons/face-content.svg");
@@ -113,8 +116,8 @@
     -webkit-mask-image: url("/icons/chevron-up.svg");
   }
   .icon[data-icon="dot"] {
-    mask-image: url("/icons/dot.svg");
-    -webkit-mask-image: url("/icons/dot.svg");
+    mask-image: url("/icons/Dot.svg");
+    -webkit-mask-image: url("/icons/Dot.svg");
   }
   .icon[data-icon="hourglass"] {
     mask-image: url("/icons/hourglass.svg");
@@ -145,8 +148,8 @@
     -webkit-mask-image: url("/icons/search.svg");
   }
   .icon[data-icon="menu"] {
-    mask-image: url("/icons/menu.svg");
-    -webkit-mask-image: url("/icons/menu.svg");
+    mask-image: url("/icons/menu-01.svg");
+    -webkit-mask-image: url("/icons/menu-01.svg");
   }
   .icon[data-icon="close"] {
     mask-image: url("/icons/close.svg");
@@ -257,12 +260,12 @@
     -webkit-mask-image: url("/icons/Book-solid.svg");
   }
   .icon[data-icon="manager"] {
-    mask-image: url("/icons/manager.svg");
-    -webkit-mask-image: url("/icons/manager.svg");
+    mask-image: url("/icons/Manager.svg");
+    -webkit-mask-image: url("/icons/Manager.svg");
   }
   .icon[data-icon="settings-fill"] {
-    mask-image: url("/icons/settings-fill.svg");
-    -webkit-mask-image: url("/icons/settings-fill.svg");
+    mask-image: url("/icons/Settings-fill.svg");
+    -webkit-mask-image: url("/icons/Settings-fill.svg");
   }
   .icon[data-icon="circle-hollow"] {
     mask-image: url("/icons/circle-hollow.svg");
@@ -379,6 +382,42 @@
   .icon[data-icon="arrow-circle-broken-right"] {
     mask-image: url("/icons/arrow-circle-broken-right.svg");
     -webkit-mask-image: url("/icons/arrow-circle-broken-right.svg");
+  }
+  .icon[data-icon="copy-03"] {
+    mask-image: url("/icons/copy-03.svg");
+    -webkit-mask-image: url("/icons/copy-03.svg");
+  }
+  .icon[data-icon="refresh-cw-02"] {
+    mask-image: url("/icons/refresh-cw-02.svg");
+    -webkit-mask-image: url("/icons/refresh-cw-02.svg");
+  }
+  .icon[data-icon="bell-ringing-01"] {
+    mask-image: url("/icons/bell-ringing-01.svg");
+    -webkit-mask-image: url("/icons/bell-ringing-01.svg");
+  }
+  .icon[data-icon="book-closed"] {
+    mask-image: url("/icons/book-closed.svg");
+    -webkit-mask-image: url("/icons/book-closed.svg");
+  }
+  .icon[data-icon="cube-01"] {
+    mask-image: url("/icons/cube-01.svg");
+    -webkit-mask-image: url("/icons/cube-01.svg");
+  }
+  .icon[data-icon="mouse"] {
+    mask-image: url("/icons/mouse.svg");
+    -webkit-mask-image: url("/icons/mouse.svg");
+  }
+  .icon[data-icon="building-07"] {
+    mask-image: url("/icons/building-07.svg");
+    -webkit-mask-image: url("/icons/building-07.svg");
+  }
+  .icon[data-icon="briefcase-02"] {
+    mask-image: url("/icons/briefcase-02.svg");
+    -webkit-mask-image: url("/icons/briefcase-02.svg");
+  }
+  .icon[data-icon="globe-04"] {
+    mask-image: url("/icons/globe-04.svg");
+    -webkit-mask-image: url("/icons/globe-04.svg");
   }
 }
 

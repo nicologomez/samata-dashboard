@@ -30,24 +30,27 @@ export function EmployerIntegrationsView({ data }: Props) {
           </div>
         </div>
 
-        <div className={styles.connectionsRow}>
-          {data.connections.map((connection) => (
-            <IntegrationConnectionCard key={connection.id} data={connection} />
-          ))}
-        </div>
-
         <ActivityLogProvider logs={data.activityLogs}>
-          <div className={styles.splitRow}>
+          <div className={styles.connectionsRow}>
+            {data.connections.map((connection) => (
+              <IntegrationConnectionCard key={connection.id} data={connection} />
+            ))}
+          </div>
+
+          <div className={`${styles.splitRow} ${styles.activitySplitRow}`}>
             <ActivityLogSection />
-            <div className={styles.rail}>
+            <div className={`${styles.rail} ${styles.latestRail}`}>
               <LatestLogPanel />
             </div>
           </div>
-        </ActivityLogProvider>
 
-        <div className={styles.splitRow}>
-          <AvailableIntegrations items={data.availableIntegrations} />
-        </div>
+          <div className={styles.splitRow}>
+            <AvailableIntegrations
+              items={data.availableIntegrations}
+              customApi={data.customApi}
+            />
+          </div>
+        </ActivityLogProvider>
       </div>
     </div>
   );

@@ -169,7 +169,7 @@ export function FoundationsView({ itemId }: Props) {
         </div>
 
         <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-          Border Radii &amp; Strokes
+          Border Radii
         </h3>
         <div className={styles.gridAuto}>
           {radiusTokens.map((rad) => (
@@ -186,6 +186,10 @@ export function FoundationsView({ itemId }: Props) {
               <span className="type-paragraph-xsmall">{rad.px}</span>
             </div>
           ))}
+        </div>
+
+        <h3 className={`${styles.stageSubhead} type-heading-h6`}>Strokes</h3>
+        <div className={styles.gridAuto}>
           {strokeTokens.map((st) => (
             <div key={st.token} className={styles.archCard}>
               <div

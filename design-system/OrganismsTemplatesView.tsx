@@ -33,10 +33,12 @@ import { TaskList } from "@/features/dashboard/TaskList";
 import { employerBillingFixture } from "@/data/employerBilling";
 import { employerInboxFixture } from "@/data/employerInbox";
 import { loginPageFixture } from "@/data/authLogin";
+import { signupPageFixture } from "@/data/signup";
 import { employerIntegrationsFixture } from "@/data/employerIntegrations";
 import { employerSettingsFixture } from "@/data/employerSettings";
 import { employerSupportFixture } from "@/data/employerSupport";
 import { LoginForm } from "@/features/auth/LoginForm";
+import { OnboardingSidebar } from "@/features/signup/OnboardingSidebar";
 import { AccessSummary } from "@/features/employees/AccessSummary";
 import {
   AddEmployeeDialog,
@@ -566,6 +568,29 @@ export function OrganismsTemplatesView({ itemId }: Props) {
         </div>
       );
 
+    case "o-signup":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            Universal Onboarding Rail (OnboardingSidebar — 6-Step Progress Rail)
+          </h3>
+          <div className={styles.canvasLight}>
+            <OnboardingSidebar
+              flowOverline={signupPageFixture.employerSetup.flowOverline}
+              currentStep={1}
+              totalSteps={signupPageFixture.employerSetup.totalSteps}
+              stepTitle={signupPageFixture.employerSetup.stepTitle}
+              steps={signupPageFixture.employerSetup.steps}
+              copyrightText={signupPageFixture.copyrightText}
+              privacyLabel={signupPageFixture.privacyLabel}
+              privacyHref={signupPageFixture.privacyHref}
+              termsLabel={signupPageFixture.termsLabel}
+              termsHref={signupPageFixture.termsHref}
+            />
+          </div>
+        </div>
+      );
+
     case "o-inbox":
       return (
         <div className={styles.stage}>
@@ -582,7 +607,7 @@ export function OrganismsTemplatesView({ itemId }: Props) {
       return (
         <div className={styles.stage}>
           <h3 className={`${styles.stageSubhead} type-heading-h6`}>
-            Built Views (/login + 8 Employer Views) &amp; Breakpoint Standards
+            Built Views (/login, /signup + 8 Employer Views) &amp; Breakpoint Standards
           </h3>
           <div className={styles.gridCards}>
             <article className={styles.archCard}>
@@ -594,6 +619,17 @@ export function OrganismsTemplatesView({ itemId }: Props) {
               </p>
               <Button variant="secondary" size="xs" href="/login">
                 Open /login
+              </Button>
+            </article>
+            <article className={styles.archCard}>
+              <Pill variant="hash">/signup</Pill>
+              <strong className="type-label-medium-medium">SignupView</strong>
+              <p className="type-paragraph-xsmall">
+                Universal Create Account path chooser (4 TileButtonsBig cards)
+                plus sliding onboarding sheet with Employer Setup Step 1 of 6.
+              </p>
+              <Button variant="secondary" size="xs" href="/signup">
+                Open /signup
               </Button>
             </article>
             <article className={styles.archCard}>

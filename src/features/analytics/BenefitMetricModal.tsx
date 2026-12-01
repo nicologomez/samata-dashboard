@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import Image from "next/image";
 import type { Period } from "@/types/common";
 import type {
   BenefitMetricDetailData,
@@ -12,6 +11,7 @@ import {
   useOpenAddEmployee,
   useOpenEmployerSummary,
 } from "@/components/layout/EmployerInviteContext";
+import { ComplianceBanner } from "@/components/patterns/ComplianceBanner";
 import { LineChart } from "@/components/patterns/LineChart";
 import { PieChart } from "@/components/patterns/PieChart";
 import { Icon } from "@/components/ui/Icon";
@@ -94,6 +94,7 @@ export function BenefitMetricModal({ detail, onClose }: Props) {
           />
 
           <div className={styles.body}>
+            <div className={styles.bodyStack}>
             <section className={styles.section} aria-label="Overview">
               <h3 className={`${styles.sectionTitle} type-label-medium-medium`}>
                 Overview
@@ -420,34 +421,8 @@ export function BenefitMetricModal({ detail, onClose }: Props) {
               </div>
             </section>
 
-            <section
-              className={styles.hipaaBanner}
-              aria-label="HIPAA Compliance Notice"
-            >
-              <div className={styles.hipaaCopy}>
-                <div className={styles.hipaaHeading}>
-                  <Icon name="lock" size={14} className={styles.hipaaIcon} />
-                  <h4
-                    className={`${styles.hipaaTitle} type-label-medium-medium`}
-                  >
-                    HIPAA Compliance Notice
-                  </h4>
-                </div>
-                <p className={`${styles.hipaaText} type-label-medium-small`}>
-                  Clinical notes, session content, and therapist communications
-                  are never visible in employer views. This dashboard shows
-                  aggregated, non-clinical usage data only.
-                </p>
-              </div>
-              <Image
-                src="/images/hipaa-clover.svg"
-                alt=""
-                aria-hidden="true"
-                width={153}
-                height={110}
-                className={styles.hipaaArt}
-              />
-            </section>
+            <ComplianceBanner onCtaClick={onClose} />
+            </div>
           </div>
         </>
       )}

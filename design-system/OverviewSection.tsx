@@ -100,14 +100,17 @@ export function OverviewSection({ itemId }: Props) {
                 effects)
               </li>
               <li>
-                <code>src/components/ui/</code> (28 canonical UI primitive files &amp; registered SVG icons, including <code>IconAction</code>, <code>RoundedRectangleButton</code>, <code>Modal</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
+                <code>src/components/ui/</code> (34 canonical UI primitive files &amp; registered SVG icons, including <code>TileButtonsBig</code>, <code>TileButtonVertical</code>, <code>IconAction</code>, <code>RoundedRectangleButton</code>, <code>Modal</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
               </li>
               <li>
-                <code>src/components/patterns/</code> (13 data/chrome molecules
-                including <code>RailCard</code>, <code>WorkspaceCard</code>,{" "}
-                <code>AccountDropdown</code>, <code>BarChart</code>,{" "}
-                <code>FunnelChart</code>, <code>QuotaCard</code>,{" "}
-                <code>TrendChart</code>, and <code>DataTable</code>)
+                <code>src/components/patterns/</code> (19 data/chrome molecules
+                including <code>ComplianceBanner</code>,{" "}
+                <code>ActionBanner</code>, <code>RailCard</code>,{" "}
+                <code>WorkspaceCard</code>, <code>AccountDropdown</code>,{" "}
+                <code>BarChart</code>, <code>LineChart</code>,{" "}
+                <code>PieChart</code>, <code>FunnelChart</code>,{" "}
+                <code>QuotaCard</code>, <code>TrendChart</code>, and{" "}
+                <code>DataTable</code>)
               </li>
               <li>
                 <code>PortalShell</code>, <code>Sidebar</code>,{" "}

@@ -80,6 +80,15 @@ export const iconNames = [
   "walking-outline",
   "pause-2",
   "arrow-circle-broken-right",
+  "copy-03",
+  "refresh-cw-02",
+  "bell-ringing-01",
+  "book-closed",
+  "cube-01",
+  "mouse",
+  "building-07",
+  "briefcase-02",
+  "globe-04",
 ] as const;
 
 export type IconName = (typeof iconNames)[number];
@@ -96,7 +105,8 @@ export type IconSize =
   | 32
   | 36
   | 40
-  | 46;
+  | 46
+  | 64;
 
 type Props = {
   name: IconName;

@@ -10,6 +10,7 @@ import { Switcher } from "@/components/ui/Switcher";
 import { AccountDropdown } from "@/components/patterns/AccountDropdown";
 import { ActionBanner } from "@/components/patterns/ActionBanner";
 import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
+import { ComplianceBanner } from "@/components/patterns/ComplianceBanner";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
 import { FileDropzone } from "@/components/patterns/FileDropzone";
 import { FunnelChart } from "@/components/patterns/FunnelChart";
@@ -778,6 +779,34 @@ export function PatternsView({ itemId }: Props) {
                 ]}
                 footerNote="Last checked 4 min ago"
               />
+            </div>
+          </div>
+        </div>
+      );
+
+    case "m-compliancebanner":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            ComplianceBanner — HIPAA Privacy Notice &amp; Action CTA (/privacy-safeguards)
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg} style={{ maxWidth: 672 }}>
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  BenefitMetricModal Default (Aggregated Analytics Notice + Learn More)
+                </span>
+                <ComplianceBanner />
+              </div>
+
+              <div className={styles.stackMd}>
+                <span className="type-label-medium-small">
+                  EmployeeProfileModal Override (Individual Administrative Record Notice)
+                </span>
+                <ComplianceBanner
+                  description="Clinical notes, session content, and therapist communications are never visible in employer views. This profile shows administrative benefit eligibility and allocation data only."
+                />
+              </div>
             </div>
           </div>
         </div>

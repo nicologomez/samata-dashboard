@@ -20,6 +20,7 @@ export interface ConnectedIntegrationCardData {
   readonly categorySubtitle: string;
   readonly logoSrc: string;
   readonly shelfTone: "aqua" | "success";
+  readonly streamFilter?: ActivityLogFilter;
   readonly stats: readonly IntegrationMiniStat[];
   readonly statusLabel: string;
   readonly secondaryActionLabel: string;
@@ -49,6 +50,7 @@ export interface ActivityEmployeeDelta {
 export interface IntegrationLogEntry {
   readonly id: string;
   readonly category: ActivityLogFilter;
+  readonly timestampIso?: string;
   readonly dateLabel: string;
   readonly timeLabel: string;
   readonly type: "Scheduled" | "Manual" | "Webhook" | "SSO";
@@ -72,6 +74,24 @@ export interface AvailableIntegrationItem {
   readonly connected: boolean;
 }
 
+export interface CustomApiResourceItem {
+  readonly id: "webhooks" | "api-reference" | "sandbox";
+  readonly icon: IconName;
+  readonly title: string;
+  readonly subtitle: string;
+}
+
+export interface CustomApiConfig {
+  readonly heading: string;
+  readonly subtitle: string;
+  readonly docsCtaLabel: string;
+  readonly keyLabel: string;
+  readonly initialApiKey: string;
+  readonly createdDateLabel: string;
+  readonly regenerateLabel: string;
+  readonly resources: readonly CustomApiResourceItem[];
+}
+
 export interface EmployerIntegrationsData {
   readonly atAGlance: {
     readonly heading: string;
@@ -82,4 +102,5 @@ export interface EmployerIntegrationsData {
   readonly connections: readonly ConnectedIntegrationCardData[];
   readonly activityLogs: readonly IntegrationLogEntry[];
   readonly availableIntegrations: readonly AvailableIntegrationItem[];
+  readonly customApi: CustomApiConfig;
 }

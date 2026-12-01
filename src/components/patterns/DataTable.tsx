@@ -72,6 +72,7 @@ type Props<T, K extends string> = {
   onShowAll?: () => void;
   onPrevPage?: () => void;
   onNextPage?: () => void;
+  onRowClick?: (row: T) => void;
   className?: string;
 };
 
@@ -104,6 +105,7 @@ export function DataTable<T, K extends string>({
   onShowAll,
   onPrevPage,
   onNextPage,
+  onRowClick,
   className = "",
 }: Props<T, K>) {
   const [internalSelectedKeys, setInternalSelectedKeys] = useState<Set<string>>(
@@ -351,6 +353,21 @@ export function DataTable<T, K extends string>({
                   role="row"
                   className={styles.bodyRow}
                   data-selected={isChecked ? "true" : undefined}
+                  data-clickable={onRowClick ? "true" : undefined}
+                  onClick={
+                    onRowClick
+                      ? (event) => {
+                          if (
+                            (event.target as HTMLElement).closest(
+                              'button, a, input, label, [role="checkbox"]',
+                            )
+                          ) {
+                            return;
+                          }
+                          onRowClick(row);
+                        }
+                      : undefined
+                  }
                 >
                   {selectable && (
                     <div role="cell" className={`${styles.td} ${styles.checkCol}`}>

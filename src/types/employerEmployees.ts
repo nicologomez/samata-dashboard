@@ -100,10 +100,30 @@ export interface AddEmployeeFormOptions {
   readonly bulkMapping: BulkMappingConfig;
 }
 
+export type EmployeeTimelineTone = "success" | "warning" | "info";
+
+export interface EmployeeTimelineEvent {
+  readonly id: string;
+  readonly timestamp: string;
+  readonly title: string;
+  readonly description: string;
+  readonly tone: EmployeeTimelineTone;
+}
+
+export interface EmployeeProfileDetails {
+  readonly employeeId: string;
+  readonly avatarSrc?: string;
+  readonly about: string;
+  readonly statusNote: string;
+  readonly autoRenew: boolean;
+  readonly timeline: readonly EmployeeTimelineEvent[];
+}
+
 export interface EmployeeRecord {
   readonly id: string;
   readonly name: string;
   readonly email: string;
+  readonly avatarSrc?: string;
   readonly employment?: string;
   readonly annualSessions?: number;
   readonly location?: string;
@@ -123,6 +143,7 @@ export interface EmployerEmployeesData {
   readonly metricsByPeriod: Record<Period, readonly Metric[]>;
   readonly accessSummary: AccessSummaryData;
   readonly employees: readonly EmployeeRecord[];
+  readonly profilesById: Readonly<Record<string, EmployeeProfileDetails>>;
   readonly totalEmployees: number;
   readonly addEmployeeOptions: AddEmployeeFormOptions;
 }

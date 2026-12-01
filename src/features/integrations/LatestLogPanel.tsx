@@ -1,21 +1,30 @@
 "use client";
 
-import type { IntegrationLogEntry } from "@/types/employerIntegrations";
+import type {
+  ActivityTrendTone,
+  IntegrationLogEntry,
+} from "@/types/employerIntegrations";
 import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Pill } from "@/components/ui/Pill";
 import { useActivityLog } from "./ActivityLogContext";
 import styles from "./LatestLogPanel.module.css";
+
+const STATUS_ICON_BY_TONE: Record<ActivityTrendTone, IconName> = {
+  success: "check-circle",
+  warning: "warning",
+  error: "slash-octagon",
+};
 
 type Props = {
   log?: IntegrationLogEntry;
 };
 
-/** Right-rail inspector showing metadata and employee delta rows for the selected log. */
+/** Right-rail inspector pinned exclusively to the latest HRIS Sync log snapshot. */
 export function LatestLogPanel({ log: propLog }: Props) {
-  const { selectedLog } = useActivityLog();
-  const entry = propLog ?? selectedLog;
+  const { latestLog } = useActivityLog();
+  const entry = propLog ?? latestLog;
 
   if (!entry) return null;
 
@@ -61,15 +70,12 @@ export function LatestLogPanel({ log: propLog }: Props) {
             </div>
           </div>
 
-          <div className={styles.statusBox}>
+          <div className={styles.statusBox} data-tone={entry.trendTone}>
             <Icon
-              name="check-circle"
+              name={STATUS_ICON_BY_TONE[entry.trendTone]}
               size={16}
-              className={
-                entry.trendTone === "warning"
-                  ? styles.warningIcon
-                  : styles.successIcon
-              }
+              className={styles.statusIcon}
+              aria-hidden="true"
             />
             <div className={styles.statusText}>
               <span className={`${styles.metaValue} type-label-medium-medium`}>
