@@ -11,6 +11,11 @@
     background: var(--bg-overlay);
   }
 
+  /* Prevent stacked backdrops when a sub-modal (e.g. Signature, Edit Employee, Invite Summary) opens above an active modal */
+  .overlay[data-backdrop="dim"]:has(~ .overlay[data-backdrop="dim"]) {
+    background: transparent;
+  }
+
   .overlay[data-backdrop="transparent"] {
     background: transparent;
   }

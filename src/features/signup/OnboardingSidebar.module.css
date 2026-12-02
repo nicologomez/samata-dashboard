@@ -2,10 +2,13 @@
   width: 340px;
   flex: none;
   align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-5xl);
+  gap: var(--space-4xl);
   padding: var(--space-4xl);
   border: var(--stroke-sm) solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -15,13 +18,13 @@
 .topBlock {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5xl);
+  gap: var(--space-4xl);
 }
 
 .headerGroup {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-xl);
 }
 
 .overline {
@@ -31,12 +34,12 @@
 .progressRow {
   display: flex;
   align-items: center;
-  gap: var(--space-xl);
+  gap: var(--space-2xl);
 }
 
 .stepCounter {
-  font-style: italic;
-  color: var(--color-gray-900);
+  font-style: normal;
+  color: var(--text-secondary);
   white-space: nowrap;
   flex: none;
 }
@@ -65,39 +68,14 @@
   gap: var(--space-lg);
 }
 
-.stepBadge {
-  width: 32px;
-  height: 32px;
-  flex: none;
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-aqua-200);
-  color: var(--text-inverse);
-}
-
-.stepBadge[data-status="active"] {
-  background: var(--interactive-secondary);
-  color: var(--text-on-brand);
-}
-
-.stepBadge[data-status="completed"] {
-  background: var(--color-aqua-700);
-  color: var(--text-on-brand);
-}
-
 .stepLabel {
   color: var(--text-tertiary);
 }
 
-.stepLabel[data-status="active"] {
+.stepLabel[data-status="active"],
+.stepLabel[data-status="completed"] {
   color: var(--text-primary);
   font-weight: var(--font-weight-medium);
-}
-
-.stepLabel[data-status="completed"] {
-  color: var(--text-secondary);
 }
 
 .footer {
@@ -106,6 +84,7 @@
   gap: var(--space-md);
   padding-top: var(--space-2xl);
   border-top: var(--stroke-sm) solid var(--border-subtle);
+  flex: none;
 }
 
 .copyright {
@@ -143,6 +122,8 @@
 @media (max-width: 900px) {
   .sidebar {
     width: 100%;
+    height: auto;
+    overflow-y: visible;
     gap: var(--space-3xl);
   }
 

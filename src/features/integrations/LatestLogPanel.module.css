@@ -114,21 +114,6 @@
   min-height: 0;
   overflow-y: auto;
   padding: var(--space-lg) var(--space-3xl);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-200) transparent;
-}
-
-.deltaList::-webkit-scrollbar {
-  width: 5px;
-}
-
-.deltaList::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.deltaList::-webkit-scrollbar-thumb {
-  border-radius: var(--radius-full);
-  background: var(--color-gray-200);
 }
 
 .deltaRow {

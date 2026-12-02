@@ -16,8 +16,8 @@ export function SignupView({ data }: Props) {
         <Image
           src={data.backdropImageSrc}
           alt=""
-          width={1440}
-          height={1024}
+          fill
+          sizes="100vw"
           priority
           className={styles.backdropArtwork}
         />

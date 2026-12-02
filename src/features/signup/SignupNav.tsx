@@ -32,9 +32,10 @@ export function SignupNav({
           <Image
             src={brandLogoSrc}
             alt={brandLogoAlt}
-            width={185}
-            height={38}
+            width={192}
+            height={40}
             priority
+            style={{ height: "auto" }}
             className={styles.brandLogo}
           />
         </Link>

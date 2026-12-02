@@ -1,0 +1,278 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+  padding: var(--space-4xl);
+  border: var(--stroke-sm) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.sectionHeading {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.cardIntro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.cardSubheading {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.agreementDraftBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4xl);
+  width: 100%;
+  padding: var(--space-5xl) var(--space-2xl);
+  border: 2px dashed var(--border-default);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--color-aqua-50) 100%
+  );
+  text-align: center;
+}
+
+.agreementSignedBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xl);
+  width: 100%;
+  padding: var(--space-5xl) var(--space-2xl);
+  border: 2px solid var(--color-success-100);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--color-success-50) 100%
+  );
+  text-align: center;
+}
+
+.agreementHeaderCluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  max-width: 632px;
+}
+
+.agreementDocIcon {
+  color: var(--icon-brand);
+}
+
+.agreementSignedCircle {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-200);
+  color: var(--color-success-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agreementCopyWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.agreementDocTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.agreementDocSub {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.agreementSignedSub {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.identityRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.avatarWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  margin-bottom: var(--space-md);
+}
+
+.companyAvatar {
+  background: var(--color-aqua-300);
+  color: var(--text-on-brand);
+}
+
+.uploadedAvatarImg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.avatarUploadBadge {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-300);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.avatarUploadBadge:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.avatarUploadBadge:focus-within {
+  outline: none;
+  box-shadow: var(--effect-focus-ring);
+}
+
+.avatarFileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.identityCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.identityTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.identitySubtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.detailsBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+  padding: var(--space-2xl);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary-brand);
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4xl);
+}
+
+.detailCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.detailLabel {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.detailValue {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.secretValueRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.confirmBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  width: 100%;
+  padding: var(--space-3xl);
+  border-radius: var(--radius-lg);
+  background: var(--bg-accent-blue-subtle);
+  cursor: pointer;
+}
+
+.confirmCheckbox {
+  margin-top: var(--space-xxs);
+}
+
+.confirmCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.confirmTitle {
+  color: var(--text-primary);
+}
+
+.confirmSub {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: var(--space-2xl);
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+}

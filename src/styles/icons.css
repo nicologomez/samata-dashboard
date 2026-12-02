@@ -1,0 +1,7 @@
+:root {
+  /* Subatomic Icon Illustrations (Role & Onboarding Celebration Flowers) */
+  --icon-illustration-employer: url("/icons/Flower-2.svg");
+  --icon-illustration-employee: url("/icons/Flower-5.svg");
+  --icon-illustration-therapist: url("/icons/Flower-3.svg");
+  --icon-illustration-practice-manager: url("/icons/Flower-4.svg");
+}

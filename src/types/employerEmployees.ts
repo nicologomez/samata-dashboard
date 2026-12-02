@@ -60,7 +60,11 @@ export interface ParsedUploadFile {
   readonly usedFallback?: boolean;
 }
 
-export type ReviewEmployeeStatus = "ready" | "missing-info" | "needs-email";
+export type ReviewEmployeeStatus =
+  | "ready"
+  | "missing-info"
+  | "needs-email"
+  | "duplicate";
 
 export interface ReviewEmployeeRecord {
   readonly id: string;

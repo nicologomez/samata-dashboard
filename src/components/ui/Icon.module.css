@@ -419,6 +419,52 @@
     mask-image: url("/icons/globe-04.svg");
     -webkit-mask-image: url("/icons/globe-04.svg");
   }
+  .icon[data-icon="flower-8"] {
+    mask-image: url("/icons/flower-8.svg");
+    -webkit-mask-image: url("/icons/flower-8.svg");
+  }
+  .icon[data-icon="upload-o1"] {
+    mask-image: url("/icons/upload-o1.svg");
+    -webkit-mask-image: url("/icons/upload-o1.svg");
+  }
+  .icon[data-icon="transform"] {
+    mask-image: url("/icons/transform.svg");
+    -webkit-mask-image: url("/icons/transform.svg");
+  }
+
+  .illustration {
+    display: inline-block;
+    width: var(--illustration-size, 64px);
+    height: var(--illustration-size, 64px);
+    flex: none;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .illustration[data-size="48"] {
+    --illustration-size: 48px;
+  }
+  .illustration[data-size="64"] {
+    --illustration-size: 64px;
+  }
+  .illustration[data-size="120"] {
+    --illustration-size: 120px;
+  }
+  .illustration[data-size="172"] {
+    --illustration-size: 172px;
+  }
+  .illustration[data-illustration="flower-employer"] {
+    background-image: var(--icon-illustration-employer);
+  }
+  .illustration[data-illustration="flower-employee"] {
+    background-image: var(--icon-illustration-employee);
+  }
+  .illustration[data-illustration="flower-therapist"] {
+    background-image: var(--icon-illustration-therapist);
+  }
+  .illustration[data-illustration="flower-practice-manager"] {
+    background-image: var(--icon-illustration-practice-manager);
+  }
 }
 
 @keyframes icon-spin {

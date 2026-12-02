@@ -126,21 +126,6 @@
   max-height: 260px;
   overflow-y: auto;
   padding: var(--space-md) var(--space-3xl);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-200) transparent;
-}
-
-.tableBody::-webkit-scrollbar {
-  width: 5px;
-}
-
-.tableBody::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.tableBody::-webkit-scrollbar-thumb {
-  border-radius: var(--radius-full);
-  background: var(--color-gray-200);
 }
 
 .tableRow {

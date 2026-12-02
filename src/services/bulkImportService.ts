@@ -1,4 +1,5 @@
 import { employerEmployeesFixture } from "@/data/employerEmployees";
+import type { PillTone } from "@/components/ui/Pill";
 import type {
   BenefitAccessTiming,
   BulkFieldMappingRow,
@@ -9,8 +10,20 @@ import type {
   InviteSummaryStats,
   ParsedUploadFile,
   ReviewEmployeeRecord,
+  ReviewEmployeeStatus,
   SamataEmployeeField,
 } from "@/types/employerEmployees";
+
+/** Shared status pill mapping across ReviewEmployeesSheet and Signup Step 5 Employee List. */
+export const REVIEW_STATUS_PILL: Record<
+  ReviewEmployeeStatus,
+  { readonly label: string; readonly tone: PillTone }
+> = {
+  ready: { label: "Ready", tone: "success" },
+  "missing-info": { label: "Missing Info", tone: "warning" },
+  "needs-email": { label: "Needs Email", tone: "error" },
+  duplicate: { label: "Duplicate", tone: "error" },
+};
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -504,6 +517,36 @@ export function evaluateReviewEmployee(
   };
 }
 
+/** Evaluates base status for each record, then marks any later rows with a repeated email (case-insensitive) as "duplicate". */
+export function applyDuplicateEmailStatuses(
+  records: readonly ReviewEmployeeRecord[],
+): readonly ReviewEmployeeRecord[] {
+  const seenEmails = new Set<string>();
+  return records.map((raw) => {
+    const evaluated = evaluateReviewEmployee({
+      id: raw.id,
+      firstName: raw.firstName,
+      lastName: raw.lastName,
+      email: raw.email,
+      employment: raw.employment,
+      location: raw.location,
+    });
+    const normalizedEmail = evaluated.email.trim().toLowerCase();
+    if (!normalizedEmail || !EMAIL_PATTERN.test(normalizedEmail)) {
+      return evaluated;
+    }
+    if (seenEmails.has(normalizedEmail)) {
+      return {
+        ...evaluated,
+        status: "duplicate",
+        issueMessage: "Duplicate email address already exists in list.",
+      };
+    }
+    seenEmails.add(normalizedEmail);
+    return evaluated;
+  });
+}
+
 /** Projects raw uploaded rows through confirmed column mappings into validated review rows. */
 export function buildReviewEmployees(
   rows: readonly Record<string, string>[],
@@ -524,15 +567,17 @@ export function buildReviewEmployees(
     return col ? (raw[col] ?? "").trim() : "";
   };
 
-  return rows.map((raw, idx) =>
-    evaluateReviewEmployee({
-      id: `bulk-emp-${idx + 1}`,
-      firstName: readField(raw, "firstName"),
-      lastName: readField(raw, "lastName"),
-      email: readField(raw, "email"),
-      employment: readField(raw, "employment"),
-      location: readField(raw, "location"),
-    }),
+  return applyDuplicateEmailStatuses(
+    rows.map((raw, idx) =>
+      evaluateReviewEmployee({
+        id: `bulk-emp-${idx + 1}`,
+        firstName: readField(raw, "firstName"),
+        lastName: readField(raw, "lastName"),
+        email: readField(raw, "email"),
+        employment: readField(raw, "employment"),
+        location: readField(raw, "location"),
+      }),
+    ),
   );
 }
 

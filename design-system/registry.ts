@@ -122,12 +122,12 @@ export const tabSpecs: readonly TabSpec[] = [
         id: "f-icons",
         label: "Icons",
         atomic: "Subatomic",
-        path: "src/components/ui/Icon.tsx + public/icons/",
+        path: "src/styles/icons.css + src/components/ui/Icon.tsx + public/icons/",
         scope: "Universal (All Portals)",
         summary:
-          "All 88 registered SVGs (mask-rendered + two-tone graphic & moving/animated loading icons) scaling cleanly from 8px to 64px.",
+          "Subatomic flower Icon Illustrations (--icon-illustration-*) separated cleanly from Line & Filled mask SVGs and animated loading indicators.",
         whenToUse:
-          "Reuse registered icons or register an existing SVG from public/icons/ before exporting new assets.",
+          "Use <Icon> for UI line/filled actions and <IconIllustration> for role tiles and celebration headers.",
       },
     ],
   },
@@ -254,6 +254,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Use in EmployeeList, ManageBillingSection, SupportTicketsSection, and InboxFeed toolbars instead of manual popover hooks or silent filter cycling.",
       },
       {
+        id: "p-infonote",
+        label: "InfoNote",
+        atomic: "Atom",
+        path: "src/components/ui/InfoNote.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Inline informational callout pairing a baseline-aligned info-circle icon with Paragraph/Small secondary copy for single-line and multi-line legal/help captions.",
+        whenToUse: "Use below cards, modals, and form fields for compliance notes, import rules, and inline guidance instead of bespoke info-icon flex rows.",
+      },
+      {
         id: "p-textfield",
         label: "Inputs & Selects (InputField + FormControls)",
         atomic: "Atom",
@@ -371,6 +380,15 @@ export const tabSpecs: readonly TabSpec[] = [
         whenToUse: "Render compact binary/status indicators in capability matrices such as Settings Role Permissions.",
       },
       {
+        id: "p-stepbadge",
+        label: "StepBadge",
+        atomic: "Atom",
+        path: "src/components/ui/StepBadge.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Circular numbered step indicator supporting complete, active, and upcoming states across onboarding sidebars and multi-step modal flows.",
+        whenToUse: "Use in SignupSidebar and ConnectHrisModal step headers for uniform step typography and circle scaling.",
+      },
+      {
         id: "p-switcher",
         label: "Switcher",
         atomic: "Atom",
@@ -475,6 +493,24 @@ export const tabSpecs: readonly TabSpec[] = [
         scope: "Universal (All Portals)",
         summary: "Domain-blind bordered ARIA grid table with weighted columns (weight), Select-All/Dash checkbox, chevron sorting, single (48px) or dual (96px = 2x48px pager) action modes with inset vertical divider, mobile horizontal scroll, and pagination footer.",
         whenToUse: "Wrap directory, invoice, ticket, activity log, and audit tables across any portal.",
+      },
+      {
+        id: "m-employeebasicinfofields",
+        label: "EmployeeBasicInfoFields",
+        atomic: "Molecule",
+        path: "src/components/patterns/EmployeeBasicInfoFields.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Reusable First Name, Last Name, Email (2-col or 3-col layout) plus Employment Type and searchable Location Pill DropdownMenus.",
+        whenToUse: "Use in AddEmployeeDialog, ReviewEmployeesSheet (/employees), and EmployerInviteStep (/signup Step 5).",
+      },
+      {
+        id: "m-editreviewemployeemodal",
+        label: "EditReviewEmployeeModal",
+        atomic: "Molecule",
+        path: "src/components/patterns/EditReviewEmployeeModal.tsx",
+        scope: "Universal (All Portals)",
+        summary: "Domain-blind Modal dialog composing EmployeeBasicInfoFields and ModalAction to edit a pre-invite person draft without importing service validators.",
+        whenToUse: "Use in ReviewEmployeesSheet (/employees) and EmployerInviteStep (/signup Step 5), mapping returned EditableEmployeeDraft in caller callbacks.",
       },
       {
         id: "m-filedropzone",
@@ -717,7 +753,7 @@ export const tabSpecs: readonly TabSpec[] = [
         path: "src/features/signup/*",
         scope: "Universal (All Portals)",
         summary:
-          "SignupNav, SignupOnboardingFlow (4-card TileButtonsBig path chooser + sliding onboarding drawer), OnboardingSidebar (6-step rail), and EmployerCompanyStep (Step 1 of 6).",
+          "SignupNav, SignupOnboardingFlow (4-card TileButtonsBig path chooser + sliding onboarding drawer), OnboardingSidebar (pinned step rail), OnboardingStepShell, EmployerCompanyStep (Step 1), EmployerAccountStep (Step 2), EmployerPlanStep (Step 3 + Benefit Eligibility), EmployerBillingStep (Step 4), and EmployerInviteStep (Step 5 + ConnectHrisModal Step 1).",
         whenToUse:
           "Powers /signup across employer, employee, therapist, and group practice onboarding journeys.",
       },

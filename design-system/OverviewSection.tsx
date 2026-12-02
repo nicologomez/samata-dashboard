@@ -100,11 +100,13 @@ export function OverviewSection({ itemId }: Props) {
                 effects)
               </li>
               <li>
-                <code>src/components/ui/</code> (34 canonical UI primitive files &amp; registered SVG icons, including <code>TileButtonsBig</code>, <code>TileButtonVertical</code>, <code>IconAction</code>, <code>RoundedRectangleButton</code>, <code>Modal</code>, <code>InputField</code> &amp; <code>FilterMenu</code>)
+                <code>src/components/ui/</code> (36 canonical UI primitive files &amp; registered SVG icons, including <code>TileButtonsBig</code>, <code>TileButtonVertical</code>, <code>IconAction</code>, <code>RoundedRectangleButton</code>, <code>Modal</code>, <code>InputField</code>, <code>FilterMenu</code>, <code>InfoNote</code> &amp; <code>StepBadge</code>)
               </li>
               <li>
-                <code>src/components/patterns/</code> (19 data/chrome molecules
+                <code>src/components/patterns/</code> (21 data/chrome molecules
                 including <code>ComplianceBanner</code>,{" "}
+                <code>EmployeeBasicInfoFields</code>,{" "}
+                <code>EditReviewEmployeeModal</code>,{" "}
                 <code>ActionBanner</code>, <code>RailCard</code>,{" "}
                 <code>WorkspaceCard</code>, <code>AccountDropdown</code>,{" "}
                 <code>BarChart</code>, <code>LineChart</code>,{" "}

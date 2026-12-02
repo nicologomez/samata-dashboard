@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 import styles from "./ScrollArea.module.css";
 
 type ScrollBarProps = {
@@ -22,7 +22,7 @@ export function ScrollBar({
   );
 }
 
-type ScrollAreaProps = HTMLAttributes<HTMLDivElement> & {
+type ScrollAreaProps = ComponentPropsWithRef<"div"> & {
   orientation?: "vertical" | "horizontal" | "both";
   maxHeight?: number | string;
 };
@@ -34,10 +34,12 @@ export function ScrollArea({
   style,
   className = "",
   children,
+  ref,
   ...rest
 }: ScrollAreaProps) {
   return (
     <div
+      ref={ref}
       className={`${styles.area} ${className}`}
       data-orientation={orientation}
       style={{

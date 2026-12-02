@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { Icon, type IconName, type IconSize } from "./Icon";
+import {
+  Icon,
+  IconIllustration,
+  type IconIllustrationName,
+  type IconName,
+  type IconSize,
+} from "./Icon";
 import styles from "./TileButtonsBig.module.css";
 
 export type TileBigState =
@@ -17,6 +23,7 @@ type BaseProps = {
   showSubtitle?: boolean;
   icon?: IconName;
   iconSize?: IconSize;
+  illustration?: IconIllustrationName;
   artworkSrc?: string;
   artworkAlt?: string;
   mediaSlot?: ReactNode;
@@ -46,6 +53,7 @@ export function TileButtonsBig({
   showSubtitle = true,
   icon = "circle-hollow",
   iconSize = 64,
+  illustration,
   artworkSrc,
   artworkAlt = "",
   mediaSlot,
@@ -61,7 +69,8 @@ export function TileButtonsBig({
     ? "disabled"
     : (state ?? (selected ? "pressed" : "default"));
 
-  const hasMedia = showIcon && Boolean(mediaSlot || artworkSrc || icon);
+  const hasMedia =
+    showIcon && Boolean(mediaSlot || illustration || artworkSrc || icon);
 
   const content = (
     <>
@@ -69,6 +78,8 @@ export function TileButtonsBig({
         <span className={styles.media}>
           {mediaSlot ? (
             mediaSlot
+          ) : illustration ? (
+            <IconIllustration name={illustration} size={64} />
           ) : artworkSrc ? (
             <Image
               src={artworkSrc}

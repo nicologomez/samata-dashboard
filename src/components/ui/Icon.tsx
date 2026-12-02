@@ -1,5 +1,15 @@
 import styles from "./Icon.module.css";
 
+export const iconIllustrationNames = [
+  "flower-employer",
+  "flower-employee",
+  "flower-therapist",
+  "flower-practice-manager",
+] as const;
+
+export type IconIllustrationName = (typeof iconIllustrationNames)[number];
+export type IconIllustrationSize = 48 | 64 | 120 | 172;
+
 export const iconNames = [
   "home",
   "analytics",
@@ -89,6 +99,9 @@ export const iconNames = [
   "building-07",
   "briefcase-02",
   "globe-04",
+  "flower-8",
+  "upload-o1",
+  "transform",
 ] as const;
 
 export type IconName = (typeof iconNames)[number];
@@ -114,6 +127,32 @@ type Props = {
   className?: string;
   label?: string;
 };
+
+type IllustrationProps = {
+  name: IconIllustrationName;
+  size?: IconIllustrationSize;
+  className?: string;
+  label?: string;
+};
+
+/** Full-color flower illustration primitive separated from line/filled mask icons. */
+export function IconIllustration({
+  name,
+  size = 64,
+  className = "",
+  label,
+}: IllustrationProps) {
+  return (
+    <span
+      className={`${styles.illustration} ${className}`}
+      data-illustration={name}
+      data-size={size}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    />
+  );
+}
 
 export function Icon({ name, size = 24, className = "", label }: Props) {
   return (

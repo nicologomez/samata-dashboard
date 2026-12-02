@@ -12,6 +12,11 @@ import { ActionBanner } from "@/components/patterns/ActionBanner";
 import { BarChart, type BarChartDatum } from "@/components/patterns/BarChart";
 import { ComplianceBanner } from "@/components/patterns/ComplianceBanner";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
+import {
+  EditReviewEmployeeModal,
+  type EditableEmployeeDraft,
+} from "@/components/patterns/EditReviewEmployeeModal";
+import { EmployeeBasicInfoFields } from "@/components/patterns/EmployeeBasicInfoFields";
 import { FileDropzone } from "@/components/patterns/FileDropzone";
 import { FunnelChart } from "@/components/patterns/FunnelChart";
 import { LineChart } from "@/components/patterns/LineChart";
@@ -112,6 +117,8 @@ export function PatternsView({ itemId }: Props) {
   const [liveToastOpen, setLiveToastOpen] = useState(false);
   const [droppedFileName, setDroppedFileName] = useState<string | null>(null);
   const [showXAxis, setShowXAxis] = useState(true);
+  const [editEmpRecord, setEditEmpRecord] =
+    useState<EditableEmployeeDraft | null>(null);
   const [showGridLines, setShowGridLines] = useState(true);
   const [showBackgroundBars, setShowBackgroundBars] = useState(true);
   const [twoTableActions, setTwoTableActions] = useState(true);
@@ -230,6 +237,42 @@ export function PatternsView({ itemId }: Props) {
         </div>
       );
     }
+
+    case "m-employeebasicinfofields":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            EmployeeBasicInfoFields — Member Form &amp; Searchable Pill Dropdowns
+          </h3>
+          <div className={styles.canvasLight}>
+            <EmployeeBasicInfoFields
+              idPrefix="ds-member-fields"
+              columns={3}
+              firstName=""
+              lastName=""
+              email=""
+              employment=""
+              location=""
+              employmentOptions={[
+                { value: "Full-time", label: "Full-time" },
+                { value: "Part-time", label: "Part-time" },
+                { value: "Contract", label: "Contract" },
+                { value: "Content Moderator", label: "Content Moderator" },
+              ]}
+              locationOptions={[
+                { value: "San Francisco, CA", label: "San Francisco, CA" },
+                { value: "New York, NY", label: "New York, NY" },
+                { value: "Austin, TX", label: "Austin, TX" },
+              ]}
+              onFirstNameChange={() => {}}
+              onLastNameChange={() => {}}
+              onEmailChange={() => {}}
+              onEmploymentChange={() => {}}
+              onLocationChange={() => {}}
+            />
+          </div>
+        </div>
+      );
 
     case "m-filedropzone":
       return (
@@ -809,6 +852,56 @@ export function PatternsView({ itemId }: Props) {
               </div>
             </div>
           </div>
+        </div>
+      );
+
+    case "m-editreviewemployeemodal":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            EditReviewEmployeeModal — Domain-Blind Employee Draft Editor
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackMd}>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                showLeftIcon
+                leftIcon="edit-02"
+                onClick={() =>
+                  setEditEmpRecord({
+                    id: "demo-edit-1",
+                    firstName: "Kiley",
+                    lastName: "Nicholson",
+                    email: "kiley@trilumenai.com",
+                    employment: "Full-time",
+                    location: "San Francisco, CA",
+                  })
+                }
+              >
+                Open EditReviewEmployeeModal
+              </Button>
+              <code className="type-paragraph-xsmall">
+                Domain-blind draft editor returning EditableEmployeeDraft to callers
+              </code>
+            </div>
+          </div>
+
+          <EditReviewEmployeeModal
+            record={editEmpRecord}
+            employmentOptions={[
+              { value: "Full-time", label: "Full-time" },
+              { value: "Part-time", label: "Part-time" },
+              { value: "Contract", label: "Contract" },
+            ]}
+            locationOptions={[
+              { value: "San Francisco, CA", label: "San Francisco, CA" },
+              { value: "New York, NY", label: "New York, NY" },
+            ]}
+            onClose={() => setEditEmpRecord(null)}
+            onSave={() => setEditEmpRecord(null)}
+          />
         </div>
       );
 

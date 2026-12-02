@@ -1,66 +1,118 @@
 "use client";
 
-import { useState, type WheelEvent } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { useEffect, useRef, useState, type WheelEvent } from "react";
+import { Button } from "@/components/ui/Button";
+import { Icon, IconIllustration } from "@/components/ui/Icon";
 import { TileButtonsBig } from "@/components/ui/TileButtonsBig";
 import type {
-  EmployerCompanyFormValues,
+  EmployerOnboardingDraft,
   SignupPageData,
   SignupPathOption,
   SignupRoleId,
 } from "@/types/signup";
+import { EmployerAccountStep } from "./EmployerAccountStep";
+import { EmployerBillingStep } from "./EmployerBillingStep";
 import { EmployerCompanyStep } from "./EmployerCompanyStep";
+import { EmployerInviteStep } from "./EmployerInviteStep";
+import { EmployerPlanStep } from "./EmployerPlanStep";
+import { EmployerReviewStep } from "./EmployerReviewStep";
 import { OnboardingSidebar } from "./OnboardingSidebar";
 import styles from "./SignupOnboardingFlow.module.css";
 
-type SignupStage = "select" | "employer-step-1";
+type SignupStage = "select" | "employer-onboarding" | "employer-success";
 
 type Props = {
   data: SignupPageData;
 };
 
-/** Interactive two-phase Create Account landing and seamless GPU-composited onboarding sheet. */
+/** Interactive Create Account landing and pinned-sidebar multi-step onboarding drawer. */
 export function SignupOnboardingFlow({ data }: Props) {
   const [selectedRole, setSelectedRole] = useState<SignupRoleId | null>(null);
   const [stage, setStage] = useState<SignupStage>("select");
-  const [notice, setNotice] = useState<string | null>(null);
-  const [companyValues, setCompanyValues] =
-    useState<EmployerCompanyFormValues>(() => ({
-      ...data.initialEmployerCompanyDraft,
-    }));
+  const [successRedirectHref, setSuccessRedirectHref] = useState("/");
+  const [employerDraft, setEmployerDraft] = useState<EmployerOnboardingDraft>(
+    () => ({
+      ...data.initialDrafts.employer,
+    }),
+  );
 
-  const isExpanded = stage === "employer-step-1";
+  const mainPaneRef = useRef<HTMLDivElement>(null);
+  const isExpanded = stage === "employer-onboarding";
+  const currentStep = employerDraft.currentStep;
+
+  useEffect(() => {
+    if (isExpanded && mainPaneRef.current) {
+      mainPaneRef.current.scrollTop = 0;
+    }
+  }, [currentStep, isExpanded]);
 
   function handleSelectPath(path: SignupPathOption) {
     setSelectedRole(path.id);
 
     if (path.id === "employer" && path.onboardingReady) {
-      setNotice(null);
-      setStage("employer-step-1");
-      return;
+      setStage("employer-onboarding");
     }
-
-    setNotice(path.pendingMessage ?? null);
   }
 
   function handleExpandFromCue() {
     if (selectedRole === "employer") {
-      setNotice(null);
-      setStage("employer-step-1");
-      return;
+      setStage("employer-onboarding");
     }
-
-    const active = data.paths.find((p) => p.id === selectedRole);
-    setNotice(
-      active?.pendingMessage ??
-        "Select I'm an employer above to begin Step 1 of 6.",
-    );
   }
 
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
     if (!isExpanded && selectedRole === "employer" && event.deltaY > 24) {
-      setStage("employer-step-1");
+      setStage("employer-onboarding");
     }
+  }
+
+  function goToStep(step: EmployerOnboardingDraft["currentStep"]) {
+    setEmployerDraft((prev) => ({ ...prev, currentStep: step }));
+  }
+
+  const activeStepMeta =
+    data.employerSetup.steps.find((s) => s.stepNumber === currentStep) ??
+    data.employerSetup.steps[0];
+
+  if (stage === "employer-success") {
+    const reviewStepConfig = data.employerSetup.reviewStep;
+    return (
+      <div className={styles.workspace}>
+        <section
+          className={styles.successStage}
+          aria-labelledby="signup-success-heading"
+        >
+          <div className={styles.successCard}>
+            <div className={styles.successHero}>
+              <IconIllustration
+                name={reviewStepConfig.successIllustration}
+                size={172}
+              />
+              <div className={styles.successCopy}>
+                <h1
+                  id="signup-success-heading"
+                  className={`${styles.successTitle} type-heading-alt-regular-h2`}
+                >
+                  {reviewStepConfig.successHeading}
+                </h1>
+                <p className={`${styles.successSubtitle} type-paragraph-medium`}>
+                  {reviewStepConfig.successSubheading}
+                </p>
+              </div>
+            </div>
+
+            <div className={styles.successActions}>
+              <Button href={successRedirectHref} variant="primary" size="md">
+                {reviewStepConfig.successPrimaryLabel}
+              </Button>
+              <Button href="/support" variant="secondary" size="md">
+                {reviewStepConfig.successSecondaryLabel}
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
   }
 
   return (
@@ -100,8 +152,7 @@ export function SignupOnboardingFlow({ data }: Props) {
                   key={path.id}
                   title={path.title}
                   subtitle={path.subtitle}
-                  artworkSrc={path.artworkSrc}
-                  artworkAlt={path.artworkAlt}
+                  illustration={path.illustration}
                   selected={selectedRole === path.id}
                   onClick={() => handleSelectPath(path)}
                 />
@@ -110,14 +161,6 @@ export function SignupOnboardingFlow({ data }: Props) {
           </div>
 
           <div className={styles.scrollArea}>
-            {notice && (
-              <p
-                role="status"
-                className={`${styles.pendingNotice} type-paragraph-small`}
-              >
-                {notice}
-              </p>
-            )}
             <button
               type="button"
               className={styles.scrollCue}
@@ -155,9 +198,11 @@ export function SignupOnboardingFlow({ data }: Props) {
           >
             <OnboardingSidebar
               flowOverline={data.employerSetup.flowOverline}
-              currentStep={1}
+              currentStep={currentStep}
               totalSteps={data.employerSetup.totalSteps}
-              stepTitle={data.employerSetup.stepTitle}
+              stepTitle={
+                activeStepMeta?.stepTitle ?? data.employerSetup.stepTitle
+              }
               steps={data.employerSetup.steps}
               copyrightText={data.copyrightText}
               privacyLabel={data.privacyLabel}
@@ -166,13 +211,80 @@ export function SignupOnboardingFlow({ data }: Props) {
               termsHref={data.termsHref}
             />
 
-            <div className={styles.mainPane}>
-              <EmployerCompanyStep
-                config={data.employerSetup}
-                values={companyValues}
-                onChange={setCompanyValues}
-                onBack={() => setStage("select")}
-              />
+            <div ref={mainPaneRef} className={styles.mainPane}>
+              {currentStep === 1 && (
+                <EmployerCompanyStep
+                  config={data.employerSetup}
+                  values={employerDraft.company}
+                  onChange={(company) =>
+                    setEmployerDraft((prev) => ({ ...prev, company }))
+                  }
+                  onBack={() => setStage("select")}
+                  onContinue={() => goToStep(2)}
+                />
+              )}
+
+              {currentStep === 2 && (
+                <EmployerAccountStep
+                  config={data.employerSetup}
+                  values={employerDraft.account}
+                  onChange={(account) =>
+                    setEmployerDraft((prev) => ({ ...prev, account }))
+                  }
+                  onBack={() => goToStep(1)}
+                  onContinue={() => goToStep(3)}
+                />
+              )}
+
+              {currentStep === 3 && (
+                <EmployerPlanStep
+                  config={data.employerSetup}
+                  values={employerDraft.plan}
+                  onChange={(plan) =>
+                    setEmployerDraft((prev) => ({ ...prev, plan }))
+                  }
+                  onBack={() => goToStep(2)}
+                  onContinue={() => goToStep(4)}
+                />
+              )}
+
+              {currentStep === 4 && (
+                <EmployerBillingStep
+                  config={data.employerSetup}
+                  values={employerDraft.billing}
+                  onChange={(billing) =>
+                    setEmployerDraft((prev) => ({ ...prev, billing }))
+                  }
+                  onBack={() => goToStep(3)}
+                  onContinue={() => goToStep(5)}
+                />
+              )}
+
+              {currentStep === 5 && (
+                <EmployerInviteStep
+                  config={data.employerSetup}
+                  values={employerDraft.invite}
+                  onChange={(invite) =>
+                    setEmployerDraft((prev) => ({ ...prev, invite }))
+                  }
+                  onBack={() => goToStep(4)}
+                  onContinue={() => goToStep(6)}
+                />
+              )}
+
+              {currentStep === 6 && (
+                <EmployerReviewStep
+                  config={data.employerSetup}
+                  draft={employerDraft}
+                  onChange={setEmployerDraft}
+                  onBack={() => goToStep(5)}
+                  onEditInvites={() => goToStep(5)}
+                  onSuccess={(redirectPath) => {
+                    setSuccessRedirectHref(redirectPath);
+                    setStage("employer-success");
+                  }}
+                />
+              )}
             </div>
           </div>
         </section>

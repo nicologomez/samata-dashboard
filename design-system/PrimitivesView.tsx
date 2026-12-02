@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/FormControls";
 import { HorizontalTabs } from "@/components/ui/HorizontalTabs";
 import { IconAction } from "@/components/ui/IconAction";
+import { InfoNote } from "@/components/ui/InfoNote";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { ModalAction, ModalTitle } from "@/components/ui/Modal";
 import { NavButton } from "@/components/ui/NavButton";
@@ -31,6 +32,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Select } from "@/components/ui/Select";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { StepBadge } from "@/components/ui/StepBadge";
 import { Switcher } from "@/components/ui/Switcher";
 import { TabButton } from "@/components/ui/TabButton";
 import { TileButton } from "@/components/ui/TileButton";
@@ -1681,6 +1683,53 @@ export function PrimitivesView({ itemId }: Props) {
                 onClick={() => {}}
               />
             ))}
+          </div>
+        </div>
+      );
+
+    case "p-infonote":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            InfoNote — Single-line &amp; Multi-line Baseline-Aligned Notices
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg}>
+              <InfoNote>
+                Card info is secured by Stripe. Review Billing Details in
+                onboarding or Settings anytime.
+              </InfoNote>
+              <InfoNote>
+                Samata only imports the fields required for employee
+                eligibility. Extra columns in your file will be ignored and can
+                be updated before sending invites.
+              </InfoNote>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-stepbadge":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            StepBadge — Onboarding &amp; Multi-Step Flow Indicators
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <div className={styles.stackMd}>
+                <StepBadge step={1} status="completed" />
+                <code className="type-paragraph-xsmall">completed</code>
+              </div>
+              <div className={styles.stackMd}>
+                <StepBadge step={2} status="active" />
+                <code className="type-paragraph-xsmall">active</code>
+              </div>
+              <div className={styles.stackMd}>
+                <StepBadge step={3} status="upcoming" />
+                <code className="type-paragraph-xsmall">upcoming</code>
+              </div>
+            </div>
           </div>
         </div>
       );

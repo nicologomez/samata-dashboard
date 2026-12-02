@@ -1,0 +1,206 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.sectionHeading {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.hrisConnectedBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-2xl);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+}
+
+.hrisConnectedCopy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.hrisLogoBadge {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hrisLogoImg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.hrisLogoImg[data-full="true"] {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+}
+
+.hrisConnectedText {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.hrisConnectedText strong {
+  color: var(--text-primary);
+}
+
+.addEmployeeRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Figma 2083:43006 empty table skeleton state */
+.emptyTableCard {
+  position: relative;
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  box-shadow: var(--effect-shadows-shadow-xs);
+  overflow: hidden;
+}
+
+.emptyTableHead {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.2fr 96px;
+  background: var(--bg-primary-brand);
+  border-bottom: var(--stroke-sm) solid var(--border-default);
+}
+
+.emptyHeadCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xl) var(--space-2xl);
+  color: var(--text-secondary);
+}
+
+.emptyHeadCell + .emptyHeadCell {
+  border-left: var(--stroke-sm) solid var(--border-default);
+}
+
+.emptySkeletonBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.emptySkeletonRow {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.2fr 96px;
+  height: 60px;
+  border-bottom: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.emptySkeletonRow:last-child {
+  border-bottom: 0;
+}
+
+.skeletonCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-2xl);
+}
+
+.skeletonCell + .skeletonCell {
+  border-left: var(--stroke-sm) solid var(--border-subtle);
+}
+
+.skeletonBar {
+  height: 8px;
+  width: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--bg-tertiary);
+}
+
+.skeletonBarShort {
+  height: 8px;
+  width: 60%;
+  border-radius: var(--radius-xs);
+  background: var(--bg-tertiary);
+}
+
+.emptyOverlay {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 20px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-xs) var(--space-xl);
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--text-primary);
+}
+
+.emptySubtitle {
+  color: var(--text-secondary);
+}
+
+/* Figma 2086:50766 filled employee row cells */
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.cellPrimary,
+.cellPrimaryRegular {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cellSecondary {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .emptyTableHead,
+  .emptySkeletonRow {
+    grid-template-columns: 1.5fr 1.5fr 1fr 72px;
+  }
+}

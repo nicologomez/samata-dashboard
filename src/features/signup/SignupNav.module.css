@@ -32,6 +32,7 @@
   display: block;
   width: 185px;
   height: auto;
+  max-width: 100%;
 }
 
 .actions {

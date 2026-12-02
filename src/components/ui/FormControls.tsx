@@ -32,6 +32,7 @@ export type SelectFieldProps = CommonFieldProps & {
   onValueChange?: (value: string) => void;
   disabled?: boolean;
   searchable?: boolean;
+  searchPlaceholder?: string;
   showOptionLeftIcon?: boolean;
   optionLeftIcon?: IconName;
   showOptionRightIcon?: boolean;
@@ -57,6 +58,7 @@ export function SelectField({
   state,
   disabled = false,
   searchable = false,
+  searchPlaceholder = "Search options",
   showOptionLeftIcon = false,
   optionLeftIcon,
   showOptionRightIcon = false,
@@ -166,6 +168,8 @@ export function SelectField({
               value={value}
               onSelect={handleSelect}
               showSearch={searchable}
+              showSearchLeftIcon={searchable}
+              searchPlaceholder={searchPlaceholder}
               showLeftIcon={showOptionLeftIcon}
               leftIcon={optionLeftIcon}
               showRightIcon={showOptionRightIcon}

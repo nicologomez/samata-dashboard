@@ -13,12 +13,16 @@ type ActivePill = "employment" | "location" | null;
 type Props = {
   idPrefix: string;
   heading?: string;
+  columns?: 2 | 3;
   autoFocusFirstName?: boolean;
   firstName: string;
   lastName: string;
   email: string;
   employment: string;
   location: string;
+  firstNamePlaceholder?: string;
+  lastNamePlaceholder?: string;
+  emailPlaceholder?: string;
   employmentOptions: readonly SelectOption[];
   locationOptions: readonly SelectOption[];
   onFirstNameChange: (value: string) => void;
@@ -32,12 +36,16 @@ type Props = {
 export function EmployeeBasicInfoFields({
   idPrefix,
   heading,
+  columns = 2,
   autoFocusFirstName = false,
   firstName,
   lastName,
   email,
   employment,
   location,
+  firstNamePlaceholder = "Enter First Name",
+  lastNamePlaceholder = "Enter Last Name",
+  emailPlaceholder = "name@company.com",
   employmentOptions,
   locationOptions,
   onFirstNameChange,
@@ -115,11 +123,11 @@ export function EmployeeBasicInfoFields({
         </h3>
       )}
 
-      <div className={styles.formGrid}>
+      <div className={styles.formGrid} data-columns={columns}>
         <InputField
           id={`${idPrefix}-first-name`}
           label="First Name"
-          placeholder="Enter First Name"
+          placeholder={firstNamePlaceholder}
           required
           autoFocus={autoFocusFirstName}
           value={firstName}
@@ -128,7 +136,7 @@ export function EmployeeBasicInfoFields({
         <InputField
           id={`${idPrefix}-last-name`}
           label="Last Name"
-          placeholder="Enter Last Name"
+          placeholder={lastNamePlaceholder}
           required
           value={lastName}
           onChange={(event) => onLastNameChange(event.target.value)}
@@ -138,7 +146,7 @@ export function EmployeeBasicInfoFields({
             id={`${idPrefix}-email`}
             label="Email"
             type="email"
-            placeholder="name@company.com"
+            placeholder={emailPlaceholder}
             required
             value={email}
             onChange={(event) => onEmailChange(event.target.value)}

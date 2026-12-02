@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "./Button";
 import { RoundedRectangleButton } from "./RoundedRectangleButton";
 import styles from "./Modal.module.css";
@@ -59,9 +60,9 @@ export function Modal({
     };
   }, [open, closeOnEscape, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className={styles.overlay}
       data-placement={placement}
@@ -83,7 +84,8 @@ export function Modal({
       >
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

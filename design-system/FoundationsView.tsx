@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Icon, iconNames, type IconName } from "@/components/ui/Icon";
+import {
+  Icon,
+  IconIllustration,
+  iconIllustrationNames,
+  iconNames,
+  type IconName,
+} from "@/components/ui/Icon";
 import { SearchInput } from "@/components/ui/SearchInput";
 import {
   allTypographyClasses,
@@ -268,9 +274,21 @@ export function FoundationsView({ itemId }: Props) {
         ))}
       </div>
 
+      <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+        Icon Illustrations ({iconIllustrationNames.length})
+      </h3>
+      <div className={styles.gridAuto}>
+        {iconIllustrationNames.map((name) => (
+          <div key={name} className={styles.iconTile}>
+            <IconIllustration name={name} size={48} />
+            <code className="type-paragraph-xsmall">{name}</code>
+          </div>
+        ))}
+      </div>
+
       <div className={styles.docHeaderTop}>
         <h3 className="type-heading-h6">
-          Registered Icons ({filteredIcons.length} / {iconNames.length})
+          Line &amp; Filled Icons ({filteredIcons.length} / {iconNames.length})
         </h3>
         <SearchInput
           label="Filter registered icons"

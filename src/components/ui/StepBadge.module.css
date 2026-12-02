@@ -1,0 +1,19 @@
+@layer primitives {
+  .badge {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-aqua-200);
+    color: var(--text-on-brand);
+  }
+
+  .badge[data-status="active"],
+  .badge[data-status="completed"] {
+    background: var(--interactive-secondary);
+    color: var(--text-on-brand);
+  }
+}

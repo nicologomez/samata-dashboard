@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { StepBadge } from "@/components/ui/StepBadge";
 import type { OnboardingStepItem } from "@/types/signup";
 import styles from "./OnboardingSidebar.module.css";
 
@@ -63,17 +63,7 @@ export function OnboardingSidebar({
 
             return (
               <li key={step.stepNumber} className={styles.stepItem}>
-                <span
-                  className={`${styles.stepBadge} type-label-medium-semibold`}
-                  data-status={status}
-                  aria-current={status === "active" ? "step" : undefined}
-                >
-                  {status === "completed" ? (
-                    <Icon name="check" size={14} />
-                  ) : (
-                    step.stepNumber
-                  )}
-                </span>
+                <StepBadge step={step.stepNumber} status={status} />
                 <span
                   className={`${styles.stepLabel} type-label-medium-regular`}
                   data-status={status}

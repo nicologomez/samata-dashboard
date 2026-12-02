@@ -35,10 +35,11 @@ import {
 } from "@/components/patterns/ProgressUpload";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import { Icon } from "@/components/ui/Icon";
+import { InfoNote } from "@/components/ui/InfoNote";
 import { Modal, ModalAction, ModalTitle } from "@/components/ui/Modal";
 import { Switcher, type SwitcherOption } from "@/components/ui/Switcher";
 import { BenefitAccessSelect } from "./BenefitAccessSelect";
-import { EmployeeBasicInfoFields } from "./EmployeeBasicInfoFields";
+import { EmployeeBasicInfoFields } from "@/components/patterns/EmployeeBasicInfoFields";
 import { InviteSummaryModal } from "./InviteSummaryModal";
 import { ReviewEmployeesSheet } from "./ReviewEmployeesSheet";
 import styles from "./AddEmployeeDialog.module.css";
@@ -67,7 +68,21 @@ type Props = {
   open: boolean;
   onClose: () => void;
   options: AddEmployeeFormOptions;
+  /** Hides Individual/Bulk switcher when locked to bulk upload (e.g. /signup Step 5). */
+  lockedMode?: AddEmployeeMode;
+  /** Optional custom title on the entry modal (e.g. "Upload file"). */
+  entryTitle?: string;
+  /** Skip ReviewEmployeesSheet + InviteSummaryModal after Field Mapping and apply rows directly (e.g. /signup Step 5 table). */
+  skipReviewStep?: boolean;
+  /** Optional primary CTA label on InviteSummaryModal (e.g. "Continue"). */
+  summaryPrimaryLabel?: string;
   onAddEmployees?: (records: readonly EmployeeRecord[]) => void;
+  /** Optional interceptor returning validated pre-invite records (e.g. /signup Step 5 Employee List). */
+  onBulkReviewComplete?: (
+    records: readonly ReviewEmployeeRecord[],
+    benefitAccess: BenefitAccessTiming,
+    startDate: Date | null,
+  ) => void;
   onComplete?: (toast: AddEmployeeCompletionToast) => void;
 };
 
@@ -76,14 +91,20 @@ export function AddEmployeeDialog({
   open,
   onClose,
   options,
+  lockedMode,
+  entryTitle,
+  skipReviewStep = false,
+  summaryPrimaryLabel,
   onAddEmployees,
+  onBulkReviewComplete,
   onComplete,
 }: Props) {
   const mappingPopoverId = useId();
   const activeAnchorRef = useRef<HTMLElement | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  const [mode, setMode] = useState<AddEmployeeMode>("individual");
+  const [mode, setMode] = useState<AddEmployeeMode>(lockedMode ?? "individual");
+  const effectiveMode = lockedMode ?? mode;
   const [step, setStep] = useState<DialogStep>("entry");
   const [mappingPhase, setMappingPhase] = useState<MappingPhase>("matching");
 
@@ -214,6 +235,7 @@ export function AddEmployeeDialog({
   function resetAndClose() {
     setMappingPopover(null);
     setUploadError(null);
+    setMode(lockedMode ?? "individual");
     setStep("entry");
     setMappingPhase("matching");
     setMappingRows(options.bulkMapping.defaultMappings);
@@ -280,6 +302,11 @@ export function AddEmployeeDialog({
     if (mappingPhase !== "ready" || !parsedUpload) return;
     setMappingPopover(null);
     const projected = buildReviewEmployees(parsedUpload.rows, mappingRows);
+    if (skipReviewStep && onBulkReviewComplete) {
+      onBulkReviewComplete(projected, bulkBenefitAccess, bulkStartDate);
+      resetAndClose();
+      return;
+    }
     setReviewRecords(projected);
     setStep("review");
   }
@@ -293,6 +320,12 @@ export function AddEmployeeDialog({
   }
 
   async function handleSendBulkInvites() {
+    if (onBulkReviewComplete) {
+      onBulkReviewComplete(reviewRecords, bulkBenefitAccess, bulkStartDate);
+      resetAndClose();
+      return;
+    }
+
     const response = await submitBulkInvites({
       records: reviewRecords,
       benefitAccess: bulkBenefitAccess,
@@ -368,7 +401,7 @@ export function AddEmployeeDialog({
   const canContinue =
     step === "mapping"
       ? mappingPhase === "ready"
-      : mode === "individual"
+      : effectiveMode === "individual"
         ? isIndividualValid
         : selectedFile !== null &&
           uploadStatus === "completed" &&
@@ -377,7 +410,7 @@ export function AddEmployeeDialog({
   const primaryLabel =
     step === "mapping"
       ? "Import"
-      : mode === "individual"
+      : effectiveMode === "individual"
         ? "Add and Invite"
         : "Continue";
 
@@ -412,6 +445,7 @@ export function AddEmployeeDialog({
           benefitOptions={options.benefitAccessOptions}
           benefitAccess={bulkBenefitAccess}
           startDate={bulkStartDate}
+          primaryLabel={summaryPrimaryLabel}
           onBenefitChange={(timing, nextDate) => {
             setBulkBenefitAccess(timing);
             setBulkStartDate(nextDate);
@@ -433,18 +467,22 @@ export function AddEmployeeDialog({
       size="md"
     >
       <ModalTitle
-        title={step === "mapping" ? "Field Mapping" : "Add Employee"}
+        title={
+          step === "mapping"
+            ? "Field Mapping"
+            : (entryTitle ?? "Add Employee")
+        }
         titleId="add-employee-modal-title"
         onClose={resetAndClose}
         closeAriaLabel={
           step === "mapping"
             ? "Close field mapping modal"
-            : "Close add employee modal"
+            : `Close ${(entryTitle ?? "add employee").toLowerCase()} modal`
         }
       />
 
       <div className={styles.body}>
-        {step === "entry" && (
+        {step === "entry" && !lockedMode && (
           <div className={styles.switcherRow}>
             <Switcher
               variant="sm"
@@ -572,15 +610,12 @@ export function AddEmployeeDialog({
               </div>
             )}
 
-            <div className={styles.disclaimer}>
-              <Icon name="info" size={16} className={styles.infoIcon} />
-              <p className="type-paragraph-xsmall">
-                Samata only imports the fields required for employee eligibility.
-                Extra columns in your file will be ignored.
-              </p>
-            </div>
+            <InfoNote>
+              Samata only imports the fields required for employee eligibility.
+              Extra columns in your file will be ignored.
+            </InfoNote>
           </div>
-        ) : mode === "individual" ? (
+        ) : effectiveMode === "individual" ? (
           <form
             id="add-employee-form"
             onSubmit={handleIndividualSubmit}
@@ -651,29 +686,21 @@ export function AddEmployeeDialog({
               />
             )}
 
-            <div className={styles.disclaimer}>
-              <Icon name="info" size={16} className={styles.infoIcon} />
-              <p className="type-paragraph-xsmall">
-                Data is protected by strict{" "}
-                <Link
-                  href="/privacy-safeguards"
-                  className={styles.inlineLink}
-                  onClick={resetAndClose}
-                >
-                  privacy safeguards
-                </Link>
-                . Required fields are first name, last name, company email,
-                employment type, and location or you can{" "}
-                <a
-                  href="/templates/trilumenai-employees-sample.csv"
-                  download="trilumenai-employees-sample.csv"
-                  className={styles.inlineLink}
-                >
-                  download our template
-                </a>
-                .
-              </p>
-            </div>
+            <InfoNote>
+              Data is protected by strict{" "}
+              <Link href="/privacy-safeguards" onClick={resetAndClose}>
+                privacy safeguards
+              </Link>
+              . Required fields are first name, last name, company email,
+              employment type, and location or you can{" "}
+              <a
+                href="/templates/trilumenai-employees-sample.csv"
+                download="trilumenai-employees-sample.csv"
+              >
+                download our template
+              </a>
+              .
+            </InfoNote>
           </div>
         )}
 
@@ -693,10 +720,10 @@ export function AddEmployeeDialog({
         onSecondary={resetAndClose}
         primaryLabel={primaryLabel}
         primaryType={
-          step === "entry" && mode === "individual" ? "submit" : "button"
+          step === "entry" && effectiveMode === "individual" ? "submit" : "button"
         }
         primaryForm={
-          step === "entry" && mode === "individual"
+          step === "entry" && effectiveMode === "individual"
             ? "add-employee-form"
             : undefined
         }
@@ -704,7 +731,7 @@ export function AddEmployeeDialog({
         onPrimary={
           step === "mapping"
             ? handleMappingImport
-            : mode === "bulk"
+            : effectiveMode === "bulk"
               ? handleBulkContinue
               : undefined
         }

@@ -2,12 +2,29 @@
 @import "../styles/gradients.css";
 @import "../styles/effects.css";
 @import "../styles/typography.css";
+@import "../styles/icons.css";
 
 @layer reset, primitives, patterns;
 
 @layer reset {
   * {
     box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-200) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--color-gray-200);
   }
 
   h1,

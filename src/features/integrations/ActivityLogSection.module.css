@@ -36,25 +36,6 @@
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-200) transparent;
-}
-
-.tableScroll::-webkit-scrollbar,
-.tbodyScroll::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-.tableScroll::-webkit-scrollbar-track,
-.tbodyScroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.tableScroll::-webkit-scrollbar-thumb,
-.tbodyScroll::-webkit-scrollbar-thumb {
-  border-radius: var(--radius-full);
-  background: var(--color-gray-200);
 }
 
 .tbodyScroll {
@@ -62,8 +43,6 @@
   height: calc(5.5 * var(--activity-row-height));
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-200) transparent;
 }
 
 .table {

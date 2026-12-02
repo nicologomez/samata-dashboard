@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/Button";
 import { InputField, SelectField } from "@/components/ui/FormControls";
 import { TileButtonVertical } from "@/components/ui/TileButtonVertical";
 import {
@@ -13,6 +12,7 @@ import type {
   EmployerOnboardingConfig,
   TeamLocationMode,
 } from "@/types/signup";
+import { OnboardingStepShell } from "./OnboardingStepShell";
 import styles from "./EmployerCompanyStep.module.css";
 
 type Props = {
@@ -20,6 +20,7 @@ type Props = {
   values: EmployerCompanyFormValues;
   onChange: (next: EmployerCompanyFormValues) => void;
   onBack: () => void;
+  onContinue: () => void;
 };
 
 /** Employer Setup Step 1 of 6 ("Tell us about your company") form view. */
@@ -28,6 +29,7 @@ export function EmployerCompanyStep({
   values,
   onChange,
   onBack,
+  onContinue,
 }: Props) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -54,31 +56,34 @@ export function EmployerCompanyStep({
     setIsSubmitting(true);
     try {
       const result = await saveEmployerCompanyStep(values);
-      setFeedback({
-        tone: result.ok ? "success" : "error",
-        text: result.message,
-      });
+      if (!result.ok) {
+        setFeedback({ tone: "error", text: result.message });
+        return;
+      }
+      if (result.savedDraft) {
+        onChange(result.savedDraft);
+      }
+      onContinue();
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <div className={styles.intro}>
-        <span className={`${styles.overline} type-overlines-medium`}>
-          {config.companyDetailsOverline}
-        </span>
-        <h1 className={`${styles.heading} type-heading-h4`}>{config.heading}</h1>
-        <p className={`${styles.subheading} type-paragraph-medium`}>
-          {config.subheading}
-        </p>
-      </div>
-
+    <OnboardingStepShell
+      overline={config.companyDetailsOverline}
+      heading={config.heading}
+      subheading={config.subheading}
+      canContinue={canContinue}
+      isSubmitting={isSubmitting}
+      feedback={feedback}
+      onBack={onBack}
+      onSubmit={handleSubmit}
+    >
       <section className={styles.section} aria-labelledby="employer-basic-info">
         <h3
           id="employer-basic-info"
-          className={`${styles.sectionHeading} type-label-semibold-large`}
+          className={`${styles.sectionHeading} type-label-medium-medium`}
         >
           {config.basicInfoHeading}
         </h3>
@@ -123,6 +128,7 @@ export function EmployerCompanyStep({
             label="City"
             value={values.city}
             options={config.cities}
+            searchable
             onValueChange={(val) => updateField("city", val)}
           />
           <SelectField
@@ -130,6 +136,7 @@ export function EmployerCompanyStep({
             label="State"
             value={values.state}
             options={config.states}
+            searchable
             onValueChange={(val) => updateField("state", val)}
           />
           <InputField
@@ -146,12 +153,16 @@ export function EmployerCompanyStep({
       <section className={styles.section} aria-labelledby="employer-team-based">
         <h3
           id="employer-team-based"
-          className={`${styles.sectionHeading} type-label-semibold-large`}
+          className={`${styles.sectionHeading} type-label-medium-medium`}
         >
           {config.teamBasedHeading}
         </h3>
 
-        <div className={styles.locationGrid} role="group" aria-label={config.teamBasedHeading}>
+        <div
+          className={styles.locationGrid}
+          role="group"
+          aria-label={config.teamBasedHeading}
+        >
           {config.teamLocations.map((option) => {
             const isSelected = values.teamLocation === option.id;
             return (
@@ -170,42 +181,6 @@ export function EmployerCompanyStep({
           })}
         </div>
       </section>
-
-      {feedback && (
-        <p
-          role="status"
-          data-tone={feedback.tone}
-          className={`${styles.statusNotice} type-paragraph-small`}
-        >
-          {feedback.text}
-        </p>
-      )}
-
-      <footer className={styles.footer}>
-        <hr className={styles.footerDivider} />
-        <div className={styles.footerActions}>
-          <Button
-            type="button"
-            variant="basic"
-            state="transparent"
-            size="sm"
-            leftIcon="chevron-left"
-            showLeftIcon
-            onClick={onBack}
-          >
-            Back
-          </Button>
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="md"
-            disabled={!canContinue || isSubmitting}
-          >
-            {isSubmitting ? "Saving..." : "Continue"}
-          </Button>
-        </div>
-      </footer>
-    </form>
+    </OnboardingStepShell>
   );
 }

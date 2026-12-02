@@ -163,33 +163,6 @@
   color: var(--icon-secondary);
 }
 
-.disclaimer {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  color: var(--text-secondary);
-}
-
-.infoIcon {
-  flex: none;
-  margin-top: var(--space-xxs);
-}
-
-.inlineLink {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--interactive-link);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.inlineLink:hover {
-  color: var(--interactive-link-hover);
-}
-
 .feedback {
   padding: var(--space-md) var(--space-xl);
   border-radius: var(--radius-sm);

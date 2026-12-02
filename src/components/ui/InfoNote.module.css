@@ -1,0 +1,46 @@
+@layer primitives {
+  .infoNote {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    width: 100%;
+  }
+
+  .iconWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: var(--font-line-height-paragraph-xsmall);
+    flex: none;
+  }
+
+  .text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .text :is(a, button) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--interactive-link);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-underline-position: from-font;
+    cursor: pointer;
+  }
+
+  .text :is(a, button):hover {
+    color: var(--interactive-link-hover);
+  }
+
+  .text :is(a, button):focus-visible {
+    outline: none;
+    box-shadow: var(--effect-focus-ring);
+    border-radius: var(--radius-xxs);
+  }
+}

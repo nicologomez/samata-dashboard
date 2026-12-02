@@ -1,32 +1,26 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
 import type { SelectOption } from "@/types/common";
-import type {
-  ReviewEmployeeRecord,
-  ReviewEmployeeStatus,
-} from "@/types/employerEmployees";
-import { evaluateReviewEmployee } from "@/services/bulkImportService";
+import type { ReviewEmployeeRecord } from "@/types/employerEmployees";
+import {
+  evaluateReviewEmployee,
+  REVIEW_STATUS_PILL,
+} from "@/services/bulkImportService";
 import { DataTable, type DataTableColumn } from "@/components/patterns/DataTable";
+import {
+  EditReviewEmployeeModal,
+  type EditableEmployeeDraft,
+} from "@/components/patterns/EditReviewEmployeeModal";
 import { Button } from "@/components/ui/Button";
 import { DropdownMenu, type DropdownOption } from "@/components/ui/DropdownMenu";
 import { IconAction } from "@/components/ui/IconAction";
 import { Modal, ModalAction, ModalTitle } from "@/components/ui/Modal";
-import { Pill, type PillTone } from "@/components/ui/Pill";
-import { EmployeeBasicInfoFields } from "./EmployeeBasicInfoFields";
+import { Pill } from "@/components/ui/Pill";
 import styles from "./ReviewEmployeesSheet.module.css";
 
 type ReviewColumnKey = "employee" | "employmentLocation" | "status";
 type SheetMenuAction = "toggle-issues" | "reupload";
-
-const REVIEW_STATUS_PILL: Record<
-  ReviewEmployeeStatus,
-  { readonly label: string; readonly tone: PillTone }
-> = {
-  ready: { label: "Ready", tone: "success" },
-  "missing-info": { label: "Missing Info", tone: "warning" },
-  "needs-email": { label: "Needs Email", tone: "error" },
-};
 
 const PAGE_SIZE = 10;
 
@@ -36,6 +30,7 @@ type Props = {
   employmentOptions: readonly SelectOption[];
   locationOptions: readonly SelectOption[];
   disableEscape?: boolean;
+  reuploadLabel?: string;
   onClose: () => void;
   onReupload: () => void;
   onUpdateRecord: (updated: ReviewEmployeeRecord) => void;
@@ -43,13 +38,14 @@ type Props = {
   onContinue: () => void;
 };
 
-/** Figma Review Employees right-side sheet (node 2087:160484) reusing Modal, DataTable, Pill, IconAction, and EmployeeBasicInfoFields. */
+/** Figma Review Employees right-side sheet (node 2087:160484) reusing Modal, DataTable, Pill, IconAction, and EditReviewEmployeeModal. */
 export function ReviewEmployeesSheet({
   open,
   records,
   employmentOptions,
   locationOptions,
   disableEscape = false,
+  reuploadLabel = "Reupload file",
   onClose,
   onReupload,
   onUpdateRecord,
@@ -58,12 +54,6 @@ export function ReviewEmployeesSheet({
 }: Props) {
   const [issuesOnly, setIssuesOnly] = useState(false);
   const [editing, setEditing] = useState<ReviewEmployeeRecord | null>(null);
-
-  const [editFirst, setEditFirst] = useState("");
-  const [editLast, setEditLast] = useState("");
-  const [editEmail, setEditEmail] = useState("");
-  const [editEmployment, setEditEmployment] = useState("");
-  const [editLocation, setEditLocation] = useState("");
 
   const filteredRecords = useMemo(
     () =>
@@ -111,34 +101,10 @@ export function ReviewEmployeesSheet({
     },
     {
       value: "reupload",
-      label: "Reupload file",
+      label: reuploadLabel,
       leftIcon: "reverse-right",
     },
   ];
-
-  function openEditor(row: ReviewEmployeeRecord) {
-    setEditing(row);
-    setEditFirst(row.firstName);
-    setEditLast(row.lastName);
-    setEditEmail(row.email);
-    setEditEmployment(row.employment ?? "");
-    setEditLocation(row.location ?? "");
-  }
-
-  function handleSaveEdit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!editing) return;
-    const updated = evaluateReviewEmployee({
-      id: editing.id,
-      firstName: editFirst,
-      lastName: editLast,
-      email: editEmail,
-      employment: editEmployment,
-      location: editLocation,
-    });
-    onUpdateRecord(updated);
-    setEditing(null);
-  }
 
   return (
     <>
@@ -187,7 +153,7 @@ export function ReviewEmployeesSheet({
               leftIcon="reverse-right"
               onClick={onReupload}
             >
-              Reupload file
+              {reuploadLabel}
             </Button>
           </div>
 
@@ -244,7 +210,7 @@ export function ReviewEmployeesSheet({
                 icon="edit-02"
                 size="md"
                 aria-label={`Edit ${row.firstName} ${row.lastName}`.trim()}
-                onClick={() => openEditor(row)}
+                onClick={() => setEditing(row)}
               />
             )}
             renderSecondaryRowAction={(row) => (
@@ -266,50 +232,15 @@ export function ReviewEmployeesSheet({
         />
       </Modal>
 
-      <Modal
-        open={editing !== null}
+      <EditReviewEmployeeModal
+        record={editing}
+        employmentOptions={employmentOptions}
+        locationOptions={locationOptions}
         onClose={() => setEditing(null)}
-        labelledBy="edit-review-employee-title"
-        placement="center"
-        size="md"
-      >
-        <ModalTitle
-          title="Edit Employee"
-          titleId="edit-review-employee-title"
-          onClose={() => setEditing(null)}
-          closeAriaLabel="Close edit employee"
-        />
-        <form
-          id="edit-review-employee-form"
-          onSubmit={handleSaveEdit}
-          className={styles.editBody}
-        >
-          <EmployeeBasicInfoFields
-            idPrefix="edit-emp"
-            heading="Basic Information"
-            autoFocusFirstName
-            firstName={editFirst}
-            lastName={editLast}
-            email={editEmail}
-            employment={editEmployment}
-            location={editLocation}
-            employmentOptions={employmentOptions}
-            locationOptions={locationOptions}
-            onFirstNameChange={setEditFirst}
-            onLastNameChange={setEditLast}
-            onEmailChange={setEditEmail}
-            onEmploymentChange={setEditEmployment}
-            onLocationChange={setEditLocation}
-          />
-        </form>
-        <ModalAction
-          secondaryLabel="Cancel"
-          onSecondary={() => setEditing(null)}
-          primaryLabel="Save"
-          primaryType="submit"
-          primaryForm="edit-review-employee-form"
-        />
-      </Modal>
+        onSave={(draft: EditableEmployeeDraft) =>
+          onUpdateRecord(evaluateReviewEmployee(draft))
+        }
+      />
     </>
   );
 }
