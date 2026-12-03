@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 import styles from "./Pill.module.css";
 
-export type PillVariant = "display" | "action" | "hash";
+export type PillVariant = "display" | "action" | "hash" | "outline";
 export type PillTone =
   | "plain"
   | "transparent"
@@ -14,6 +14,7 @@ export type PillTone =
 type Props = HTMLAttributes<HTMLSpanElement> & {
   variant?: PillVariant;
   tone?: PillTone;
+  showBorder?: boolean;
   showLeftIcon?: boolean;
   showRightIcon?: boolean;
   showText?: boolean;
@@ -22,11 +23,12 @@ type Props = HTMLAttributes<HTMLSpanElement> & {
   children?: ReactNode;
 };
 
-/** Figma Pill atom with independent left/right icon toggles and balanced inner text padding. */
+/** Figma Pill atom with independent left/right icon toggles, outline tags, and balanced inner text padding. */
 export function Pill({
   variant = "display",
   tone = "plain",
-  showLeftIcon = variant !== "hash",
+  showBorder = true,
+  showLeftIcon = variant === "display" || variant === "action",
   showRightIcon = false,
   showText = true,
   leftIcon,
@@ -46,6 +48,7 @@ export function Pill({
       {...props}
       data-variant={variant}
       data-tone={tone}
+      data-border={showBorder ? "true" : "false"}
       className={`${styles.pill} type-label-medium-small ${className}`}
     >
       {variant !== "hash" && showLeftIcon && (

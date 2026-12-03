@@ -18,6 +18,26 @@
       background 120ms ease;
   }
 
+  .dropzone[data-variant="compact"] {
+    flex-direction: row;
+    text-align: left;
+    padding: var(--space-2xl);
+    border-width: var(--stroke-sm);
+    background: var(--bg-primary);
+    cursor: pointer;
+  }
+
+  .dropzone[data-variant="compact"]:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-primary-brand);
+  }
+
+  .dropzone[data-variant="compact"]:focus-visible {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: var(--effect-focus-ring);
+  }
+
   .dropzone[data-drag="true"] {
     border-color: var(--border-focus);
     background: var(--bg-brand-subtle);

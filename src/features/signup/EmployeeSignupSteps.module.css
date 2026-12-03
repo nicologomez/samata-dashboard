@@ -1,0 +1,252 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.sectionHeading {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.fieldLabel {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.otherInputWrap {
+  max-width: 420px;
+}
+
+.supportGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.formatGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+/* Step 1 benefit verification card */
+.verifyCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: var(--space-2xl);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+}
+
+.verifyHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.verifyTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.verifyIcon {
+  flex: none;
+  color: var(--icon-success);
+}
+
+.verifyTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.verifySubtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.supportRow {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.supportLink {
+  color: var(--interactive-link);
+  text-decoration: underline;
+  border-radius: var(--radius-xxs);
+}
+
+.supportLink:hover {
+  color: var(--interactive-link-hover);
+}
+
+.supportLink:focus-visible {
+  outline: none;
+  box-shadow: var(--effect-focus-ring);
+}
+
+/* Step 1 privacy callout matching confirmBanner token family */
+.privacyBanner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-2xl) var(--space-3xl);
+  border-radius: var(--radius-lg);
+  background: var(--bg-accent-blue-subtle);
+}
+
+.privacyTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.privacyIcon {
+  flex: none;
+  color: var(--icon-secondary);
+}
+
+.privacyTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.privacyDesc {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Step 5 Therapist Matches list */
+.matchesCount {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.matchesFrame {
+  padding: var(--space-2xl);
+  border: var(--stroke-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary-brand);
+}
+
+.matchesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-right: var(--space-md);
+}
+
+.inlineLink {
+  color: var(--interactive-link);
+  text-decoration: underline;
+  border-radius: var(--radius-xxs);
+}
+
+.inlineLink:hover {
+  color: var(--interactive-link-hover);
+}
+
+.inlineLink:focus-visible {
+  outline: none;
+  box-shadow: var(--effect-focus-ring);
+}
+
+/* Step 6 Employee Review Profile additions */
+.bioBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.bioText {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.noteText {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.benefitBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.benefitHeading {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.prefsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3xl) var(--space-4xl);
+}
+
+.prefGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.prefLabel {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.prefPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.summaryPill {
+  border: var(--stroke-sm) solid var(--border-default);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: var(--space-xs) var(--space-lg);
+}
+
+@media (max-width: 1080px) {
+  .formatGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .supportGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .rowTwo,
+  .formatGrid,
+  .prefsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .therapistCard {
+    padding: var(--space-xl);
+  }
+}

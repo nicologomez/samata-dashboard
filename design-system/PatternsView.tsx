@@ -28,6 +28,7 @@ import { ProgressUpload } from "@/components/patterns/ProgressUpload";
 import { QuotaCard } from "@/components/patterns/QuotaCard";
 import { RailCard } from "@/components/patterns/RailCard";
 import { Sparkline } from "@/components/patterns/Sparkline";
+import { TherapistCard } from "@/components/patterns/TherapistCard";
 import { Toast, ToastViewport } from "@/components/patterns/Toast";
 import { TrendChart } from "@/components/patterns/TrendChart";
 import { WorkspaceCard } from "@/components/patterns/WorkspaceCard";
@@ -902,6 +903,39 @@ export function PatternsView({ itemId }: Props) {
             onClose={() => setEditEmpRecord(null)}
             onSave={() => setEditEmpRecord(null)}
           />
+        </div>
+      );
+
+    case "m-therapistcard":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            TherapistCard (2443:17551) — Therapist Summary &amp; Modality Pills Molecule
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.stackLg} style={{ maxWidth: 680 }}>
+              <TherapistCard
+                name="Amara Okafor"
+                subtitle="Licensed Psychologist, PhD"
+                avatarSrc="/images/settings/avatar-aisha.png"
+                nextAvailable="Tomorrow 2:00 PM"
+                tags={["Stress", "Work-Life"]}
+                modalities={["in-person", "video"]}
+                onView={() => {}}
+                onBook={() => {}}
+              />
+              <TherapistCard
+                name="Jordan Reyes"
+                subtitle="Licensed Professional Counselor, LPC"
+                avatarSrc="/images/settings/avatar-isabela.png"
+                nextAvailable="Thu 11:00 AM"
+                tags={["Career", "Work-Life", "Anxiety"]}
+                modalities={["video", "in-person", "call"]}
+                onView={() => {}}
+                onBook={() => {}}
+              />
+            </div>
+          </div>
         </div>
       );
 

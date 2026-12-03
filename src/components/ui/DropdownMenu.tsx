@@ -17,6 +17,7 @@ export type DropdownOption<T extends string = string> = {
 type Props<T extends string = string> = {
   options: readonly (string | DropdownOption<T>)[];
   value?: T;
+  values?: readonly T[];
   onSelect?: (value: T) => void;
   ariaLabel?: string;
   showLeftIcon?: boolean;
@@ -38,6 +39,7 @@ type Props<T extends string = string> = {
 export function DropdownMenu<T extends string = string>({
   options,
   value,
+  values,
   onSelect,
   ariaLabel = "Options",
   showLeftIcon = false,
@@ -103,7 +105,10 @@ export function DropdownMenu<T extends string = string>({
           </div>
         ) : (
           visibleOptions.map((option) => {
-            const selected = value !== undefined && option.value === value;
+            const selected =
+              values !== undefined
+                ? values.includes(option.value)
+                : value !== undefined && option.value === value;
             const resolvedLeftIcon = option.leftIcon ?? leftIcon;
             const resolvedRightIcon = option.rightIcon ?? rightIcon;
             const hasLeft = Boolean(

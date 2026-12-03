@@ -20,6 +20,7 @@ import { IconAction } from "@/components/ui/IconAction";
 import { InfoNote } from "@/components/ui/InfoNote";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { ModalAction, ModalTitle } from "@/components/ui/Modal";
+import { ModalityPill } from "@/components/ui/ModalityPill";
 import { NavButton } from "@/components/ui/NavButton";
 import { PeriodSelect } from "@/components/ui/PeriodSelect";
 import { Pill } from "@/components/ui/Pill";
@@ -1066,6 +1067,28 @@ export function PrimitivesView({ itemId }: Props) {
               <Pill variant="action" tone="error" showLeftIcon={pillLeft} showText={pillText} showRightIcon={pillRight} rightIcon="arrow-down-right">
                 1.25%
               </Pill>
+              <Pill variant="action" tone="warning" showBorder={false} showLeftIcon={pillLeft} showText={pillText} showRightIcon={pillRight} leftIcon="call">
+                Call
+              </Pill>
+            </div>
+
+            <strong className="type-label-medium-small">
+              variant=&quot;outline&quot; (Specialty &amp; Focus Tags)
+            </strong>
+            <div className={styles.flexWrap}>
+              <Pill variant="outline">Stress</Pill>
+              <Pill variant="outline">Work-Life</Pill>
+              <Pill variant="outline">Career</Pill>
+              <Pill variant="outline">Anxiety</Pill>
+            </div>
+
+            <strong className="type-label-medium-small">
+              ModalityPill Preset (Figma 2443:17591)
+            </strong>
+            <div className={styles.flexWrap}>
+              <ModalityPill modality="in-person" />
+              <ModalityPill modality="video" />
+              <ModalityPill modality="call" />
             </div>
 
             <strong className="type-label-medium-small">
@@ -1074,6 +1097,22 @@ export function PrimitivesView({ itemId }: Props) {
             <div className={styles.flexWrap}>
               <Pill variant="hash">HASH</Pill>
               <Pill variant="hash">HRIS SYNC</Pill>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "p-modalitypill":
+      return (
+        <div className={styles.stage}>
+          <h3 className={`${styles.stageSubhead} type-heading-h6`}>
+            ModalityPill — Action Pill UI Primitive Preset (Figma 2443:17591)
+          </h3>
+          <div className={styles.canvasLight}>
+            <div className={styles.flexWrap}>
+              <ModalityPill modality="in-person" />
+              <ModalityPill modality="video" />
+              <ModalityPill modality="call" />
             </div>
           </div>
         </div>

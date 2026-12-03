@@ -9,6 +9,7 @@ type Props = {
   canContinue: boolean;
   isSubmitting?: boolean;
   continueLabel?: string;
+  continueVariant?: "primary" | "secondary";
   submittingLabel?: string;
   feedback?: {
     tone: "success" | "error";
@@ -27,6 +28,7 @@ export function OnboardingStepShell({
   canContinue,
   isSubmitting = false,
   continueLabel = "Continue",
+  continueVariant = "primary",
   submittingLabel = "Saving...",
   feedback = null,
   onBack,
@@ -74,7 +76,7 @@ export function OnboardingStepShell({
 
           <Button
             type="submit"
-            variant="primary"
+            variant={continueVariant}
             size="sm"
             disabled={!canContinue || isSubmitting}
           >

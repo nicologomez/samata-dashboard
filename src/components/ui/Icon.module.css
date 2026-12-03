@@ -207,6 +207,26 @@
     mask-image: url("/icons/team.svg");
     -webkit-mask-image: url("/icons/team.svg");
   }
+  .icon[data-icon="user-02"] {
+    mask-image: url("/icons/user-02.svg");
+    -webkit-mask-image: url("/icons/user-02.svg");
+  }
+  .icon[data-icon="user-03"] {
+    mask-image: url("/icons/user-03.svg");
+    -webkit-mask-image: url("/icons/user-03.svg");
+  }
+  .icon[data-icon="users-02"] {
+    mask-image: url("/icons/users-02.svg");
+    -webkit-mask-image: url("/icons/users-02.svg");
+  }
+  .icon[data-icon="hearts"] {
+    mask-image: url("/icons/hearts.svg");
+    -webkit-mask-image: url("/icons/hearts.svg");
+  }
+  .icon[data-icon="family"] {
+    mask-image: url("/icons/family.svg");
+    -webkit-mask-image: url("/icons/family.svg");
+  }
   .icon[data-icon="pie"] {
     mask-image: url("/icons/pie.svg");
     -webkit-mask-image: url("/icons/pie.svg");
@@ -367,13 +387,25 @@
     mask-image: url("/icons/video-recorder.svg");
     -webkit-mask-image: url("/icons/video-recorder.svg");
   }
+  .icon[data-icon="video-on"] {
+    mask-image: url("/icons/video-on.svg");
+    -webkit-mask-image: url("/icons/video-on.svg");
+  }
   .icon[data-icon="phone-call-03"] {
     mask-image: url("/icons/phone-call-03.svg");
     -webkit-mask-image: url("/icons/phone-call-03.svg");
   }
+  .icon[data-icon="call"] {
+    mask-image: url("/icons/Call.svg");
+    -webkit-mask-image: url("/icons/Call.svg");
+  }
   .icon[data-icon="walking-outline"] {
     mask-image: url("/icons/Walking-outline.svg");
     -webkit-mask-image: url("/icons/Walking-outline.svg");
+  }
+  .icon[data-icon="walking"] {
+    mask-image: url("/icons/Walking.svg");
+    -webkit-mask-image: url("/icons/Walking.svg");
   }
   .icon[data-icon="pause-2"] {
     mask-image: url("/icons/pause-2.svg");

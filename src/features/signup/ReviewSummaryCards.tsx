@@ -34,7 +34,7 @@ type ProfileHeaderProps = {
   onUpload: (event: ChangeEvent<HTMLInputElement>) => void;
 };
 
-function ProfileIdentityHeader({
+export function ProfileIdentityHeader({
   avatarUrl,
   name,
   subtitle,
@@ -86,10 +86,12 @@ function ProfileIdentityHeader({
   );
 }
 
-function ReviewDetailRows({
+export function ReviewDetailRows({
   rows,
+  footer,
 }: {
   rows: readonly (readonly [DetailCell, DetailCell])[];
+  footer?: ReactNode;
 }) {
   return (
     <div className={styles.detailsBox}>
@@ -113,6 +115,7 @@ function ReviewDetailRows({
           ))}
         </div>
       ))}
+      {footer}
     </div>
   );
 }

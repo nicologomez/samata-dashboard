@@ -11,6 +11,14 @@
     border-radius: var(--radius-md);
   }
 
+  .card[data-status="completed"] {
+    background: var(--bg-success);
+  }
+
+  .card[data-status="uploading"] {
+    background: var(--bg-info);
+  }
+
   .meta {
     display: flex;
     flex-direction: column;

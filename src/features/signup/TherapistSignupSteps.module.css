@@ -1,0 +1,226 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.subSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sectionHeading {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.subFieldLabel {
+  margin: 0;
+  color: var(--input-boxes-content-idle);
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.rowThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.rowFour {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.dobAnchor {
+  position: relative;
+  width: 100%;
+}
+
+.dobPopover {
+  position: fixed;
+  z-index: 90;
+}
+
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.otherInputWrap {
+  max-width: 420px;
+}
+
+.textareaInput {
+  min-height: 112px;
+}
+
+/* Step 2 upload column */
+.uploadStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 400px;
+  width: 100%;
+}
+
+.uploadField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+/* Step 5 Availability + Samata session rate row */
+.availabilityRateRow {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  gap: var(--space-6xl);
+  align-items: start;
+  width: 100%;
+}
+
+.availabilityCol,
+.rateCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.rateDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.rateLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.rateNoteRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+}
+
+.noteIcon {
+  flex: none;
+  color: var(--icon-secondary);
+}
+
+.helperCaption {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Step 6 Therapist Review additions */
+.headlineBioBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.headlineText {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.bioText {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.documentsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.documentsLabel {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.documentRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-md);
+  background: var(--bg-success);
+}
+
+.documentName {
+  margin: 0;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.inlineLinkBtn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--interactive-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  border-radius: var(--radius-xxs);
+  text-align: left;
+}
+
+.inlineLinkBtn:hover {
+  color: var(--interactive-link-hover);
+}
+
+.inlineLinkBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--effect-focus-ring);
+}
+
+@media (max-width: 1080px) {
+  .rowFour {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .availabilityRateRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-4xl);
+  }
+}
+
+@media (max-width: 720px) {
+  .rowThree {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .rowTwo,
+  .rowFour {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,113 @@
+@layer primitives, patterns;
+
+@layer patterns {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    border: var(--stroke-sm) solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    box-shadow: var(--effect-shadows-shadow-xs);
+    transition: border-color 120ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  .identityCopy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxs);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .name {
+    margin: 0;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-md);
+    flex: none;
+  }
+
+  .divider {
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: var(--stroke-sm) solid var(--border-default);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--text-secondary);
+  }
+
+  .tags {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .modalities {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+}

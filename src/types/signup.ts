@@ -1,4 +1,5 @@
 import type { IconIllustrationName, IconName } from "@/components/ui/Icon";
+import type { SessionModality } from "@/components/ui/ModalityPill";
 import type { PortalRole } from "@/types/auth";
 import type { SelectOption } from "@/types/common";
 import type {
@@ -349,61 +350,476 @@ export interface RoleOnboardingConfig {
   readonly steps: readonly OnboardingStepItem[];
 }
 
-/** Future Employee onboarding multi-step draft. */
-export interface EmployeeOnboardingDraft {
-  readonly currentStep: 1 | 2 | 3 | 4;
-  readonly invite: {
-    readonly workEmail: string;
-    readonly inviteCode: string;
-  };
-  readonly account: {
-    readonly firstName: string;
-    readonly lastName: string;
-    readonly preferredName?: string;
-    readonly password: string;
-  };
-  readonly preferences: {
-    readonly focusAreas: readonly string[];
-    readonly modality: CareModalityPreference;
-    readonly language: string;
-  };
-  readonly consent: {
-    readonly acknowledgedPrivacyNotice: boolean;
-    readonly agreedToTerms: boolean;
-  };
+/** Employee onboarding option & domain contracts matching Figma Employee Setup Steps 1–6. */
+export type EmployeeSupportStyleId = "talk" | "tools" | "mix";
+export type EmployeeTherapistGenderId =
+  | "woman"
+  | "man"
+  | "non-binary"
+  | "no-preference";
+export type EmployeeSessionFormatId =
+  | "virtual-video"
+  | "virtual-call"
+  | "in-person"
+  | "all-formats";
+export type TherapistModalityKey = SessionModality;
+
+export interface EmployeeSupportOption {
+  readonly id: EmployeeSupportStyleId;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly icon: IconName;
 }
 
-/** Future Therapist onboarding multi-step draft. */
+export interface EmployeeSessionFormatOption {
+  readonly id: EmployeeSessionFormatId;
+  readonly title: string;
+  readonly icon: IconName;
+}
+
+export interface EmployeeBenefitRecord {
+  readonly fullName: string;
+  readonly benefitStatus: string;
+  readonly companyEmail: string;
+  readonly companyName: string;
+  readonly employmentType: string;
+  readonly location: string;
+}
+
+export interface EmployeeInvitedRecord extends EmployeeBenefitRecord {
+  readonly invitationCode: string;
+}
+
+export interface EmployeeTherapistMatch {
+  readonly id: string;
+  readonly name: string;
+  readonly credentials: string;
+  readonly avatarSrc?: string;
+  readonly nextAvailable: string;
+  readonly specialties: readonly string[];
+  readonly modalities: readonly TherapistModalityKey[];
+  readonly gender: Exclude<EmployeeTherapistGenderId, "no-preference">;
+  readonly languages: readonly string[];
+  readonly preferredTimes: readonly string[];
+  readonly bio: string;
+  readonly yearsExperience: number;
+  readonly availableSlots: readonly string[];
+}
+
+/** Employee Step 1: Activate account */
+export interface EmployeeActivateFormValues {
+  readonly companyEmail: string;
+  readonly invitationCode: string;
+  readonly verifiedBenefit: EmployeeBenefitRecord | null;
+  readonly password: string;
+  readonly confirmPassword: string;
+}
+
+/** Employee Step 2: About you */
+export interface EmployeeAboutFormValues {
+  readonly pronouns: string | null;
+  readonly feeling: string | null;
+  readonly shortBio: string;
+  readonly therapistNote: string;
+}
+
+/** Employee Step 3: What you're looking for */
+export interface EmployeeFocusFormValues {
+  readonly focusAreas: readonly string[];
+  readonly otherFocusArea: string;
+  readonly supportStyles: readonly EmployeeSupportStyleId[];
+}
+
+/** Employee Step 4: Your therapist preferences */
+export interface EmployeePreferencesFormValues {
+  readonly therapistGender: EmployeeTherapistGenderId | null;
+  readonly languages: readonly string[];
+  readonly preferredTimes: readonly string[];
+  readonly sessionFormat: EmployeeSessionFormatId | null;
+}
+
+/** Employee Step 5: Your matches */
+export interface EmployeeMatchSelectionValues {
+  readonly bookedTherapistId: string | null;
+  readonly bookedSlot: string | null;
+}
+
+/** Employee Step 6: Review & submit */
+export interface EmployeeReviewSubmitValues {
+  readonly avatarDataUrl?: string;
+  readonly agreedToAccuracy: boolean;
+  readonly submittedAtIso?: string;
+}
+
+/** Aggregate persistent draft covering all 6 Employee setup steps. */
+export interface EmployeeOnboardingDraft {
+  readonly currentStep: 1 | 2 | 3 | 4 | 5 | 6;
+  readonly activate: EmployeeActivateFormValues;
+  readonly about: EmployeeAboutFormValues;
+  readonly focus: EmployeeFocusFormValues;
+  readonly preferences: EmployeePreferencesFormValues;
+  readonly matches: EmployeeMatchSelectionValues;
+  readonly review: EmployeeReviewSubmitValues;
+}
+
+export interface EmployeeActivateStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly basicInfoHeading: string;
+  readonly emailLabel: string;
+  readonly emailPlaceholder: string;
+  readonly codeLabel: string;
+  readonly codePlaceholder: string;
+  readonly codeHelperText: string;
+  readonly verifyPromptTitle: string;
+  readonly verifyPromptSubtitle: string;
+  readonly verifiedTitle: string;
+  readonly verifiedSubtitle: string;
+  readonly supportPrompt: string;
+  readonly supportLinkLabel: string;
+  readonly supportHref: string;
+  readonly passwordSectionHeading: string;
+  readonly passwordPlaceholder: string;
+  readonly passwordRequirementText: string;
+  readonly confirmPasswordPlaceholder: string;
+  readonly confirmPasswordHelperText: string;
+  readonly confirmPasswordMatchedText: string;
+  readonly privacyTitle: string;
+  readonly privacyDescription: string;
+}
+
+export interface EmployeeAboutStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly pronounsLabel: string;
+  readonly pronounsOptions: readonly SelectOption<string>[];
+  readonly feelingLabel: string;
+  readonly feelingOptions: readonly SelectOption<string>[];
+  readonly bioLabel: string;
+  readonly bioPlaceholder: string;
+  readonly bioHelperText: string;
+  readonly bioMaxLength: number;
+  readonly noteLabel: string;
+  readonly notePlaceholder: string;
+  readonly noteHelperText: string;
+  readonly noteMaxLength: number;
+}
+
+export interface EmployeeFocusStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly focusAreasLabel: string;
+  readonly focusAreaOptions: readonly SelectOption<string>[];
+  readonly otherPlaceholder: string;
+  readonly supportStyleLabel: string;
+  readonly supportOptions: readonly EmployeeSupportOption[];
+}
+
+export interface EmployeePreferencesStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly genderLabel: string;
+  readonly genderOptions: readonly SelectOption<EmployeeTherapistGenderId>[];
+  readonly sessionPreferencesHeading: string;
+  readonly languagesLabel: string;
+  readonly languagesPlaceholder: string;
+  readonly languageOptions: readonly SelectOption<string>[];
+  readonly preferredTimesLabel: string;
+  readonly preferredTimesPlaceholder: string;
+  readonly preferredTimeOptions: readonly SelectOption<string>[];
+  readonly sessionFormatLabel: string;
+  readonly sessionFormatOptions: readonly EmployeeSessionFormatOption[];
+}
+
+export interface EmployeeMatchesStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly infoNotePrefix: string;
+  readonly infoNoteLinkLabel: string;
+  readonly viewButtonLabel: string;
+  readonly bookButtonLabel: string;
+  readonly bookedButtonLabel: string;
+  readonly continueDefaultLabel: string;
+  readonly continueBookedLabel: string;
+}
+
+export interface EmployeeReviewStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly profileCardHeading: string;
+  readonly roleSubtitle: string;
+  readonly benefitDetailsHeading: string;
+  readonly confirmationTitle: string;
+  readonly confirmationSubtitle: string;
+  readonly submitButtonLabel: string;
+  readonly successHeading: string;
+  readonly successSubheading: string;
+  readonly successPrimaryLabel: string;
+  readonly successSecondaryLabel: string;
+  readonly successIllustration: IconIllustrationName;
+}
+
+export interface EmployeeOnboardingConfig {
+  readonly flowOverline: string;
+  readonly stepTitle: string;
+  readonly totalSteps: number;
+  readonly steps: readonly OnboardingStepItem[];
+  readonly activateStep: EmployeeActivateStepConfig;
+  readonly aboutStep: EmployeeAboutStepConfig;
+  readonly focusStep: EmployeeFocusStepConfig;
+  readonly preferencesStep: EmployeePreferencesStepConfig;
+  readonly matchesStep: EmployeeMatchesStepConfig;
+  readonly reviewStep: EmployeeReviewStepConfig;
+  readonly invitedRecords: readonly EmployeeInvitedRecord[];
+  readonly therapists: readonly EmployeeTherapistMatch[];
+}
+
+/** Therapist practice arrangement (Step 1). */
+export type TherapistPracticeType = "independent" | "group";
+
+/** Therapist client populations (Step 3). */
+export type TherapistClientTypeId = "individual-adults" | "couples" | "families";
+
+/** Therapist session format tiles (Step 5). */
+export type TherapistSessionFormatId = "video" | "call" | "in-person" | "all";
+
+/** Therapist new client capacity options (Step 5). */
+export type TherapistClientCapacityId = "1-3" | "4-8" | "8+" | "waitlist";
+
+/** Simulated file upload status for credential documents (Step 2). */
+export type TherapistUploadStatus = "uploading" | "completed";
+
+export interface TherapistUploadedDoc {
+  readonly fileName: string;
+  readonly fileSizeBytes: number;
+  readonly uploadedBytes: number;
+  readonly status: TherapistUploadStatus;
+}
+
+export interface TherapistPracticeFormValues {
+  readonly practiceType: TherapistPracticeType;
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly email: string;
+  readonly dateOfBirth: string;
+  readonly city: string;
+  readonly state: string;
+  readonly postalCode: string;
+  readonly pronouns: string;
+  readonly headline: string;
+  readonly bio: string;
+  readonly password: string;
+  readonly confirmPassword: string;
+}
+
+export interface TherapistLicensingFormValues {
+  readonly highestDegree: string;
+  readonly licenseType: string;
+  readonly licenseState: string;
+  readonly licenseNumber: string;
+  readonly licenseStatus: string;
+  readonly npiNumber: string;
+  readonly licenseCertificate: TherapistUploadedDoc | null;
+  readonly malpracticeInsurance: TherapistUploadedDoc | null;
+}
+
+export interface TherapistFocusFormValues {
+  readonly specialties: readonly string[];
+  readonly otherSpecialty: string;
+  readonly therapeuticApproaches: readonly string[];
+  readonly otherApproach: string;
+  readonly clientTypes: readonly TherapistClientTypeId[];
+}
+
+export interface TherapistIdentityFormValues {
+  readonly languages: readonly string[];
+  readonly culturalIdentities: readonly string[];
+  readonly supportedCommunities: readonly string[];
+}
+
+export interface TherapistPreferencesFormValues {
+  readonly sessionFormats: readonly TherapistSessionFormatId[];
+  readonly availabilitySummary: string;
+  readonly sessionRateUsd: number;
+  readonly clientCapacity: TherapistClientCapacityId | "";
+}
+
+export interface TherapistReviewFormValues {
+  readonly avatarDataUrl?: string;
+  readonly agreedToAccuracy: boolean;
+  readonly submittedAtIso?: string;
+}
+
+/** Active 6-step Therapist onboarding multi-step draft. */
 export interface TherapistOnboardingDraft {
-  readonly currentStep: 1 | 2 | 3 | 4 | 5;
-  readonly licensure: {
-    readonly firstName: string;
-    readonly lastName: string;
-    readonly email: string;
-    readonly licenseType: string;
-    readonly licenseNumber: string;
-    readonly licensedStates: readonly string[];
-  };
-  readonly clinical: {
-    readonly specialties: readonly string[];
-    readonly modalities: readonly string[];
-    readonly clientAgeGroups: readonly string[];
-  };
-  readonly availability: {
-    readonly weeklyCapacityHours: number;
-    readonly sessionRateUsd: number;
-    readonly acceptsSelfPay: boolean;
-  };
-  readonly payouts: {
-    readonly taxClassification: string;
-    readonly payoutMethod: "ach";
-    readonly malpracticeCarrier: string;
-  };
-  readonly agreement: {
-    readonly attestedCredentials: boolean;
-    readonly agreedToProviderTerms: boolean;
-    readonly signedName: string;
-  };
+  readonly currentStep: 1 | 2 | 3 | 4 | 5 | 6;
+  readonly practice: TherapistPracticeFormValues;
+  readonly licensing: TherapistLicensingFormValues;
+  readonly focus: TherapistFocusFormValues;
+  readonly identity: TherapistIdentityFormValues;
+  readonly preferences: TherapistPreferencesFormValues;
+  readonly review: TherapistReviewFormValues;
+}
+
+export interface TherapistPracticeOption {
+  readonly id: TherapistPracticeType;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly icon: IconName;
+  readonly available: boolean;
+}
+
+export interface TherapistTileOption<T extends string> {
+  readonly id: T;
+  readonly title: string;
+  readonly icon: IconName;
+}
+
+export interface TherapistPracticeStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly practiceTypeLabel: string;
+  readonly practiceOptions: readonly TherapistPracticeOption[];
+  readonly groupPracticeComingSoonNote: string;
+  readonly basicInfoHeading: string;
+  readonly firstNamePlaceholder: string;
+  readonly lastNamePlaceholder: string;
+  readonly emailPlaceholder: string;
+  readonly dobPlaceholder: string;
+  readonly cityPlaceholder: string;
+  readonly statePlaceholder: string;
+  readonly postalCodePlaceholder: string;
+  readonly pronounsLabel: string;
+  readonly pronounsOptions: readonly SelectOption<string>[];
+  readonly headlineLabel: string;
+  readonly headlinePlaceholder: string;
+  readonly headlineHelperText: string;
+  readonly headlineMaxLength: number;
+  readonly bioLabel: string;
+  readonly bioPlaceholder: string;
+  readonly bioHelperText: string;
+  readonly bioMaxLength: number;
+  readonly passwordSectionHeading: string;
+  readonly passwordPlaceholder: string;
+  readonly passwordRequirementText: string;
+  readonly confirmPasswordPlaceholder: string;
+  readonly confirmPasswordHelperText: string;
+  readonly confirmPasswordMatchedText: string;
+  readonly cities: readonly SelectOption<string>[];
+  readonly states: readonly SelectOption<string>[];
+}
+
+export interface TherapistLicensingStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly licenseInfoHeading: string;
+  readonly highestDegreeLabel: string;
+  readonly highestDegreeOptions: readonly SelectOption<string>[];
+  readonly licenseTypeLabel: string;
+  readonly licenseTypeOptions: readonly SelectOption<string>[];
+  readonly licenseStateLabel: string;
+  readonly licenseStateOptions: readonly SelectOption<string>[];
+  readonly licenseNumberLabel: string;
+  readonly licenseNumberPlaceholder: string;
+  readonly licenseStatusLabel: string;
+  readonly licenseStatusOptions: readonly SelectOption<string>[];
+  readonly npiLabel: string;
+  readonly npiPlaceholder: string;
+  readonly uploadHeading: string;
+  readonly licenseCertLabel: string;
+  readonly malpracticeLabel: string;
+  readonly dropzoneTitle: string;
+  readonly dropzoneSubtitle: string;
+}
+
+export interface TherapistFocusStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly specialtiesLabel: string;
+  readonly specialtyOptions: readonly SelectOption<string>[];
+  readonly approachesLabel: string;
+  readonly approachOptions: readonly SelectOption<string>[];
+  readonly otherPlaceholder: string;
+  readonly clientTypesLabel: string;
+  readonly clientTypeOptions: readonly TherapistTileOption<TherapistClientTypeId>[];
+}
+
+export interface TherapistIdentityStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly privacyNotice: string;
+  readonly profileIdentityHeading: string;
+  readonly languagesLabel: string;
+  readonly languagesPlaceholder: string;
+  readonly languageOptions: readonly SelectOption<string>[];
+  readonly culturalIdentityLabel: string;
+  readonly culturalIdentityPlaceholder: string;
+  readonly culturalIdentityOptions: readonly SelectOption<string>[];
+  readonly supportedCommunitiesLabel: string;
+  readonly supportedCommunitiesPlaceholder: string;
+  readonly supportedCommunityOptions: readonly SelectOption<string>[];
+}
+
+export interface TherapistPreferencesStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly sessionFormatLabel: string;
+  readonly sessionFormatOptions: readonly TherapistTileOption<TherapistSessionFormatId>[];
+  readonly availabilityHeading: string;
+  readonly setAvailabilityLabel: string;
+  readonly rateHeading: string;
+  readonly rateUnitLabel: string;
+  readonly ratePayoutNote: string;
+  readonly clientCapacityHeading: string;
+  readonly clientCapacityOptions: readonly TherapistTileOption<TherapistClientCapacityId>[];
+  readonly clientCapacityHelperText: string;
+  readonly continueLabel: string;
+}
+
+export interface TherapistReviewStepConfig {
+  readonly overline: string;
+  readonly heading: string;
+  readonly subheading: string;
+  readonly profileCardHeading: string;
+  readonly roleSubtitle: string;
+  readonly basicInfoHeading: string;
+  readonly licenseInfoHeading: string;
+  readonly documentsHeading: string;
+  readonly sessionSetupHeading: string;
+  readonly fullAvailabilityLinkLabel: string;
+  readonly pandaDocNotice: string;
+  readonly confirmationTitle: string;
+  readonly confirmationSubtitle: string;
+  readonly submitButtonLabel: string;
+  readonly successHeading: string;
+  readonly successSubheading: string;
+  readonly successPrimaryLabel: string;
+  readonly successSecondaryLabel: string;
+  readonly successIllustration: IconIllustrationName;
+}
+
+export interface TherapistOnboardingConfig {
+  readonly flowOverline: string;
+  readonly stepTitle: string;
+  readonly totalSteps: number;
+  readonly steps: readonly OnboardingStepItem[];
+  readonly practiceStep: TherapistPracticeStepConfig;
+  readonly licensingStep: TherapistLicensingStepConfig;
+  readonly focusStep: TherapistFocusStepConfig;
+  readonly identityStep: TherapistIdentityStepConfig;
+  readonly preferencesStep: TherapistPreferencesStepConfig;
+  readonly reviewStep: TherapistReviewStepConfig;
 }
 
 /** Future Practice Manager onboarding multi-step draft. */
@@ -465,6 +881,8 @@ export interface SignupPageData {
   readonly initialDrafts: RoleOnboardingDraftMap;
   readonly roleFlows: Record<SignupRoleId, RoleOnboardingConfig>;
   readonly employerSetup: EmployerOnboardingConfig;
+  readonly employeeSetup: EmployeeOnboardingConfig;
+  readonly therapistSetup: TherapistOnboardingConfig;
   readonly employeeOptions: {
     readonly focusAreas: readonly SelectOption<string>[];
     readonly languages: readonly SelectOption<string>[];

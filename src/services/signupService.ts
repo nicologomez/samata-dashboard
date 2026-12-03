@@ -6,6 +6,14 @@ import {
 import { PORTAL_ROLE_ROUTES } from "@/types/auth";
 import type { ReviewEmployeeRecord } from "@/types/employerEmployees";
 import type {
+  EmployeeAboutFormValues,
+  EmployeeActivateFormValues,
+  EmployeeBenefitRecord,
+  EmployeeFocusFormValues,
+  EmployeeInvitedRecord,
+  EmployeePreferencesFormValues,
+  EmployeeReviewSubmitValues,
+  EmployeeTherapistMatch,
   EmployerAccountFormValues,
   EmployerBillingFormValues,
   EmployerCompanyFormValues,
@@ -22,10 +30,18 @@ import type {
   SignupPageData,
   SignupRoleId,
   TeamInviteEntry,
+  TherapistFocusFormValues,
+  TherapistIdentityFormValues,
+  TherapistLicensingFormValues,
+  TherapistModalityKey,
+  TherapistPracticeFormValues,
+  TherapistPreferencesFormValues,
+  TherapistReviewFormValues,
 } from "@/types/signup";
 
 const EMPLOYER_DRAFT_KEY = "samata_employer_signup_company_draft";
 const ROLE_DRAFT_KEY_PREFIX = "samata_onboarding_draft_";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export interface PasswordStrengthSummary {
   readonly score: 0 | 1 | 2 | 3 | 4;
@@ -439,6 +455,411 @@ export async function saveEmployerInviteStep(
     message: values.hrisProvider
       ? `Prepared team sync via ${values.hrisProvider}.`
       : `Prepared ${values.invites.length} team invite(s).`,
+    savedDraft: values,
+  };
+}
+
+/** Verifies employee email + invitation code against known company invites or canonical SAMATA-ORG-#### pattern. */
+export function verifyEmployeeBenefitInvite(
+  companyEmail: string,
+  invitationCode: string,
+  invitedRecords: readonly EmployeeInvitedRecord[],
+): EmployeeBenefitRecord | null {
+  const email = companyEmail.trim().toLowerCase();
+  const code = invitationCode.trim().toUpperCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !code) {
+    return null;
+  }
+
+  const matched = invitedRecords.find(
+    (record) =>
+      record.companyEmail.toLowerCase() === email &&
+      record.invitationCode.toUpperCase() === code,
+  );
+  if (matched) {
+    return {
+      fullName: matched.fullName,
+      benefitStatus: matched.benefitStatus,
+      companyEmail: matched.companyEmail,
+      companyName: matched.companyName,
+      employmentType: matched.employmentType,
+      location: matched.location,
+    };
+  }
+
+  const patternMatch = code.match(/^SAMATA-([A-Z0-9]{2,})-(\d{4})$/);
+  if (!patternMatch) {
+    return null;
+  }
+
+  const localPart = email.split("@")[0] ?? "Employee";
+  const fullName = localPart
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join(" ");
+  const orgToken = patternMatch[1];
+  const companyName = `${orgToken[0]}${orgToken.slice(1).toLowerCase()} Corp.`;
+
+  return {
+    fullName: fullName || "Employee Member",
+    benefitStatus: "Active",
+    companyEmail: email,
+    companyName,
+    employmentType: "Full-time",
+    location: "San Francisco, California, 94103",
+  };
+}
+
+export function isEmployeeActivateStepValid(
+  values: EmployeeActivateFormValues,
+): boolean {
+  const strength = evaluatePasswordStrength(values.password);
+  return (
+    values.verifiedBenefit !== null &&
+    strength.isValid &&
+    values.password === values.confirmPassword
+  );
+}
+
+export function isEmployeeAboutStepValid(
+  values: EmployeeAboutFormValues,
+): boolean {
+  return values.pronouns !== null && values.feeling !== null;
+}
+
+export function isEmployeeFocusStepValid(
+  values: EmployeeFocusFormValues,
+): boolean {
+  const hasOtherText =
+    !values.focusAreas.includes("other") ||
+    values.otherFocusArea.trim().length > 0;
+  return (
+    values.focusAreas.length > 0 &&
+    values.supportStyles.length > 0 &&
+    hasOtherText
+  );
+}
+
+export function isEmployeePreferencesStepValid(
+  values: EmployeePreferencesFormValues,
+): boolean {
+  return (
+    values.languages.length > 0 &&
+    values.preferredTimes.length > 0 &&
+    values.sessionFormat !== null
+  );
+}
+
+export function isEmployeeReviewStepValid(
+  values: EmployeeReviewSubmitValues,
+): boolean {
+  return values.agreedToAccuracy;
+}
+
+const FORMAT_TO_MODALITY: Record<
+  Exclude<NonNullable<EmployeePreferencesFormValues["sessionFormat"]>, "all-formats">,
+  TherapistModalityKey
+> = {
+  "virtual-video": "video",
+  "virtual-call": "call",
+  "in-person": "in-person",
+};
+
+/** Ranks and optionally filters matched therapists by employee focus areas, gender, languages, times, and format. */
+export function matchTherapistsForEmployee(
+  therapists: readonly EmployeeTherapistMatch[],
+  focus: EmployeeFocusFormValues,
+  preferences: EmployeePreferencesFormValues,
+  showAll = false,
+): readonly EmployeeTherapistMatch[] {
+  if (showAll) return therapists;
+
+  const requestedModality =
+    preferences.sessionFormat && preferences.sessionFormat !== "all-formats"
+      ? FORMAT_TO_MODALITY[preferences.sessionFormat]
+      : null;
+
+  const formatFiltered = requestedModality
+    ? therapists.filter((t) => t.modalities.includes(requestedModality))
+    : therapists;
+
+  const pool = formatFiltered.length > 0 ? formatFiltered : therapists;
+
+  return [...pool].sort((a, b) => {
+    const scoreTherapist = (therapist: EmployeeTherapistMatch): number => {
+      let score = 0;
+      if (
+        preferences.therapistGender &&
+        preferences.therapistGender !== "no-preference" &&
+        therapist.gender === preferences.therapistGender
+      ) {
+        score += 3;
+      }
+      for (const lang of preferences.languages) {
+        if (therapist.languages.includes(lang)) score += 2;
+      }
+      for (const time of preferences.preferredTimes) {
+        if (therapist.preferredTimes.includes(time)) score += 2;
+      }
+      for (const area of focus.focusAreas) {
+        const normalized = area.replace(/-/g, " ");
+        if (
+          therapist.specialties.some((spec) =>
+            spec.toLowerCase().includes(normalized),
+          )
+        ) {
+          score += 2;
+        }
+      }
+      return score;
+    };
+
+    return scoreTherapist(b) - scoreTherapist(a);
+  });
+}
+
+export async function saveEmployeeActivateStep(
+  values: EmployeeActivateFormValues,
+): Promise<SaveEmployerStepResult<EmployeeActivateFormValues>> {
+  if (!isEmployeeActivateStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please verify your company invitation and complete a valid matching password.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Benefit access verified and password configured.",
+    savedDraft: {
+      ...values,
+      companyEmail: values.companyEmail.trim().toLowerCase(),
+      invitationCode: values.invitationCode.trim().toUpperCase(),
+    },
+  };
+}
+
+export async function saveEmployeeAboutStep(
+  values: EmployeeAboutFormValues,
+): Promise<SaveEmployerStepResult<EmployeeAboutFormValues>> {
+  if (!isEmployeeAboutStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please select your preferred pronouns and how you have been feeling lately.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Personal intro saved.",
+    savedDraft: {
+      ...values,
+      shortBio: values.shortBio.trim(),
+      therapistNote: values.therapistNote.trim(),
+    },
+  };
+}
+
+export async function saveEmployeeFocusStep(
+  values: EmployeeFocusFormValues,
+): Promise<SaveEmployerStepResult<EmployeeFocusFormValues>> {
+  if (!isEmployeeFocusStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please choose at least one focus area and preferred support style.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Therapy focus areas saved.",
+    savedDraft: {
+      ...values,
+      otherFocusArea: values.otherFocusArea.trim(),
+    },
+  };
+}
+
+export async function saveEmployeePreferencesStep(
+  values: EmployeePreferencesFormValues,
+): Promise<SaveEmployerStepResult<EmployeePreferencesFormValues>> {
+  if (!isEmployeePreferencesStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please select languages, preferred times, and a session format.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Therapist preferences saved.",
+    savedDraft: values,
+  };
+}
+
+export function isTherapistPracticeStepValid(
+  values: TherapistPracticeFormValues,
+): boolean {
+  const emailValid = EMAIL_PATTERN.test(values.email.trim());
+  const strength = evaluatePasswordStrength(values.password);
+  return (
+    values.practiceType === "independent" &&
+    values.firstName.trim().length > 0 &&
+    values.lastName.trim().length > 0 &&
+    emailValid &&
+    values.dateOfBirth.trim().length > 0 &&
+    values.city.trim().length > 0 &&
+    values.state.trim().length > 0 &&
+    values.postalCode.trim().length >= 3 &&
+    values.pronouns.trim().length > 0 &&
+    values.headline.trim().length > 0 &&
+    values.bio.trim().length > 0 &&
+    strength.isValid &&
+    values.password === values.confirmPassword
+  );
+}
+
+export function isTherapistLicensingStepValid(
+  values: TherapistLicensingFormValues,
+): boolean {
+  return (
+    values.highestDegree.trim().length > 0 &&
+    values.licenseType.trim().length > 0 &&
+    values.licenseState.trim().length > 0 &&
+    values.licenseNumber.trim().length > 0 &&
+    values.licenseStatus.trim().length > 0 &&
+    values.licenseCertificate?.status === "completed" &&
+    values.malpracticeInsurance?.status === "completed"
+  );
+}
+
+export function isTherapistFocusStepValid(
+  values: TherapistFocusFormValues,
+): boolean {
+  const hasOtherSpecialty = values.specialties.includes("other");
+  const hasOtherApproach = values.therapeuticApproaches.includes("other");
+  return (
+    values.specialties.length > 0 &&
+    values.therapeuticApproaches.length > 0 &&
+    values.clientTypes.length > 0 &&
+    (!hasOtherSpecialty || values.otherSpecialty.trim().length > 0) &&
+    (!hasOtherApproach || values.otherApproach.trim().length > 0)
+  );
+}
+
+export function isTherapistIdentityStepValid(
+  values: TherapistIdentityFormValues,
+): boolean {
+  void values;
+  return true;
+}
+
+export function isTherapistPreferencesStepValid(
+  values: TherapistPreferencesFormValues,
+): boolean {
+  return (
+    values.sessionFormats.length > 0 &&
+    values.clientCapacity.trim().length > 0
+  );
+}
+
+export function isTherapistReviewStepValid(
+  values: TherapistReviewFormValues,
+): boolean {
+  return values.agreedToAccuracy;
+}
+
+export async function saveTherapistPracticeStep(
+  values: TherapistPracticeFormValues,
+): Promise<SaveEmployerStepResult<TherapistPracticeFormValues>> {
+  if (!isTherapistPracticeStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please complete your profile details, bio, and a valid matching password.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Practice details saved.",
+    savedDraft: {
+      ...values,
+      firstName: values.firstName.trim(),
+      lastName: values.lastName.trim(),
+      email: values.email.trim().toLowerCase(),
+      postalCode: values.postalCode.trim(),
+      headline: values.headline.trim(),
+      bio: values.bio.trim(),
+    },
+  };
+}
+
+export async function saveTherapistLicensingStep(
+  values: TherapistLicensingFormValues,
+): Promise<SaveEmployerStepResult<TherapistLicensingFormValues>> {
+  if (!isTherapistLicensingStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please enter your license information and finish uploading both required documents.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Licensing and documents saved.",
+    savedDraft: {
+      ...values,
+      licenseNumber: values.licenseNumber.trim(),
+      npiNumber: values.npiNumber.trim(),
+    },
+  };
+}
+
+export async function saveTherapistFocusStep(
+  values: TherapistFocusFormValues,
+): Promise<SaveEmployerStepResult<TherapistFocusFormValues>> {
+  if (!isTherapistFocusStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please select at least one specialty, therapeutic approach, and client type.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Clinical focus areas saved.",
+    savedDraft: {
+      ...values,
+      otherSpecialty: values.otherSpecialty.trim(),
+      otherApproach: values.otherApproach.trim(),
+    },
+  };
+}
+
+export async function saveTherapistIdentityStep(
+  values: TherapistIdentityFormValues,
+): Promise<SaveEmployerStepResult<TherapistIdentityFormValues>> {
+  return {
+    ok: true,
+    message: "Profile identity preferences saved.",
+    savedDraft: values,
+  };
+}
+
+export async function saveTherapistPreferencesStep(
+  values: TherapistPreferencesFormValues,
+): Promise<SaveEmployerStepResult<TherapistPreferencesFormValues>> {
+  if (!isTherapistPreferencesStepValid(values)) {
+    return {
+      ok: false,
+      message:
+        "Please select at least one session format and your new client availability.",
+    };
+  }
+  return {
+    ok: true,
+    message: "Session preferences saved.",
     savedDraft: values,
   };
 }

@@ -26,10 +26,13 @@ export {
 
 export type SelectFieldProps = CommonFieldProps & {
   ariaLabel?: string;
-  value: string;
+  value?: string;
+  values?: readonly string[];
+  placeholder?: string;
   options: readonly (string | SelectOption<string> | DropdownOption<string>)[];
   onChange?: (event: { target: { value: string } }) => void;
   onValueChange?: (value: string) => void;
+  onValuesChange?: (values: readonly string[]) => void;
   disabled?: boolean;
   searchable?: boolean;
   searchPlaceholder?: string;
@@ -45,10 +48,13 @@ export function SelectField({
   label,
   showLabel = true,
   ariaLabel,
-  value,
+  value = "",
+  values,
+  placeholder,
   options,
   onChange,
   onValueChange,
+  onValuesChange,
   helperText,
   showHelperText = true,
   leftIcon,
@@ -68,24 +74,57 @@ export function SelectField({
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
 
+  const isMulti = values !== undefined;
   const isDisabled = disabled || state === "disabled";
   const isOpen = open && !isDisabled;
+  const hasSelection = isMulti
+    ? values.length > 0
+    : Boolean(value || !placeholder);
   const resolvedState: InputState = isDisabled
     ? "disabled"
     : isOpen
       ? "focused"
-      : (state ?? "filled");
+      : (state ?? (hasSelection ? "filled" : "default"));
 
   const textTypeClass =
     size === "small" ? "type-paragraph-small" : "type-paragraph-medium";
 
-  const activeOption = options.find((opt) =>
-    typeof opt === "string" ? opt === value : opt.value === value,
-  );
-  const activeLabel =
-    typeof activeOption === "string"
-      ? activeOption
-      : (activeOption?.label ?? value);
+  const getOptionValue = (
+    opt: string | SelectOption<string> | DropdownOption<string>,
+  ) => (typeof opt === "string" ? opt : opt.value);
+
+  const getOptionLabel = (
+    opt: string | SelectOption<string> | DropdownOption<string>,
+  ) => (typeof opt === "string" ? opt : opt.label);
+
+  const activeLabel = isMulti
+    ? values.length > 0
+      ? options
+          .filter((opt) => values.includes(getOptionValue(opt)))
+          .map(getOptionLabel)
+          .join(", ")
+      : (placeholder ?? "")
+    : (() => {
+        const activeOption = options.find(
+          (opt) => getOptionValue(opt) === value,
+        );
+        if (activeOption) return getOptionLabel(activeOption);
+        return value || (placeholder ?? "");
+      })();
+
+  const menuOptions = isMulti
+    ? options.map((opt) => {
+        const optValue = getOptionValue(opt);
+        const base: DropdownOption<string> =
+          typeof opt === "string" ? { value: opt, label: opt } : opt;
+        return {
+          ...base,
+          rightIcon: values.includes(optValue)
+            ? ("check" as const)
+            : base.rightIcon,
+        };
+      })
+    : options;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -111,6 +150,13 @@ export function SelectField({
   }, [isOpen]);
 
   function handleSelect(nextValue: string) {
+    if (isMulti && values) {
+      const nextValues = values.includes(nextValue)
+        ? values.filter((v) => v !== nextValue)
+        : [...values, nextValue];
+      onValuesChange?.(nextValues);
+      return;
+    }
     setOpen(false);
     onValueChange?.(nextValue);
     onChange?.({ target: { value: nextValue } });
@@ -164,8 +210,9 @@ export function SelectField({
           <div id={`${id}-listbox`} className={styles.menuPopover}>
             <DropdownMenu
               ariaLabel={ariaLabel ?? label ?? "Options"}
-              options={options}
-              value={value}
+              options={menuOptions}
+              value={isMulti ? undefined : value}
+              values={isMulti ? values : undefined}
               onSelect={handleSelect}
               showSearch={searchable}
               showSearchLeftIcon={searchable}

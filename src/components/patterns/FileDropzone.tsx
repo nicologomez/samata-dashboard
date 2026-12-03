@@ -12,6 +12,7 @@ type Props = {
   buttonLabel?: string;
   inputAriaLabel?: string;
   icon?: IconName;
+  variant?: "default" | "compact";
   disabled?: boolean;
   onFileSelect: (file: File) => void;
   className?: string;
@@ -25,12 +26,14 @@ export function FileDropzone({
   buttonLabel = "Browse File",
   inputAriaLabel = "Choose file",
   icon = "file-06",
+  variant = "default",
   disabled = false,
   onFileSelect,
   className = "",
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
+  const isCompact = variant === "compact";
 
   function handleFile(file: File | undefined) {
     if (!file || disabled) return;
@@ -48,8 +51,23 @@ export function FileDropzone({
   return (
     <div
       className={`${styles.dropzone} ${className}`}
+      data-variant={variant}
       data-drag={dragActive && !disabled ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
+      role={isCompact ? "button" : undefined}
+      tabIndex={isCompact && !disabled ? 0 : undefined}
+      aria-label={isCompact ? `${title}${subtitle ? ` — ${subtitle}` : ""}` : undefined}
+      onClick={isCompact && !disabled ? () => inputRef.current?.click() : undefined}
+      onKeyDown={
+        isCompact && !disabled
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                inputRef.current?.click();
+              }
+            }
+          : undefined
+      }
       onDragOver={(event) => {
         event.preventDefault();
         if (!disabled) setDragActive(true);
@@ -70,21 +88,25 @@ export function FileDropzone({
       <Icon name={icon} size={46} className={styles.uploadIcon} />
 
       <div className={styles.textStack}>
-        <h3 className="type-heading-h6">{title}</h3>
+        <h3 className={isCompact ? "type-label-medium-medium" : "type-heading-h6"}>
+          {title}
+        </h3>
         {subtitle && (
           <p className={`${styles.meta} type-paragraph-small`}>{subtitle}</p>
         )}
       </div>
 
-      <Button
-        type="button"
-        variant="secondary"
-        size="sm"
-        disabled={disabled}
-        onClick={() => inputRef.current?.click()}
-      >
-        {buttonLabel}
-      </Button>
+      {!isCompact && (
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          disabled={disabled}
+          onClick={() => inputRef.current?.click()}
+        >
+          {buttonLabel}
+        </Button>
+      )}
     </div>
   );
 }
